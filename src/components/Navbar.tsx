@@ -86,8 +86,8 @@ export default function Navbar() {
             aria-label="Maaptrix Home"
           >
             <Logo
-              imageClassName="h-9 w-9 lg:h-10 lg:w-10 rounded-md object-contain"
-              wordmarkClassName="text-[1.3rem] lg:text-[1.45rem] font-bold font-display tracking-tight text-brand-navy"
+              imageClassName="h-10 w-10 lg:h-12 lg:w-12 rounded-md object-contain"
+              wordmarkClassName="text-[1.45rem] lg:text-[1.75rem] font-bold font-display tracking-tight text-brand-navy"
             />
           </Link>
 
