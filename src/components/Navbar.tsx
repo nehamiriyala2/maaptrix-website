@@ -97,12 +97,12 @@ export default function Navbar() {
               const active = isLinkActive(link.href);
               const underline = (
                 <span
-                  className={`absolute inset-x-0 -bottom-[23px] h-[3px] rounded-t-full bg-brand-blue transition-transform duration-300 ease-out ${
+                  className={`absolute inset-x-0 -bottom-[22px] h-[3px] rounded-t-full bg-brand-blue transition-transform duration-300 ease-out ${
                     active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 />
               );
-              const linkClass = `group relative py-1 text-[14px] xl:text-[15px] font-medium tracking-[-0.01em] transition-colors ${
+              const linkClass = `group relative py-1 text-[14.5px] xl:text-[16.5px] font-medium tracking-[-0.01em] transition-colors ${
                 active ? "text-brand-blue font-semibold" : "text-brand-navy hover:text-brand-blue"
               }`;
 
