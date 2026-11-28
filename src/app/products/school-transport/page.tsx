@@ -14,7 +14,7 @@ export default function SchoolTransportPage() {
   return (
     <>
       <ProductDetailHero
-        eyebrow="Product 01 · School Transport"
+        eyebrow="School Transport"
         title="School Transport"
         titleAccent="Management System"
         description="A subscription-based school transport platform designed to help schools manage transportation, improve visibility and strengthen communication between school administrators, drivers and parents."

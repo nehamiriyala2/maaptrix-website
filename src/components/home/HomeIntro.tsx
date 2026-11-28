@@ -50,7 +50,7 @@ export default function HomeIntro() {
 
             <Link
               href="/about"
-              className="group mt-9 inline-flex items-center gap-2 text-[16px] font-semibold text-brand-blue hover:text-brand-blue-dark"
+              className="group mt-[26px] -mb-2.5 inline-flex items-center gap-2 py-2.5 text-[16px] font-semibold text-brand-blue hover:text-brand-blue-dark"
             >
               Learn More About Us
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

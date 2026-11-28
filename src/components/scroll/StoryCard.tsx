@@ -5,7 +5,7 @@ import { MiniFrame, type MiniVisual } from "@/components/scroll/MiniUI";
 /* ---------------------------------------------------------- Card layout */
 
 export type StoryCardData = {
-  num: string;
+  num?: string;
   eyebrow?: string;
   title: string;
   text: string;
@@ -19,16 +19,18 @@ export type StoryCardData = {
 
 export function StoryCard({ num, eyebrow, title, text, points, icon: Icon, visualTitle, visual, media, footer }: StoryCardData) {
   return (
-    <article className="grid overflow-hidden rounded-[24px] border border-[#CFE4FF] bg-[linear-gradient(135deg,#FFFFFF_0%,#FFFFFF_45%,#F1F8FF_100%)] shadow-[0_-10px_40px_-26px_rgba(11,27,54,0.35),0_18px_40px_-28px_rgba(20,90,160,0.35)] md:min-h-[440px] md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:min-h-[480px] lg:rounded-[28px]">
+    <article className="grid grid-cols-1 overflow-hidden rounded-[24px] border border-[#CFE4FF] bg-[linear-gradient(135deg,#FFFFFF_0%,#FFFFFF_45%,#F1F8FF_100%)] shadow-[0_-10px_40px_-26px_rgba(11,27,54,0.35),0_18px_40px_-28px_rgba(20,90,160,0.35)] md:min-h-[440px] md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:min-h-[480px] lg:rounded-[28px]">
       <div className="flex flex-col p-5 sm:p-7 lg:p-10">
         <div className="flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-[#EAF5FF] text-[#1683F5] lg:h-12 lg:w-12">
             <Icon className="h-5 w-5 lg:h-6 lg:w-6" aria-hidden />
           </span>
-          <span className="font-display text-[14px] font-bold text-[#1683F5]">
-            {num}
-            {eyebrow && <span className="ml-2 font-semibold uppercase tracking-[0.12em] text-[#8FA3BA]">{eyebrow}</span>}
-          </span>
+          {(num || eyebrow) && (
+            <span className="font-display text-[14px] font-bold text-[#1683F5]">
+              {num}
+              {eyebrow && <span className={`${num ? "ml-2 " : ""}font-semibold uppercase tracking-[0.12em] text-[#8FA3BA]`}>{eyebrow}</span>}
+            </span>
+          )}
         </div>
         <h3 className="mt-4 font-display text-[23px] font-bold leading-[1.15] tracking-tight text-[#0B1B36] sm:text-[26px] lg:mt-6 lg:text-[32px]">
           {title}

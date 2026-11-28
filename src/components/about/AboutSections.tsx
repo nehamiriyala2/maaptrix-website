@@ -287,7 +287,7 @@ export function AboutMissionVision() {
           {/* Vision */}
           <Reveal
             delay={0.08}
-            className="relative flex flex-col justify-between rounded-[28px] bg-[linear-gradient(145deg,#0B1B36_0%,#102A54_100%)] p-8 text-white sm:p-10 lg:p-12 shadow-[0_20px_50px_-20px_rgba(11,27,54,0.4)]"
+            className="relative flex flex-col justify-between rounded-[28px] bg-[linear-gradient(145deg,#0B1B36_0%,#102A54_100%)] p-6 text-white sm:p-10 lg:p-12 shadow-[0_20px_50px_-20px_rgba(11,27,54,0.4)]"
           >
             <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px]" aria-hidden>
               <div className="absolute -right-20 -top-24 h-[420px] w-[420px] rounded-full bg-brand-blue/20 blur-[90px]" />
@@ -296,7 +296,7 @@ export function AboutMissionVision() {
 
             <div className="relative z-10">
               <SectionEyebrow light>OUR VISION</SectionEyebrow>
-              <h2 className="mt-5 font-display text-[32px] leading-[1.08] sm:text-[40px] lg:text-[46px] font-bold tracking-tight">
+              <h2 className="mt-5 font-display text-[28px] leading-[1.1] min-[375px]:text-[32px] min-[375px]:leading-[1.08] sm:text-[40px] lg:text-[46px] font-bold tracking-tight">
                 To build Maaptrix into a{" "}
                 <span className="text-[#4DA8FF]">trusted Indian software product company</span>
               </h2>

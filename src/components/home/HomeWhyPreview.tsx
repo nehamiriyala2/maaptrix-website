@@ -4,7 +4,7 @@ import Reveal from "@/components/Reveal";
 
 export default function HomeWhyPreview() {
   return (
-    <section className="bg-white py-16 sm:py-20" aria-labelledby="home-why-heading">
+    <section className="bg-white pb-16 pt-10 sm:pb-20 sm:pt-12 lg:pt-8" aria-labelledby="home-why-heading">
       <div className="page-container">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
           {/* Left: editorial intro */}

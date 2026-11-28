@@ -40,7 +40,7 @@ export default function FeatureScroll({ features, label }: { features: Feature[]
   const current = features[active];
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
       {/* Scrolling content */}
       <div>
         {features.map((f, i) => {

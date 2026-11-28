@@ -78,14 +78,12 @@ function SafetyStrip() {
 }
 
 function ProductCopy({
-  num,
   icon: Icon,
   name,
   desc,
   features,
   href,
 }: {
-  num: string;
   icon: LucideIcon;
   name: string;
   desc: string;
@@ -94,9 +92,8 @@ function ProductCopy({
 }) {
   return (
     <div>
-      <span className="inline-flex items-center gap-2.5 rounded-full border border-[#CFE4FF] bg-white px-3.5 py-1.5 text-[13px] font-bold text-brand-blue">
-        <Icon className="h-4 w-4" aria-hidden />
-        {num}
+      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#CFE4FF] bg-white text-brand-blue">
+        <Icon className="h-5 w-5" aria-hidden />
       </span>
       <h3 className="mt-5 font-display text-[30px] font-bold leading-[1.1] tracking-tight text-brand-navy sm:text-[36px] lg:text-[40px]">
         {name}
@@ -152,7 +149,6 @@ export default function HomeProducts() {
             </Reveal>
             <Reveal delay={0.08} className="order-1 lg:order-2 lg:sticky lg:top-28 lg:self-start lg:pt-6">
               <ProductCopy
-                num="Product 01"
                 icon={Bus}
                 name="Maaptrix School Transportation"
                 desc="A connected transport platform for school administrators, drivers and parents, with live vehicle tracking, route visibility, safety workflows and parent alerts."
@@ -173,7 +169,6 @@ export default function HomeProducts() {
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-12 xl:gap-14">
             <Reveal className="lg:sticky lg:top-28 lg:self-start lg:pt-6">
               <ProductCopy
-                num="Product 02"
                 icon={GraduationCap}
                 name="Maaptrix School Management"
                 desc="A complete school management platform designed to streamline academic and administrative operations."

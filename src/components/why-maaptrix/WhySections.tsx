@@ -196,7 +196,7 @@ export function WhyApproach() {
                   <p className={`mt-2.5 flex-1 text-[15px] leading-[1.6] ${BODY}`}>{desc}</p>
                   <Link
                     href="/how-we-work"
-                    className="mt-5 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-[#1683F7]"
+                    className="mt-2.5 -mb-2.5 inline-flex items-center gap-1.5 py-2.5 text-[14.5px] font-semibold text-[#1683F7]"
                   >
                     Learn More
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
@@ -240,13 +240,19 @@ export function WhyImpact() {
               From school <strong className={`font-semibold ${NAVY}`}>transportation</strong> to academic management,
               Maaptrix helps organizations run better with technology that understands their day-to-day needs.
             </p>
-            <ul className="mt-7 flex flex-wrap gap-3">
+            {/* Always three chips in one row. Icon sits above the label where the
+                column is narrow (phones, and lg where the text column is half width);
+                beside it where there is room (sm–md, xl and up). */}
+            <ul className="mt-7 grid grid-cols-3 gap-2 sm:gap-3">
               {CHIPS.map(({ icon: Icon, label }) => (
-                <li key={label[1]} className="flex items-center gap-3 rounded-xl border border-[#CFE4FF] bg-white px-4 py-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E8F3FF] text-[#1683F7]">
+                <li
+                  key={label[1]}
+                  className="flex min-w-0 flex-col items-center gap-1.5 rounded-xl border border-[#CFE4FF] bg-white px-1 py-3 text-center sm:flex-row sm:gap-2.5 sm:px-3 sm:text-left lg:flex-col lg:gap-1.5 lg:text-center xl:flex-row xl:gap-2.5 xl:text-left"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E8F3FF] text-[#1683F7]">
                     <Icon className="h-[18px] w-[18px]" aria-hidden />
                   </span>
-                  <span className={`text-[13.5px] font-semibold leading-tight ${NAVY}`}>
+                  <span className={`text-[11px] font-semibold leading-tight min-[375px]:text-[12px] sm:text-[13.5px] ${NAVY}`}>
                     {label[0]}
                     <br />
                     {label[1]}

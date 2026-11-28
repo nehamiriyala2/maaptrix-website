@@ -14,7 +14,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function HomeHero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#F2F8FD] via-[#FFFFFF] to-[#FFFFFF] pb-12 pt-8 text-brand-navy sm:pb-16 sm:pt-10 lg:pb-18 lg:pt-12">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#F2F8FD] via-[#FFFFFF] to-[#FFFFFF] pb-4 pt-6 text-brand-navy sm:pb-6 sm:pt-8 lg:pb-0 lg:pt-6">
       {/* Soft organic ambient lighting and wave glow */}
       <div
         className="pointer-events-none absolute -left-20 top-0 h-[520px] w-[520px] rounded-full bg-[#E0F2FE]/70 blur-[120px]"
@@ -104,28 +104,30 @@ export default function HomeHero() {
             </div>
 
             {/* 3 Modern Feature Cards in Segmented Bar */}
-            <div className="mt-8 inline-flex flex-col sm:flex-row items-stretch sm:items-center divide-y sm:divide-y-0 sm:divide-x divide-[#E2EEFC] rounded-[18px] border border-[#DCE9F6] bg-white/95 p-1.5 sm:p-2 shadow-[0_6px_20px_rgba(16,42,86,0.05)] backdrop-blur-md">
-              <div className="flex items-center gap-2.5 px-4 py-2">
+            {/* Mobile: three equal columns side by side (icon above label).
+                sm and up: the original single inline row. */}
+            <div className="mt-8 grid grid-cols-3 divide-x divide-[#E2EEFC] rounded-[18px] border border-[#DCE9F6] bg-white/95 p-1.5 shadow-[0_6px_20px_rgba(16,42,86,0.05)] backdrop-blur-md sm:inline-flex sm:flex-row sm:items-center sm:p-2">
+              <div className="flex flex-col items-center gap-1.5 px-1 py-2 text-center sm:flex-row sm:gap-2.5 sm:px-4 sm:text-left">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EAF4FF] text-[#1683F7]">
                   <Shield className="h-5 w-5" strokeWidth={2.2} />
                 </span>
-                <span className="text-[13px] font-bold leading-tight text-[#0A1B39]">
+                <span className="text-[12px] font-bold leading-tight text-[#0A1B39] sm:text-[13px]">
                   Trusted<br />Technology
                 </span>
               </div>
-              <div className="flex items-center gap-2.5 px-4 py-2">
+              <div className="flex flex-col items-center gap-1.5 px-1 py-2 text-center sm:flex-row sm:gap-2.5 sm:px-4 sm:text-left">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EAF4FF] text-[#1683F7]">
                   <Users className="h-5 w-5" strokeWidth={2.2} />
                 </span>
-                <span className="text-[13px] font-bold leading-tight text-[#0A1B39]">
+                <span className="text-[12px] font-bold leading-tight text-[#0A1B39] sm:text-[13px]">
                   Connected<br />Communities
                 </span>
               </div>
-              <div className="flex items-center gap-2.5 px-4 py-2">
+              <div className="flex flex-col items-center gap-1.5 px-1 py-2 text-center sm:flex-row sm:gap-2.5 sm:px-4 sm:text-left">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EAF4FF] text-[#1683F7]">
                   <BarChart3 className="h-5 w-5" strokeWidth={2.2} />
                 </span>
-                <span className="text-[13px] font-bold leading-tight text-[#0A1B39]">
+                <span className="text-[12px] font-bold leading-tight text-[#0A1B39] sm:text-[13px]">
                   Smarter<br />Operations
                 </span>
               </div>

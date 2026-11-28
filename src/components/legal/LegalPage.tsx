@@ -133,7 +133,7 @@ export default function LegalPage({ eyebrow, document }: { eyebrow: string; docu
 
       <section className="bg-[#F3F8FF] pb-16 sm:pb-20 lg:pb-24">
         <div className="page-container">
-          <div className="relative z-10 mx-auto -mt-14 max-w-[960px] rounded-[20px] border border-[#DCE9F6] bg-white px-5 py-8 shadow-[0_28px_60px_-40px_rgba(16,42,86,0.45)] sm:-mt-16 sm:px-10 sm:py-10 lg:-mt-20 lg:px-14 lg:py-12">
+          <div className="relative z-10 mx-auto -mt-14 max-w-[960px] rounded-[20px] border border-[#DCE9F6] bg-white px-4 py-7 shadow-[0_28px_60px_-40px_rgba(16,42,86,0.45)] sm:-mt-16 sm:px-10 sm:py-10 lg:-mt-20 lg:px-14 lg:py-12">
             {document.lastUpdated && (
               <div className="inline-flex items-center gap-3 rounded-[12px] border border-white/10 bg-[linear-gradient(135deg,#10233F_0%,#0B1B36_100%)] py-1.5 pl-1.5 pr-4 shadow-[0_10px_24px_-14px_rgba(11,27,54,0.7)]">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-white shadow-[0_2px_6px_rgba(0,0,0,0.25)]">
@@ -147,12 +147,12 @@ export default function LegalPage({ eyebrow, document }: { eyebrow: string; docu
 
             <aside
               aria-label="Document status"
-              className={`flex items-center gap-4 rounded-[14px] border border-[#FFD98A]/45 bg-[linear-gradient(135deg,#10233F_0%,#0B1B36_100%)] px-4 py-3.5 shadow-[0_14px_30px_-18px_rgba(11,27,54,0.75)] sm:px-5 sm:py-4 ${
+              className={`flex items-start gap-3 rounded-[14px] border border-[#FFD98A]/45 bg-[linear-gradient(135deg,#10233F_0%,#0B1B36_100%)] px-3.5 py-3.5 shadow-[0_14px_30px_-18px_rgba(11,27,54,0.75)] sm:items-center sm:gap-4 sm:px-5 sm:py-4 ${
                 document.lastUpdated ? "mt-5" : ""
               }`}
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.25)]">
-                <DocumentIcon title="Document icon" className="h-10 w-10" />
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.25)] sm:h-12 sm:w-12">
+                <DocumentIcon title="Document icon" className="h-8 w-8 sm:h-10 sm:w-10" />
               </span>
               <p className="text-[14.5px] leading-[1.6] text-white/85 sm:text-[15px]">
                 <strong className="font-semibold text-[#FFD98A]">Draft under review.</strong> This {document.title} is a

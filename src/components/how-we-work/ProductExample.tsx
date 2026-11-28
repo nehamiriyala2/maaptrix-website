@@ -158,7 +158,7 @@ export default function ProductExample() {
         <div className="mt-10 text-center">
           <Link
             href="/products/school-transport"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-blue-dark transition-colors"
+            className="-my-2.5 inline-flex items-center gap-2 py-2.5 text-sm font-semibold text-brand-blue hover:text-brand-blue-dark transition-colors"
           >
             <span>Explore the School Transport Management System</span>
             <ArrowRight className="h-4 w-4" />

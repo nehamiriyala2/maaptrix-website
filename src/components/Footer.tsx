@@ -27,8 +27,10 @@ const LEGAL_LINKS = [
 ];
 
 const HEAD = "text-[13px] font-bold uppercase tracking-[0.12em] text-[#38BDF8]";
+// Links get a 40px-tall touch area on mobile/tablet (list gaps shrink to match);
+// desktop keeps the original compact rhythm.
 const LINK =
-  "rounded-sm text-[15px] text-white/70 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BDF8]";
+  "inline-flex min-h-10 items-center lg:min-h-0 rounded-sm text-[15px] text-white/70 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BDF8]";
 
 export default function Footer() {
   const pathname = usePathname();
@@ -68,7 +70,7 @@ export default function Footer() {
 
           <div className="lg:col-span-2">
             <p className={HEAD}>Company</p>
-            <ul className="mt-5 flex flex-col gap-3">
+            <ul className="mt-3 flex flex-col lg:mt-5 lg:gap-3">
               {NAV_LINKS.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className={LINK}>
@@ -81,7 +83,7 @@ export default function Footer() {
 
           <div className="lg:col-span-2">
             <p className={HEAD}>Products</p>
-            <ul className="mt-5 flex flex-col gap-3">
+            <ul className="mt-3 flex flex-col lg:mt-5 lg:gap-3">
               {PRODUCT_LINKS.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className={LINK}>
@@ -95,7 +97,7 @@ export default function Footer() {
               <p id="footer-legal-heading" className={HEAD}>
                 Legal
               </p>
-              <ul className="mt-5 flex flex-col gap-3">
+              <ul className="mt-3 flex flex-col lg:mt-5 lg:gap-3">
                 {LEGAL_LINKS.map((l) => (
                   <li key={l.href}>
                     <Link href={l.href} className={LINK}>

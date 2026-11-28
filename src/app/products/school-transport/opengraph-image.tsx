@@ -8,5 +8,5 @@ export const contentType = "image/png";
 export const dynamic = "force-static";
 
 export default function Image() {
-  return renderShareImage({ path: "/products/school-transport", eyebrow: "Product 01 · School Transport", title: "School Transport Management System" });
+  return renderShareImage({ path: "/products/school-transport", eyebrow: "School Transport", title: "School Transport Management System" });
 }

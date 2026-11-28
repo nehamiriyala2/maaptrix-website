@@ -86,8 +86,8 @@ export default function Navbar() {
             aria-label="Maaptrix Home"
           >
             <Logo
-              imageClassName="h-7.5 w-7.5 lg:h-8 lg:w-8 rounded-md object-contain"
-              wordmarkClassName="text-[1.18rem] lg:text-[1.28rem] font-bold font-display tracking-tight text-brand-navy"
+              imageClassName="h-9 w-9 lg:h-10 lg:w-10 rounded-md object-contain"
+              wordmarkClassName="text-[1.3rem] lg:text-[1.45rem] font-bold font-display tracking-tight text-brand-navy"
             />
           </Link>
 
@@ -208,8 +208,9 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] text-brand-navy transition-colors hover:bg-brand-blue-light"
+              className="-mr-1 inline-flex h-11 w-11 items-center justify-center rounded-[10px] text-brand-navy transition-colors hover:bg-brand-blue-light"
               aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
             >
               {open ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
             </button>
@@ -256,7 +257,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.22, ease: "easeInOut" }}
-              className="max-h-[calc(100vh-64px)] overflow-y-auto border-t border-[#E6EEF7] bg-white px-5 pb-6 pt-3 shadow-[0_20px_30px_-20px_rgba(16,42,86,0.3)] lg:hidden"
+              className="max-h-[calc(100vh-64px)] supports-[height:100dvh]:max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain border-t border-[#E6EEF7] bg-white px-5 pb-6 pt-3 shadow-[0_20px_30px_-20px_rgba(16,42,86,0.3)] lg:hidden"
             >
               <div className="flex flex-col gap-1">
                 {NAV_LINKS.map((link) => {
@@ -291,7 +292,7 @@ export default function Navbar() {
                           <Link
                             href="/products"
                             onClick={() => setOpen(false)}
-                            className="rounded-lg px-3 py-2 text-sm text-brand-navy/80 hover:bg-brand-blue-light/50"
+                            className="rounded-lg px-3 py-2.5 text-sm text-brand-navy/80 hover:bg-brand-blue-light/50"
                           >
                             All products
                           </Link>
@@ -300,7 +301,7 @@ export default function Navbar() {
                               key={href}
                               href={href}
                               onClick={() => setOpen(false)}
-                              className={`rounded-lg px-3 py-2 text-sm hover:bg-brand-blue-light/50 ${
+                              className={`rounded-lg px-3 py-2.5 text-sm hover:bg-brand-blue-light/50 ${
                                 pathname === href ? "font-semibold text-brand-blue" : "text-brand-navy/80"
                               }`}
                             >

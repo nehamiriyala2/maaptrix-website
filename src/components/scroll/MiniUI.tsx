@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { LucideIcon } from "lucide-react";
 import { Bus, Check, MapPin, Send } from "lucide-react";
 
@@ -165,8 +166,12 @@ function NetworkUI({ center, nodes }: Extract<MiniVisual, { kind: "network" }>) 
       {nodes.map((n, i) => (
         <span
           key={n}
-          className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-[10px] border border-[#D5E8FA] bg-white px-2.5 py-1.5 text-[11.5px] font-semibold text-[#0B1B36] shadow-[0_4px_12px_rgba(30,90,150,0.10)]"
-          style={{ left: `${pos[i][0]}%`, top: `${pos[i][1]}%` }}
+          // On narrow screens edge nodes are pinned to the frame edges so their
+          // labels are never clipped; from sm up they centre on their anchor point.
+          className={`absolute flex -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-[10px] border border-[#D5E8FA] bg-white px-2.5 py-1.5 text-[11.5px] font-semibold text-[#0B1B36] shadow-[0_4px_12px_rgba(30,90,150,0.10)] sm:right-auto sm:left-(--node-x) sm:-translate-x-1/2 ${
+            pos[i][0] < 50 ? "left-0" : "right-0"
+          }`}
+          style={{ "--node-x": `${pos[i][0]}%`, top: `${pos[i][1]}%` } as CSSProperties}
         >
           <Check className="h-3 w-3 text-[#1683F5]" strokeWidth={3} />
           {n}

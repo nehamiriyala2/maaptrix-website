@@ -37,7 +37,7 @@ export default function ProductDetailHero({
 
       <div className="page-container relative">
         <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-1.5 text-[13px] text-slate-500">
-          <Link href="/products" className="hover:text-brand-blue">
+          <Link href="/products" className="-my-3 shrink-0 py-3 hover:text-brand-blue">
             Products
           </Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden />

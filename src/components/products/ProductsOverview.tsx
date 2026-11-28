@@ -30,7 +30,6 @@ function ProductActions({ href }: { href: string }) {
 
 const PRODUCTS: StoryCardData[] = [
   {
-    num: "Product 01",
     icon: Bus,
     title: "School Transport Management System",
     text: "A connected platform for school transport: administrators, drivers and parents share live, organized and safety-focused transport information.",
@@ -44,7 +43,6 @@ const PRODUCTS: StoryCardData[] = [
     footer: <ProductActions href="/products/school-transport" />,
   },
   {
-    num: "Product 02",
     icon: GraduationCap,
     title: "Small School Management Module",
     text: "Essential digital administration for smaller schools and kindergartens, without the complexity of a large enterprise platform.",
@@ -80,7 +78,7 @@ export default function ProductsOverview() {
         <div className="mt-10">
           <StackedCards>
             {PRODUCTS.map((p) => (
-              <StoryCard key={p.num} {...p} />
+              <StoryCard key={p.title} {...p} />
             ))}
           </StackedCards>
         </div>

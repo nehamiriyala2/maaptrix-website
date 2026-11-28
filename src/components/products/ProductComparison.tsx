@@ -68,7 +68,6 @@ export default function ProductComparison() {
                       <Icon className="h-6 w-6" strokeWidth={1.8} aria-hidden />
                     </span>
                     <div>
-                      <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/75">Product {num}</p>
                       <h3 className="font-display text-[22px] font-bold leading-tight sm:text-[24px]">{name}</h3>
                     </div>
                   </div>

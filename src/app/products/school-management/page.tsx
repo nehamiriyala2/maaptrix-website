@@ -15,7 +15,7 @@ export default function SchoolManagementPage() {
   return (
     <>
       <ProductDetailHero
-        eyebrow="Product 02 · School Management"
+        eyebrow="School Management"
         title="Small School"
         titleAccent="Management Module"
         description="A lightweight subscription module intended for smaller schools and kindergartens that need essential digital administration without the complexity of a large enterprise school-management platform."

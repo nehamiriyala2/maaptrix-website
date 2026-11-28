@@ -52,11 +52,11 @@ export default function SchoolTransportProduct() {
           </Reveal>
 
           {/* Role Navigation Tabs */}
-          <div className="mt-6 flex items-center gap-2 border-b border-slate-200 pb-2">
+          <div className="mt-6 grid grid-cols-3 gap-1.5 border-b border-slate-200 pb-2 sm:flex sm:items-center sm:gap-2">
             <button
               type="button"
               onClick={() => setActiveRole("admin")}
-              className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`min-h-11 rounded-xl px-2 py-2 text-xs leading-tight sm:px-4 sm:text-sm font-bold transition-all cursor-pointer ${
                 activeRole === "admin"
                   ? "bg-brand-navy text-white shadow-xs"
                   : "bg-slate-100 text-brand-navy/70 hover:bg-slate-200"
@@ -67,7 +67,7 @@ export default function SchoolTransportProduct() {
             <button
               type="button"
               onClick={() => setActiveRole("driver")}
-              className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`min-h-11 rounded-xl px-2 py-2 text-xs leading-tight sm:px-4 sm:text-sm font-bold transition-all cursor-pointer ${
                 activeRole === "driver"
                   ? "bg-brand-navy text-white shadow-xs"
                   : "bg-slate-100 text-brand-navy/70 hover:bg-slate-200"
@@ -78,7 +78,7 @@ export default function SchoolTransportProduct() {
             <button
               type="button"
               onClick={() => setActiveRole("parent")}
-              className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`min-h-11 rounded-xl px-2 py-2 text-xs leading-tight sm:px-4 sm:text-sm font-bold transition-all cursor-pointer ${
                 activeRole === "parent"
                   ? "bg-brand-navy text-white shadow-xs"
                   : "bg-slate-100 text-brand-navy/70 hover:bg-slate-200"

@@ -8,5 +8,5 @@ export const contentType = "image/png";
 export const dynamic = "force-static";
 
 export default function Image() {
-  return renderShareImage({ path: "/products/school-management", eyebrow: "Product 02 · School Management", title: "Small School Management Module" });
+  return renderShareImage({ path: "/products/school-management", eyebrow: "School Management", title: "Small School Management Module" });
 }
