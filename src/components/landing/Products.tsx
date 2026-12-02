@@ -7,11 +7,15 @@ import {
   BookOpen,
   Bus,
   CalendarCheck,
+  Gauge,
   GraduationCap,
+  History,
   IdCard,
+  MapPin,
   MessagesSquare,
   Navigation,
   Route,
+  Siren,
   UserCheck,
   Users,
   type LucideIcon,
@@ -42,13 +46,13 @@ const SCHOOL_FEATURES: Feature[] = [
   { icon: Bell, label: "Notifications" },
 ];
 
-const SAFETY_STEPS: { img: string; label: string; sos?: boolean }[] = [
-  { img: "/images/safety/live-tracking.png", label: "Live Tracking" },
-  { img: "/images/safety/attendance.png", label: "Pickup/Drop Attendance" },
-  { img: "/images/safety/speed-monitoring.png", label: "Speed Monitoring" },
-  { img: "/images/safety/parent-alerts.png", label: "Parent Alerts" },
-  { img: "/images/safety/sos.png", label: "SOS", sos: true },
-  { img: "/images/safety/route-replay.png", label: "Route Replay" },
+const SAFETY_STEPS: { icon: LucideIcon; label: string }[] = [
+  { icon: MapPin, label: "Live Tracking" },
+  { icon: UserCheck, label: "Pickup/Drop Attendance" },
+  { icon: Gauge, label: "Speed Monitoring" },
+  { icon: BellRing, label: "Parent Alerts" },
+  { icon: Siren, label: "SOS" },
+  { icon: History, label: "Route Replay" },
 ];
 
 /** Student Safety at Every Step, drawn as a bus route with six stops (its own light sky-blue section, below the brand-blue transport block). */
@@ -84,26 +88,11 @@ function SafetyRoute() {
           />
           <DrawLine axis="y" duration={1.5} delay={0.15} className="absolute bottom-8 left-[31px] top-8 w-[2px] bg-mx-azure lg:hidden" />
           <DrawLine duration={1.5} delay={0.15} className="absolute left-[calc(100%/12)] right-[calc(100%/12)] top-[31px] hidden h-[2px] bg-mx-azure lg:block" />
-          {SAFETY_STEPS.map(({ img, label }, i) => (
+          {SAFETY_STEPS.map(({ icon: Icon, label }, i) => (
             <StaggerItem as="li" kind="pop" key={label} className="group relative flex items-center gap-5 py-3 lg:flex-col lg:gap-0 lg:py-0 lg:text-center">
-              {/* Plain, flat icon tile: one brand colour, fine border, no gradients or gloss */}
-              <span
-                className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-[18px] border border-[#D3E0F2] bg-white transition-colors duration-300 group-hover:border-mx-azure"
-              >
-                {/* Same icon artwork, recoloured to the theme blue: greyscale image + a blue "color" blend layer (white stays white) */}
-                <span className="relative block h-8 w-8">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={img}
-                    alt=""
-                    width={32}
-                    height={32}
-                    loading="lazy"
-                    className="h-8 w-8 object-contain grayscale brightness-[1.15] contrast-[0.9]"
-                    aria-hidden
-                  />
-                  <span className="pointer-events-none absolute inset-0 bg-[#1E88FF] mix-blend-color" aria-hidden />
-                </span>
+              {/* Plain outline icon in the theme blue on a white tile with a fine border */}
+              <span className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-[18px] border border-[#D3E0F2] bg-white text-mx-azure transition-colors duration-300 group-hover:border-mx-azure">
+                <Icon className="h-[26px] w-[26px]" strokeWidth={1.6} aria-hidden />
               </span>
               <span className="lg:mt-6">
                 <span className="mx-num block text-[17px] text-mx-muted">{String(i + 1).padStart(2, "0")}</span>

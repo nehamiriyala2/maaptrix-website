@@ -77,8 +77,15 @@ export default function Hero() {
             </span>
           </p>
 
-          <RevealLines as="h1" trigger="load" delay={0.1} id="home-hero-heading" className="nx-display mt-7">
-            Technology That Simplifies <span className="nx-grad whitespace-nowrap">Real-World</span> Operations.
+          {/* Same serif display type as the other homepage headings (Fraunces + italic azure accent). */}
+          <RevealLines
+            as="h1"
+            trigger="load"
+            delay={0.1}
+            id="home-hero-heading"
+            className="mx-display mt-7 text-[clamp(2.6rem,1.5rem+3.4vw,4.75rem)]"
+          >
+            Technology That Simplifies <span className="mx-em whitespace-nowrap">Real-World</span> Operations.
           </RevealLines>
 
           <BlurFadeText trigger="load" delay={0.3} className="nx-lead mt-7 max-w-[540px]">
