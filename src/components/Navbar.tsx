@@ -33,6 +33,10 @@ const PRODUCT_LINKS = [
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+// Full horizontal navigation from 1024px (Tailwind `lg`); hamburger drawer below that.
+// Keep in sync with the `lg:` classes in this file.
+const DESKTOP_QUERY = "(min-width: 1024px)";
+
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -56,6 +60,25 @@ export default function Navbar() {
       window.removeEventListener("scroll", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
+  }, []);
+
+  // The drawer exists only below the desktop breakpoint. If the viewport grows into desktop
+  // (window resize, zoom, rotation) while it is open, close it so the open state (and the body
+  // scroll lock) can never leak into the desktop layout or reappear when shrinking again.
+  useEffect(() => {
+    const mq = window.matchMedia(DESKTOP_QUERY);
+    const onChange = () => {
+      if (mq.matches) {
+        setOpen(false);
+        setMobileProductsOpen(false);
+      } else {
+        setSearchOpen(false);
+        setProductsOpen(false);
+      }
+    };
+    onChange();
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
 
   useEffect(() => {
@@ -84,6 +107,7 @@ export default function Navbar() {
     setOpen(false);
     setSearchOpen(false);
     setProductsOpen(false);
+    setMobileProductsOpen(false);
   }
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
@@ -96,7 +120,7 @@ export default function Navbar() {
       <div className="page-container pt-2.5">
       <nav
         aria-label="Main"
-        className={`pointer-events-auto flex h-[60px] items-center justify-between gap-6 rounded-full border pl-4 pr-2 transition-[background-color,box-shadow,border-color] duration-500 ease-[var(--nx-ease)] sm:pl-5 ${
+        className={`pointer-events-auto flex h-[60px] items-center justify-between gap-3 rounded-full border pl-4 pr-2 transition-[background-color,box-shadow,border-color] duration-500 ease-[var(--nx-ease)] sm:pl-5 xl:gap-6 ${
           open
             ? "border-nx-line bg-white"
             : raised
@@ -111,16 +135,16 @@ export default function Navbar() {
           aria-label="Maaptrix Home"
         >
           <Logo
-            imageClassName="h-11 w-11 xl:h-12 xl:w-12"
-            wordmarkClassName="nx-font text-[1.5rem] font-extrabold tracking-[-0.04em] text-nx-ink xl:text-[1.65rem]"
+            imageClassName="h-11 w-11 lg:h-10 lg:w-10 xl:h-12 xl:w-12"
+            wordmarkClassName="nx-font text-[1.5rem] font-extrabold tracking-[-0.04em] text-nx-ink lg:text-[1.35rem] xl:text-[1.65rem]"
           />
         </Link>
 
         {/* Desktop links */}
-        <ul className="hidden items-center gap-0.5 xl:flex">
+        <ul className="hidden items-center gap-0.5 lg:flex">
           {NAV_LINKS.map((link) => {
             const active = isActive(link.href);
-            const cls = `relative isolate inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[15.5px] font-medium tracking-[-0.005em] transition-colors duration-200 2xl:px-4 focus-visible:outline-2 focus-visible:outline-nx-blue ${
+            const cls = `relative isolate inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[14.5px] font-medium tracking-[-0.005em] transition-colors duration-200 xl:px-3.5 xl:text-[15.5px] 2xl:px-4 focus-visible:outline-2 focus-visible:outline-nx-blue ${
               active ? "font-semibold text-nx-blue" : "text-nx-ink/75 hover:bg-nx-canvas hover:text-nx-ink"
             }`;
             // Active pill slides between links when the route changes.
@@ -215,7 +239,7 @@ export default function Navbar() {
         </ul>
 
         {/* Right: quick search + Request a Demo */}
-        <div className="hidden items-center gap-2 xl:flex">
+        <div className="hidden shrink-0 items-center gap-1 lg:flex xl:gap-2">
           <button
             type="button"
             onClick={() => setSearchOpen((v) => !v)}
@@ -227,14 +251,21 @@ export default function Navbar() {
           </button>
           <Link href="/contact?type=demo" className="nx-btn nx-btn-primary nx-btn-sm">
             Request a Demo
-            <ArrowRight aria-hidden />
+            <ArrowRight className="hidden xl:inline" aria-hidden />
+          </Link>
+        </div>
+
+        {/* Tablet: keep the primary CTA visible beside the menu button */}
+        <div className="ml-auto hidden items-center md:flex lg:hidden">
+          <Link href="/contact?type=demo" className="nx-btn nx-btn-primary nx-btn-sm">
+            Request a Demo
           </Link>
         </div>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-nx-line bg-white text-nx-ink transition-colors hover:bg-nx-canvas xl:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-nx-line bg-white text-nx-ink transition-colors hover:bg-nx-canvas lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -252,7 +283,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2, ease: EASE }}
-            className="page-container pointer-events-auto mt-2 hidden xl:block"
+            className="page-container pointer-events-auto mt-2 hidden lg:block"
           >
             <div className="flex items-center gap-3 rounded-[24px] border border-nx-line bg-white/95 p-2.5 shadow-[var(--nx-shadow-md)] backdrop-blur-xl">
               <label className="flex flex-1 items-center gap-3 rounded-full border border-nx-line bg-nx-canvas px-4 py-2.5">
@@ -286,7 +317,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: EASE }}
-            className="pointer-events-auto fixed inset-x-0 bottom-0 top-[76px] flex flex-col overflow-y-auto overscroll-contain border-t border-nx-line bg-white xl:hidden"
+            className="pointer-events-auto fixed inset-x-0 bottom-0 top-[76px] flex flex-col overflow-y-auto overscroll-contain border-t border-nx-line bg-white lg:hidden"
           >
             <ul className="page-container flex flex-col gap-1 py-4">
               {NAV_LINKS.map((link) => {
