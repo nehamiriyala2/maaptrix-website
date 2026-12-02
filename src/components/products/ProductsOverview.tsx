@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Bus, Check, GraduationCap, type LucideIcon } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import { ClipReveal, Stagger, StaggerItem } from "@/components/motion/Motion";
 import Photo from "@/components/v2/Photo";
 import SectionTitle from "@/components/v2/SectionTitle";
 
@@ -37,7 +38,7 @@ export default function ProductsOverview() {
   return (
     <section id="overview" className="scroll-mt-24 bg-white py-20 sm:py-24 lg:py-32" aria-labelledby="overview-heading">
       <div className="page-container">
-        <Reveal>
+        <Reveal y={0} x={-28} duration={0.8}>
           <SectionTitle
             eyebrow="Product Ecosystem"
             id="overview-heading"
@@ -50,7 +51,8 @@ export default function ProductsOverview() {
         <div className="mt-16 space-y-20 lg:mt-24 lg:space-y-28">
           {PRODUCTS.map(({ icon: Icon, label, title, text, points, href, photo }, i) => (
             <article key={title} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-              <Reveal className={`lg:col-span-6 ${i % 2 ? "lg:order-2" : ""}`}>
+              {/* Showcase: each image wipes in from its outer edge while the copy slides in from the other side. */}
+              <ClipReveal from={i % 2 ? "right" : "left"} duration={1.1} className={`rounded-[24px] lg:col-span-6 ${i % 2 ? "lg:order-2" : ""}`}>
                 <Photo
                   name={photo.name}
                   alt={photo.alt}
@@ -59,22 +61,23 @@ export default function ProductsOverview() {
                   sizes="(min-width: 1024px) 620px, 100vw"
                   className="rounded-[24px]"
                 />
-              </Reveal>
-              <Reveal delay={0.08} className={`lg:col-span-6 ${i % 2 ? "lg:order-1" : ""}`}>
+              </ClipReveal>
+              <Reveal y={0} x={i % 2 ? -36 : 36} delay={0.2} duration={0.9} className={`lg:col-span-6 ${i % 2 ? "lg:order-1" : ""}`}>
                 <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#0757C9]">
                   <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                   {label}
                 </span>
                 <h3 className="mt-4 font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#10233F] sm:text-[38px]">{title}</h3>
                 <p className="ds-lead mt-5">{text}</p>
-                <ul className="mt-8 border-t border-[#DDF1FF]">
+                {/* Each product lists its points at its own cadence. */}
+                <Stagger as="ul" stagger={i % 2 ? 0.14 : 0.09} delay={0.45} className="mt-8 border-t border-[#DDF1FF]">
                   {points.map((p) => (
-                    <li key={p} className="flex items-center gap-3 border-b border-[#DDF1FF] py-3.5 text-[15.5px] font-medium text-[#10233F]">
+                    <StaggerItem as="li" kind="wipe" key={p} className="flex items-center gap-3 border-b border-[#DDF1FF] py-3.5 text-[15.5px] font-medium text-[#10233F]">
                       <Check className="h-4 w-4 shrink-0 text-[#0757C9]" strokeWidth={2} aria-hidden />
                       {p}
-                    </li>
+                    </StaggerItem>
                   ))}
-                </ul>
+                </Stagger>
                 <div className="mt-9 flex flex-wrap items-center gap-4">
                   <Link href={href} className="ds-btn ds-btn-primary">
                     Explore Product

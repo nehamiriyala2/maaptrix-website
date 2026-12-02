@@ -13,6 +13,7 @@ export default function ProductsHero() {
 
   return (
     <PageHeader
+      tone="showcase"
       eyebrow="Maaptrix Products"
       crumbs={[{ label: "Products" }]}
       title={

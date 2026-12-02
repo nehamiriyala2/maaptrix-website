@@ -15,6 +15,7 @@ export default function SchoolManagementPage() {
   return (
     <>
       <ProductDetailHero
+        tone="dashboard"
         eyebrow="School Management"
         title="Small School"
         titleAccent="Management Module"
@@ -24,6 +25,7 @@ export default function SchoolManagementPage() {
         detailsId="how-it-works"
       />
       <ProductStory
+        variant="dashboard"
         id="how-it-works"
         problem={{
           title: "Smaller schools need essential tools, not an enterprise platform.",

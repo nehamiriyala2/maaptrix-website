@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, type Variants } from "motion/react";
 import { ArrowRight, CheckCircle2, ChevronDown, Loader2, Mail, Phone, RefreshCw } from "lucide-react";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/lib/contact";
 import { trackEvent } from "@/lib/analytics";
 import { LIMITS, buildEnquiryMailto, validateEnquiry, type EnquiryErrors, type EnquiryFields } from "@/lib/enquiry";
 import Reveal from "@/components/Reveal";
+import { ImageReveal } from "@/components/motion/Motion";
+import { EASE, VIEWPORT } from "@/components/motion/variants";
 import Photo from "@/components/v2/Photo";
 
 /* Optional role: prepended to the message text so the existing backend receives it unchanged. */
@@ -34,6 +37,37 @@ const TOPIC_MESSAGES: Record<string, string> = {
 const enquiryTypeFromUrl = () =>
   new URLSearchParams(window.location.search).get("type") === "demo" ? "Demo request" : "General enquiry";
 
+/*
+ * Contact motion is deliberately quiet: fields fade up a few pixels one after another,
+ * the label of the active field takes the action colour (.mx-field in globals.css), and
+ * the form and its confirmation cross-fade instead of jumping.
+ */
+const FIELDS: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.06, delayChildren: 0.15 } },
+};
+const FIELD: Variants = {
+  hidden: { opacity: 0, y: 10 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
+};
+
+/** Keeps one AnimatePresence across the form's states so switching between them cross-fades. */
+function Swap({ view, children }: { view: string; children: ReactNode }) {
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={view}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -6 }}
+        transition={{ duration: 0.3, ease: EASE }}
+      >
+        {children}
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
 // Styling comes from the design-system .ds-input class; aria-invalid drives the red error state.
 const inputBase = "ds-input";
 const inputOk = "";
@@ -53,7 +87,7 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div>
+    <motion.div className="mx-field" variants={FIELD}>
       <label htmlFor={id} className="mb-2 block text-[14px] font-semibold text-[#10233F]">
         {label}{" "}
         {required ? (
@@ -70,7 +104,7 @@ function Field({
           {error}
         </p>
       )}
-    </div>
+    </motion.div>
   );
 }
 
@@ -171,6 +205,7 @@ function ContactForm({
 
   if (mailtoOpened && mailto) {
     return (
+      <Swap view="mailto">
       <div className="ds-card rounded-[28px] p-8 text-center sm:p-12" role="status">
         <span className="ds-icon mx-auto h-14 w-14 rounded-2xl">
           <CheckCircle2 className="h-7 w-7" aria-hidden />
@@ -205,11 +240,13 @@ function ContactForm({
           Start a new enquiry
         </button>
       </div>
+      </Swap>
     );
   }
 
   if (sent) {
     return (
+      <Swap view="sent">
       <div className="ds-card rounded-[28px] p-8 text-center sm:p-12" role="status">
         <span className="ds-icon mx-auto h-14 w-14 rounded-2xl">
           <CheckCircle2 className="h-7 w-7" aria-hidden />
@@ -232,10 +269,12 @@ function ContactForm({
           Start a new enquiry
         </button>
       </div>
+      </Swap>
     );
   }
 
   return (
+    <Swap view="form">
     <form
       ref={formRef}
       onSubmit={onSubmit}
@@ -257,7 +296,7 @@ function ContactForm({
         <input ref={honeypot} id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+      <motion.div className="mt-6 grid gap-5 sm:grid-cols-2" variants={FIELDS} initial="hidden" whileInView="show" viewport={VIEWPORT}>
         <Field id="fullName" label="Full name" required error={errors.fullName}>
           <input
             id="fullName"
@@ -348,7 +387,7 @@ function ContactForm({
             />
           </Field>
         </div>
-      </div>
+      </motion.div>
 
       {failure && (
         <div role="alert" className="mt-6 rounded-2xl border border-[#F3C4BF] bg-[#FFFBFA] px-5 py-4 text-[14px] text-[#10233F]">
@@ -379,7 +418,7 @@ function ContactForm({
         type="submit"
         disabled={submitting}
         aria-busy={submitting}
-        className="ds-btn ds-btn-primary ds-btn-lg mt-8 w-full"
+        className="ds-btn ds-btn-primary ds-btn-lg mx-btn-sheen mt-8 w-full"
       >
         {submitting ? (
           <>
@@ -394,6 +433,7 @@ function ContactForm({
         )}
       </button>
     </form>
+    </Swap>
   );
 }
 
@@ -409,13 +449,15 @@ export default function ContactSection() {
     <section className="bg-white py-16 sm:py-20 lg:py-24" aria-label="Contact details and enquiry form">
       <div className="page-container">
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
-            <h2 className="ds-h2">Let&apos;s Connect</h2>
-            <p className="ds-lead mt-4">Reach us directly, or use the form and we&apos;ll reply by email.</p>
+          <div className="lg:col-span-5">
+            <Reveal y={10} duration={0.5}>
+              <h2 className="ds-h2">Let&apos;s Connect</h2>
+              <p className="ds-lead mt-4">Reach us directly, or use the form and we&apos;ll reply by email.</p>
+            </Reveal>
 
             <dl className="mt-8 space-y-3">
-              {DETAILS.map(({ icon: Icon, label, value, href }) => (
-                <div key={label}>
+              {DETAILS.map(({ icon: Icon, label, value, href }, i) => (
+                <Reveal key={label} y={10} duration={0.5} delay={0.12 + i * 0.1}>
                   <dt className="sr-only">{label}</dt>
                   <dd>
                     <a href={href} className="ds-card ds-card-hover flex items-center gap-5 rounded-[20px] px-5 py-4">
@@ -428,21 +470,23 @@ export default function ContactSection() {
                       </span>
                     </a>
                   </dd>
-                </div>
+                </Reveal>
               ))}
             </dl>
 
-            <Photo
-              name="parent-child"
-              alt="A mother smiling as she holds her young daughter"
-              aspect="aspect-[4/3]"
-              position="object-[50%_30%]"
-              sizes="(min-width: 1024px) 480px, 100vw"
-              className="mt-8 hidden rounded-[24px] lg:block"
-            />
-          </Reveal>
+            <ImageReveal className="mt-8 hidden rounded-[24px] lg:block">
+              <Photo
+                name="parent-child"
+                alt="A mother smiling as she holds her young daughter"
+                aspect="aspect-[4/3]"
+                position="object-[50%_30%]"
+                sizes="(min-width: 1024px) 480px, 100vw"
+                className="rounded-[24px]"
+              />
+            </ImageReveal>
+          </div>
 
-          <Reveal delay={0.08} className="lg:col-span-7">
+          <Reveal y={12} duration={0.5} delay={0.08} className="lg:col-span-7">
             <ContactForm formRef={formRef} />
           </Reveal>
         </div>

@@ -1,10 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { motion, type Variants } from "framer-motion";
+import { motion } from "motion/react";
+import { heroItem, staggerContainer } from "@/components/motion/variants";
+import RevealLines from "@/components/text/RevealLines";
+import BlurFadeText from "@/components/text/BlurFadeText";
+import ShinyText from "@/components/text/ShinyText";
 import { Activity, ArrowRight, BellRing, MapPin, ShieldCheck, Users } from "lucide-react";
 import Photo from "@/components/v2/Photo";
-import { EASE } from "./motion";
+import { Magnetic, Parallax } from "@/components/motion/Motion";
+import { EASE, Float } from "./motion";
 
 const PILLARS = [
   { icon: ShieldCheck, label: "Trusted Technology" },
@@ -12,16 +17,11 @@ const PILLARS = [
   { icon: Activity, label: "Smarter Operations" },
 ];
 
-const copy: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } },
-};
-const line: Variants = {
-  hidden: { opacity: 0, y: 26 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.85, ease: EASE } },
-};
+// Buttons and pillars rise in after the headline and subtext have started.
+const copy = staggerContainer(0.09, 0.75);
+const line = heroItem;
 
-/** A floating card that pops in after the dashboard, then drifts gently (CSS, paused for reduced motion). */
+/** A floating notification card that pops in after the hero visual, then drifts gently. */
 function Floater({
   children,
   className,
@@ -40,7 +40,10 @@ function Floater({
       transition={{ duration: 0.9, delay, ease: EASE }}
       className={`absolute z-20 ${className}`}
     >
-      <div className={slow ? "nx-float-slow" : "nx-float"}>{children}</div>
+      {/* Gentle drift (Motion); stops automatically when reduced motion is requested. */}
+      <Float distance={slow ? 7 : 9} duration={slow ? 8 : 6.5} delay={slow ? 1.2 : 0}>
+        {children}
+      </Float>
     </motion.div>
   );
 }
@@ -54,35 +57,41 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 nx-grid [mask-image:radial-gradient(ellipse_80%_70%_at_70%_30%,#000_15%,transparent_75%)]"
         aria-hidden
       />
+      {/* Ambient light: both glows drift very slowly (CSS transform loop, off for reduced motion). */}
       <div
-        className="pointer-events-none absolute -right-[10%] -top-[20%] h-[900px] w-[900px] rounded-full bg-[radial-gradient(closest-side,rgba(10,140,255,0.28),rgba(10,140,255,0.08)_55%,transparent)]"
+        className="mx-ambient-a pointer-events-none absolute -right-[10%] -top-[20%] h-[900px] w-[900px] rounded-full bg-[radial-gradient(closest-side,rgba(10,140,255,0.28),rgba(10,140,255,0.08)_55%,transparent)]"
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute -bottom-[30%] -left-[15%] h-[700px] w-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(20,96,227,0.12),transparent)]"
+        className="mx-ambient-b pointer-events-none absolute -bottom-[30%] -left-[15%] h-[700px] w-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(20,96,227,0.12),transparent)]"
         aria-hidden
       />
 
       <div className="page-container relative grid items-center gap-16 pb-24 pt-10 sm:pt-14 lg:min-h-[min(calc(100svh-76px),900px)] lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-12 lg:pt-8 xl:gap-16">
         {/* LEFT: copy */}
         <motion.div variants={copy} initial="hidden" animate="show" className="relative z-10 max-w-[640px]">
-          <motion.p variants={line} className="nx-eyebrow">
-            Simple Technology. Safer Tomorrows.
-          </motion.p>
+          {/* Tracking eases from wide to normal as it fades in (CSS, so it runs before hydration). */}
+          <p className="nx-eyebrow mx-track-in whitespace-nowrap max-[359px]:whitespace-normal">
+            <span>
+              Simple Technology. <ShinyText delay={1.6}>Safer Tomorrows.</ShinyText>
+            </span>
+          </p>
 
-          <motion.h1 variants={line} id="home-hero-heading" className="nx-display mt-7">
+          <RevealLines as="h1" trigger="load" delay={0.1} id="home-hero-heading" className="nx-display mt-7">
             Technology That Simplifies <span className="nx-grad whitespace-nowrap">Real-World</span> Operations.
-          </motion.h1>
+          </RevealLines>
 
-          <motion.p variants={line} className="nx-lead mt-7 max-w-[540px]">
+          <BlurFadeText trigger="load" delay={0.3} className="nx-lead mt-7 max-w-[540px]">
             Maaptrix builds practical digital products that make everyday operations simpler, safer and more connected.
-          </motion.p>
+          </BlurFadeText>
 
           <motion.div variants={line} className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Link href="/products" className="nx-btn nx-btn-primary">
-              Explore Our Products
-              <ArrowRight aria-hidden />
-            </Link>
+            <Magnetic>
+              <Link href="/products" className="nx-btn nx-btn-primary">
+                Explore Our Products
+                <ArrowRight aria-hidden />
+              </Link>
+            </Magnetic>
             <Link href="/contact?type=demo" className="nx-btn nx-btn-ghost">
               Request a Demo
             </Link>
@@ -110,6 +119,8 @@ export default function Hero() {
             {/* Glow under the window */}
             <div className="absolute inset-x-[8%] bottom-[-6%] top-[14%] rounded-[40px] bg-[linear-gradient(135deg,#1460e3,#0a8cff)] opacity-30 blur-[70px]" />
 
+            {/* Cinematic entrance: the window rises and scales into place while the photo inside
+                settles from a slow zoom; afterwards it drifts with scroll (parallax). */}
             <motion.div
               initial={{ opacity: 0, y: 50, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -117,15 +128,23 @@ export default function Hero() {
               className="relative"
             >
               <div className="rounded-[30px] bg-white/70 p-2 shadow-[var(--nx-shadow-lg)] ring-1 ring-white backdrop-blur">
-                <Photo
-                  name="hero-students-cheer"
-                  alt=""
-                  aspect="aspect-[5/4]"
-                  priority
-                  sizes="(min-width: 1024px) 55vw, 100vw"
-                  position="object-[45%_40%]"
-                  className="rounded-[24px]"
-                />
+                <Parallax edge="top" distance={40} className="rounded-[24px]">
+                  <motion.div
+                    initial={{ scale: 1.12 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 1.8, delay: 0.25, ease: EASE }}
+                  >
+                    <Photo
+                      name="hero-students-cheer"
+                      alt=""
+                      aspect="aspect-[5/4]"
+                      priority
+                      sizes="(min-width: 1024px) 55vw, 100vw"
+                      position="object-[45%_40%]"
+                      className="rounded-[24px]"
+                    />
+                  </motion.div>
+                </Parallax>
               </div>
             </motion.div>
 

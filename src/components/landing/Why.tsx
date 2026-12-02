@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, Layers, RefreshCw, Target, Users, type LucideIcon } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import RevealLines from "@/components/text/RevealLines";
+import BlurFadeText from "@/components/text/BlurFadeText";
 
 const POINTS: { icon: LucideIcon; title: string; text: string; tags?: string[]; more?: boolean }[] = [
   {
@@ -27,24 +29,28 @@ export default function Why() {
     <section className="bg-white py-24 sm:py-28 lg:py-36" aria-labelledby="home-why-heading">
       <div className="page-container">
         {/* Heading row */}
-        <Reveal className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
           <div className="lg:col-span-7">
-            <p className="mx-eyebrow">Why Maaptrix</p>
-            <h2 id="home-why-heading" className="mx-h2 mt-6">
+            <Reveal y={10}>
+              <p className="mx-eyebrow">Why Maaptrix</p>
+            </Reveal>
+            <RevealLines delay={0.12} id="home-why-heading" className="mx-h2 mt-6">
               A Different Approach to <span className="mx-em">Real Operational Challenges</span>
-            </h2>
+            </RevealLines>
           </div>
           <div className="lg:col-span-5">
-            <p className="mx-lead">
+            <BlurFadeText delay={0.35} className="mx-lead">
               Maaptrix builds focused software products around real operational problems, from product planning and
               development through launch, support and continuous improvement.
-            </p>
-            <Link href="/why-maaptrix" className="mx-btn mx-btn-secondary mt-8">
-              Explore Why Maaptrix
-              <ArrowRight aria-hidden />
-            </Link>
+            </BlurFadeText>
+            <Reveal delay={0.5}>
+              <Link href="/why-maaptrix" className="mx-btn mx-btn-secondary mt-8">
+                Explore Why Maaptrix
+                <ArrowRight aria-hidden />
+              </Link>
+            </Reveal>
           </div>
-        </Reveal>
+        </div>
 
         {/* Ruled editorial columns */}
         <ol className="mt-16 grid border-t border-mx-ink lg:mt-24 lg:grid-cols-3">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { Check } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import Photo from "./Photo";

@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
+import { dropdownItem, dropdownPanel } from "@/components/motion/variants";
 import { ArrowRight, Bus, ChevronDown, GraduationCap, Menu, Search, X } from "lucide-react";
 import Logo from "./Logo";
 
@@ -197,17 +198,22 @@ export default function Navbar() {
                 </Link>
                 <AnimatePresence>
                   {productsOpen && (
+                    // Outer box keeps its centring classes; the panel and its rows carry the motion
+                    // (panel scales from the top, rows follow with a short stagger; exit is quicker).
                     <motion.div
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 6 }}
-                      transition={{ duration: 0.2, ease: EASE }}
+                      initial="hidden"
+                      animate="show"
+                      exit="hidden"
                       className="absolute left-1/2 top-full z-50 w-[360px] -translate-x-1/2 pt-5"
                     >
-                      <div className="rounded-[22px] border border-nx-line bg-white/95 p-2 shadow-[var(--nx-shadow-lg)] backdrop-blur-xl">
+                      <motion.div
+                        variants={dropdownPanel}
+                        style={{ transformOrigin: "top center" }}
+                        className="rounded-[22px] border border-nx-line bg-white/95 p-2 shadow-[var(--nx-shadow-lg)] backdrop-blur-xl"
+                      >
                         {PRODUCT_LINKS.map(({ label, desc, href, icon: Icon }) => (
+                          <motion.div key={href} variants={dropdownItem}>
                           <Link
-                            key={href}
                             href={href}
                             className={`flex items-start gap-3.5 rounded-[14px] p-3 transition-colors hover:bg-nx-canvas focus-visible:bg-nx-canvas focus-visible:outline-none ${
                               pathname === href ? "bg-nx-tint" : ""
@@ -221,7 +227,9 @@ export default function Navbar() {
                               <span className="mt-0.5 block text-[13.5px] leading-snug text-nx-muted">{desc}</span>
                             </span>
                           </Link>
+                          </motion.div>
                         ))}
+                        <motion.div variants={dropdownItem}>
                         <Link
                           href="/products"
                           className="mt-1 flex items-center justify-between rounded-[14px] border-t border-nx-line px-3.5 py-3 text-[13.5px] font-semibold text-nx-blue hover:bg-nx-canvas"
@@ -229,7 +237,8 @@ export default function Navbar() {
                           View all products
                           <ArrowRight className="h-4 w-4" aria-hidden />
                         </Link>
-                      </div>
+                        </motion.div>
+                      </motion.div>
                     </motion.div>
                   )}
                 </AnimatePresence>

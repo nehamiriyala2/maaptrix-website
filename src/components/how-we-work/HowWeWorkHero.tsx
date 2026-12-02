@@ -11,6 +11,7 @@ const POINTS: { icon: LucideIcon; title: string; desc: string }[] = [
 export default function HowWeWorkHero() {
   return (
     <PageHeader
+      tone="steps"
       eyebrow="Our Product Approach"
       crumbs={[{ label: "How We Work" }]}
       title={

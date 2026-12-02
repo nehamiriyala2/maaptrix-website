@@ -2,6 +2,10 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
+import { motion, useInView, type Variants } from "motion/react";
+import { EASE } from "@/components/motion/variants";
+import { usePrefersReducedMotion } from "@/components/motion/Motion";
+import { EASE_IN_OUT } from "@/components/motion/presets";
 import {
   Bus,
   Check,
@@ -120,10 +124,18 @@ const ROUTE_A = [
 const ROUTE_A_DASHED = "M353 178 C 375 176 395 185 409 200";
 const ROUTE_11 = "M432 494 C 450 510 480 520 507 508 C 540 505 565 520 585 535";
 const ROUTE_03 = "M624 362 C 640 372 660 377 682 375";
+// The primary route as one continuous path (used only as the drawing mask).
+const ROUTE_A_FULL = ROUTE_A[0] + ROUTE_A_DASHED.replace(/^M[\d.]+ [\d.]+/, "") + ROUTE_A[1].replace(/^M[\d.]+ [\d.]+/, "");
+const DRAW_S = 2.2;
+
 const ROUTE_GRAY =
   "M585 535 C 592 552 600 566 614 566 S 650 556 672 548 S 715 520 728 464 C 734 440 742 425 740 408 C 730 392 705 380 682 375";
 
-function MapArt({ satellite }: { satellite: boolean }) {
+/**
+ * `draw`: when the map scrolls into view the primary route draws itself from the bus
+ * toward the school, then the other routes fade in. null = static (reduced motion).
+ */
+function MapArt({ satellite, draw }: { satellite: boolean; draw: boolean | null }) {
   const c = satellite
     ? { land: "#DCE3D8", street: "#EEF1EA", casing: "#C7CFC2", water: "#9FC3E3", park: "#B9D4AE" }
     : { land: "#EAF0F7", street: "#FFFFFF", casing: "#D7E1EC", water: "#C6DDF5", park: "#D6EBD4" };
@@ -174,6 +186,31 @@ function MapArt({ satellite }: { satellite: boolean }) {
         <path key={d} d={d} fill={c.water} />
       ))}
 
+      {draw !== null && (
+        <defs>
+          {/* A thick stroke along the route, drawn by pathLength, uncovers the real route.
+              (The visible strokes keep non-scaling-stroke, which pathLength can't animate.) */}
+          <mask id="mx-route-a-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width={VW} height={VH}>
+            <motion.path
+              d={ROUTE_A_FULL}
+              fill="none"
+              stroke="#fff"
+              strokeWidth="34"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: draw ? 1 : 0 }}
+              transition={{ duration: DRAW_S, ease: EASE_IN_OUT, delay: 0.2 }}
+            />
+          </mask>
+        </defs>
+      )}
+
+      <motion.g
+        initial={draw === null ? false : { opacity: 0 }}
+        animate={{ opacity: draw === false ? 0 : 1 }}
+        transition={{ duration: 0.8, delay: DRAW_S * 0.7 }}
+      >
       {/* secondary (gray) route */}
       <path d={ROUTE_GRAY} fill="none" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" style={ns} />
       <path d={ROUTE_GRAY} fill="none" stroke="#52657D" strokeWidth="3" strokeDasharray="6 6" strokeLinecap="round" style={ns} />
@@ -184,7 +221,10 @@ function MapArt({ satellite }: { satellite: boolean }) {
       <path d={ROUTE_03} fill="none" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" style={ns} />
       <path d={ROUTE_03} fill="none" stroke="#6FB3F8" strokeWidth="3" strokeDasharray="6 6" strokeLinecap="round" style={ns} />
 
+      </motion.g>
+
       {/* primary route: halo + line */}
+      <g mask={draw === null ? undefined : "url(#mx-route-a-reveal)"}>
       {ROUTE_A.map((d) => (
         <g key={d}>
           <path d={d} fill="none" stroke={BLUE} strokeOpacity="0.16" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" style={ns} />
@@ -194,6 +234,7 @@ function MapArt({ satellite }: { satellite: boolean }) {
       ))}
       <path d={ROUTE_A_DASHED} fill="none" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" style={ns} />
       <path d={ROUTE_A_DASHED} fill="none" stroke={BLUE} strokeWidth="4" strokeDasharray="7 6" strokeLinecap="round" style={ns} />
+      </g>
     </svg>
   );
 }
@@ -208,28 +249,64 @@ function At({ x, y, className = "", children }: { x: number; y: number; classNam
   );
 }
 
+const APPEAR: Record<"pop" | "drop" | "rise", Variants> = {
+  pop: { hidden: { opacity: 0, scale: 0.2 }, show: { opacity: 1, scale: 1 } },
+  drop: { hidden: { opacity: 0, y: -22 }, show: { opacity: 1, y: 0 } },
+  rise: { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } },
+};
+
+/**
+ * Map overlay that appears once the route has reached it. The origin is the overlay's
+ * anchor point (overlays are centred on it by their own translate), so pops grow from
+ * the exact map coordinate. `on` = null renders it statically (reduced motion).
+ */
+function Appear({ on, delay, kind = "pop", children }: { on: boolean | null; delay: number; kind?: keyof typeof APPEAR; children: ReactNode }) {
+  if (on === null) return <>{children}</>;
+  return (
+    <motion.div
+      style={{ transformOrigin: "0 0" }}
+      variants={APPEAR[kind]}
+      initial="hidden"
+      animate={on ? "show" : "hidden"}
+      transition={
+        kind === "pop"
+          ? { delay, type: "spring", stiffness: 380, damping: 24 }
+          : { delay, duration: 0.6, ease: EASE }
+      }
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 const CARD = "rounded-[12px] border border-[#D5E8FA] bg-white shadow-[0_8px_24px_rgba(30,90,150,0.10)]";
 
-function UpcomingStop({ x, y, gray = false }: { x: number; y: number; gray?: boolean }) {
+type Anim = { on: boolean | null; delay: number };
+
+function UpcomingStop({ x, y, gray = false, anim }: { x: number; y: number; gray?: boolean; anim: Anim }) {
   return (
     <At x={x} y={y}>
+      <Appear {...anim}>
       <span
         className="block h-[13px] w-[13px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[2.5px] bg-white"
         style={{ borderColor: gray ? "#8B99AA" : BLUE }}
       />
+      </Appear>
     </At>
   );
 }
 
-function CompletedStop({ x, y }: { x: number; y: number }) {
+function CompletedStop({ x, y, anim }: { x: number; y: number; anim: Anim }) {
   return (
     <At x={x} y={y}>
+      <Appear {...anim}>
       <span
         className="flex h-[17px] w-[17px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white shadow-[0_1px_3px_rgba(11,27,54,0.3)]"
         style={{ background: GREEN }}
       >
         <Check className="h-2.5 w-2.5 text-white" strokeWidth={3.5} />
       </span>
+      </Appear>
     </At>
   );
 }
@@ -241,6 +318,7 @@ function BusPin({
   dim,
   selected,
   onSelect,
+  anim,
 }: {
   x: number;
   y: number;
@@ -248,9 +326,11 @@ function BusPin({
   dim: boolean;
   selected: boolean;
   onSelect: (id: BusId) => void;
+  anim: Anim;
 }) {
   return (
     <At x={x} y={y} className="z-20">
+      <Appear {...anim} kind="drop">
       <button
         type="button"
         onClick={() => onSelect(id)}
@@ -265,15 +345,17 @@ function BusPin({
         </svg>
         <Bus className="absolute left-1/2 top-[7px] h-[16px] w-[16px] -translate-x-1/2 text-white" strokeWidth={2.4} />
       </button>
+      </Appear>
     </At>
   );
 }
 
-function BusCard({ x, y, id, dim }: { x: number; y: number; id: BusId; dim: boolean }) {
+function BusCard({ x, y, id, dim, anim }: { x: number; y: number; id: BusId; dim: boolean; anim: Anim }) {
   const b = BUSES[id];
   const atStop = b.status === "stop";
   return (
     <At x={x} y={y} className="z-10 hidden sm:block">
+      <Appear {...anim} kind="rise">
       <div className={`${CARD} px-3.5 py-2.5 transition-opacity duration-300`} style={{ opacity: dim ? 0.3 : 1 }}>
         <p className="whitespace-nowrap text-[13.5px] font-bold leading-tight" style={{ color: NAVY }}>
           Bus {id}
@@ -286,6 +368,7 @@ function BusCard({ x, y, id, dim }: { x: number; y: number; id: BusId; dim: bool
           <span style={{ color: MUTED }}>{b.students} students</span>
         </p>
       </div>
+      </Appear>
     </At>
   );
 }
@@ -312,6 +395,12 @@ const POIS: [number, number][] = [
 
 export default function TransportDashboard() {
   const rootRef = useRef<HTMLDivElement>(null);
+  // Plays once, when most of the map is on screen. Reduced motion: everything is static (null).
+  const seen = useInView(rootRef, { once: true, amount: 0.45 });
+  const reduce = usePrefersReducedMotion();
+  const draw = reduce ? null : seen;
+  /** Timing along the route: `t` is the fraction of the route drawn when this overlay should appear. */
+  const at = (t: number): Anim => ({ on: draw, delay: 0.2 + DRAW_S * t });
   const [filter, setFilter] = useState<FilterType>("all");
   const [mapMode, setMapMode] = useState<MapMode>("live");
   const [zoomLevel, setZoomLevel] = useState(1);
@@ -344,7 +433,7 @@ export default function TransportDashboard() {
         className="absolute inset-0 origin-center transition-transform duration-300 ease-out"
         style={{ transform: `scale(${zoomLevel})` }}
       >
-        <MapArt satellite={mapMode === "satellite"} />
+        <MapArt satellite={mapMode === "satellite"} draw={draw} />
 
         {/* place labels */}
         {LABELS.map(({ x, y, text, small, park }) => (
@@ -370,28 +459,32 @@ export default function TransportDashboard() {
         ))}
 
         {/* stops */}
+        {/* stops pop in as the drawing route reaches them; off-route ones follow the other routes */}
         {[
-          [353, 178],
-          [462, 296],
-          [540, 356],
-          [600, 450],
-          [507, 508],
-        ].map(([x, y]) => (
-          <UpcomingStop key={`${x}-${y}`} x={x} y={y} />
+          [353, 178, 0.1],
+          [462, 296, 0.38],
+          [540, 356, 0.52],
+          [600, 450, 0.74],
+          [507, 508, 0.8],
+        ].map(([x, y, t]) => (
+          <UpcomingStop key={`${x}-${y}`} x={x} y={y} anim={at(t)} />
         ))}
-        <UpcomingStop x={682} y={375} gray />
-        <UpcomingStop x={728} y={464} gray />
-        <CompletedStop x={409} y={200} />
-        <CompletedStop x={740} y={408} />
-        <CompletedStop x={585} y={535} />
+        <UpcomingStop x={682} y={375} gray anim={at(0.85)} />
+        <UpcomingStop x={728} y={464} gray anim={at(0.88)} />
+        <CompletedStop x={409} y={200} anim={at(0.2)} />
+        <CompletedStop x={740} y={408} anim={at(0.9)} />
+        <CompletedStop x={585} y={535} anim={at(0.92)} />
 
         {/* school */}
         <At x={672} y={518} className="z-10">
+          <Appear {...at(1)}>
           <span className="flex h-[42px] w-[42px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[12px] border-[3px] border-white bg-[#0757C9] shadow-[0_6px_14px_rgba(22,131,245,0.4)]">
             <House className="h-5 w-5 text-white" strokeWidth={2.4} />
           </span>
+          </Appear>
         </At>
         <At x={692} y={490} className="z-10 hidden sm:block">
+          <Appear {...at(1.05)} kind="rise">
           <div className={`${CARD} px-3.5 py-2`}>
             <p className="whitespace-nowrap text-[13px] font-bold leading-tight" style={{ color: NAVY }}>
               Greenfield
@@ -399,10 +492,12 @@ export default function TransportDashboard() {
               International School
             </p>
           </div>
+          </Appear>
         </At>
 
         {/* next stop card */}
         <At x={432} y={186} className="z-10 hidden md:block">
+          <Appear {...at(0.3)} kind="rise">
           <div className={`${CARD} relative flex items-center gap-2.5 py-2.5 pl-2.5 pr-4`}>
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EAF5FF]" style={{ color: BLUE }}>
               <PersonStanding className="h-4.5 w-4.5" strokeWidth={2.2} />
@@ -420,15 +515,17 @@ export default function TransportDashboard() {
             </span>
             <span className="absolute -bottom-[6px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b border-r border-[#D5E8FA] bg-white" />
           </div>
+          </Appear>
         </At>
 
         {/* buses */}
-        <BusCard x={313} y={98} id="MPX-07" dim={isDim("MPX-07")} />
-        <BusCard x={637} y={298} id="MPX-03" dim={isDim("MPX-03")} />
-        <BusCard x={447} y={430} id="MPX-11" dim={isDim("MPX-11")} />
-        <BusPin x={292} y={166} id="MPX-07" dim={isDim("MPX-07")} selected={selectedBus === "MPX-07"} onSelect={setSelectedBus} />
-        <BusPin x={620} y={366} id="MPX-03" dim={isDim("MPX-03")} selected={selectedBus === "MPX-03"} onSelect={setSelectedBus} />
-        <BusPin x={430} y={496} id="MPX-11" dim={isDim("MPX-11")} selected={selectedBus === "MPX-11"} onSelect={setSelectedBus} />
+        {/* the lead bus is there from the start; the others arrive with their routes */}
+        <BusCard x={313} y={98} id="MPX-07" dim={isDim("MPX-07")} anim={at(0.05)} />
+        <BusCard x={637} y={298} id="MPX-03" dim={isDim("MPX-03")} anim={at(0.95)} />
+        <BusCard x={447} y={430} id="MPX-11" dim={isDim("MPX-11")} anim={at(0.98)} />
+        <BusPin x={292} y={166} id="MPX-07" dim={isDim("MPX-07")} selected={selectedBus === "MPX-07"} onSelect={setSelectedBus} anim={at(0)} />
+        <BusPin x={620} y={366} id="MPX-03" dim={isDim("MPX-03")} selected={selectedBus === "MPX-03"} onSelect={setSelectedBus} anim={at(0.85)} />
+        <BusPin x={430} y={496} id="MPX-11" dim={isDim("MPX-11")} selected={selectedBus === "MPX-11"} onSelect={setSelectedBus} anim={at(0.88)} />
       </div>
 
       {/* Top-left filters */}
@@ -559,7 +656,7 @@ export default function TransportDashboard() {
             <div className="h-[6px] flex-1 overflow-hidden rounded-full bg-[#E3EEF9]">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-[#0757C9] to-[#5AAEFA] transition-[width] duration-500"
-                style={{ width: sel.fill }}
+                style={{ width: draw === false ? "0%" : sel.fill }}
               />
             </div>
             <span className="text-right leading-tight">

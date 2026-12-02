@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 
 /*
  * Sticky stacked-card scrolling.
@@ -40,7 +40,20 @@ function Layer({
   );
 }
 
-export default function StackedCards({ children }: { children: ReactNode[] }) {
+/** One step of the progress indicator: fills while its card is the one being read. */
+function Segment({ index, count, progress, reduce }: { index: number; count: number; progress: MotionValue<number>; reduce: boolean }) {
+  const fill = useTransform(progress, [index / count, (index + 1) / count], [0, 1]);
+  return (
+    <span className="relative h-full flex-1 overflow-hidden rounded-full bg-[#DDF1FF]">
+      <motion.span
+        className="absolute inset-0 origin-left rounded-full bg-[#1683F7]"
+        style={{ scaleX: reduce ? 1 : fill }}
+      />
+    </span>
+  );
+}
+
+export default function StackedCards({ children, showProgress = false }: { children: ReactNode[]; showProgress?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -50,6 +63,14 @@ export default function StackedCards({ children }: { children: ReactNode[] }) {
       ref={ref}
       className="relative [--stack-step:12px] [--stack-top:84px] md:[--stack-step:18px] md:[--stack-top:96px] lg:[--stack-step:24px] lg:[--stack-top:104px]"
     >
+      {/* Step indicator: sticks just above the stack and fills segment by segment as you scroll. */}
+      {showProgress && (
+        <div className="sticky z-10 mb-3 flex h-[4px] gap-1.5" style={{ top: "calc(var(--stack-top) - 12px)" }} aria-hidden>
+          {children.map((_, i) => (
+            <Segment key={i} index={i} count={children.length} progress={scrollYProgress} reduce={reduce} />
+          ))}
+        </div>
+      )}
       {children.map((child, i) => (
         <Layer
           key={i}

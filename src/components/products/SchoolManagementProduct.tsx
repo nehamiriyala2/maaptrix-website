@@ -1,5 +1,3 @@
-"use client";
-
 import Reveal from "@/components/Reveal";
 import { SchoolFeatureScroll } from "@/components/products/ProductFeatureScrolls";
 import { SchoolAdminUI } from "@/components/home/ProductUIs";
@@ -11,10 +9,11 @@ export default function SchoolManagementProduct() {
       {/* Product preview — dark stage */}
       <section id="school" className="ds-on-dark scroll-mt-24 bg-[#0B1B36] py-20 sm:py-24 lg:py-28" aria-labelledby="school-console-heading">
         <div className="page-container">
-          <Reveal>
+          <Reveal y={12} duration={0.5}>
             <SectionTitle eyebrow="Product Preview" id="school-console-heading" title="The school dashboard, at a glance" />
           </Reveal>
-          <Reveal delay={0.08} className="mx-auto mt-12 max-w-5xl">
+          {/* Crisp entrance: the frame settles, then the tiles, bars and rows inside take over. */}
+          <Reveal y={16} duration={0.6} delay={0.05} className="mx-auto mt-12 max-w-5xl">
             <div className="rounded-[24px] bg-white/[0.04] p-2 ring-1 ring-white/10 sm:p-3">
               <SchoolAdminUI />
             </div>
@@ -26,7 +25,7 @@ export default function SchoolManagementProduct() {
       {/* Inside the module — existing feature scroll */}
       <section className="bg-[#F7FAFE] py-20 sm:py-24 lg:py-28" aria-labelledby="module-heading">
         <div className="page-container">
-          <Reveal>
+          <Reveal y={12} duration={0.5}>
             <SectionTitle
               eyebrow="Inside the Module"
               id="module-heading"

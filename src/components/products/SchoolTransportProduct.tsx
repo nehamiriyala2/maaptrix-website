@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2 } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import { EASE } from "@/components/motion/variants";
 import { TransportFeatureScroll } from "@/components/products/ProductFeatureScrolls";
 import TransportDashboard from "@/components/TransportDashboard";
 import Photo from "@/components/v2/Photo";
@@ -107,9 +108,18 @@ export default function SchoolTransportProduct() {
                   aria-selected={i === active}
                   aria-controls={`role-panel-${r.id}`}
                   onClick={() => setActive(i)}
-                  className="ds-tab"
+                  className="ds-tab relative aria-selected:bg-transparent"
                 >
-                  {r.tab}
+                  {/* The active pill glides between tabs instead of jumping. */}
+                  {i === active && (
+                    <motion.span
+                      layoutId="role-tab-pill"
+                      className="absolute inset-0 rounded-full bg-[var(--ds-ink)]"
+                      transition={{ type: "spring", stiffness: 380, damping: 34 }}
+                      aria-hidden
+                    />
+                  )}
+                  <span className="relative">{r.tab}</span>
                 </button>
               ))}
             </div>
@@ -121,10 +131,10 @@ export default function SchoolTransportProduct() {
               id={`role-panel-${role.id}`}
               role="tabpanel"
               aria-labelledby={`role-tab-${role.id}`}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -16 }}
+              transition={{ duration: 0.4, ease: EASE }}
               className="mt-12 grid overflow-hidden rounded-[28px] border border-[#DDF1FF] bg-white lg:grid-cols-2"
             >
               <Photo

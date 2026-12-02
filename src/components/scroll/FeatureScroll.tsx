@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { Check, type LucideIcon } from "lucide-react";
 import { MiniFrame, type MiniVisual } from "@/components/scroll/MiniUI";
 

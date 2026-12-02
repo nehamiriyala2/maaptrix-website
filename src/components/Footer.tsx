@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
 import { CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/lib/contact";
 import Logo from "./Logo";
+import RevealLines from "./text/RevealLines";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -56,9 +57,13 @@ export default function Footer() {
               Maaptrix builds and operates focused software products for real-world operations, delivered through
               dependable subscription-based models.
             </p>
-            <p className="mt-6 max-w-[380px] border-l-2 border-mx-sky pl-4 font-display text-[15.5px] font-semibold leading-snug text-white">
+            <RevealLines
+              as="p"
+              stagger={0.05}
+              className="mt-6 max-w-[380px] border-l-2 border-mx-sky pl-4 font-display text-[15.5px] font-semibold leading-snug text-white"
+            >
               Building Practical Digital Products for Everyday Operations.
-            </p>
+            </RevealLines>
           </div>
 
           <nav aria-labelledby="footer-company" className="lg:col-span-2">

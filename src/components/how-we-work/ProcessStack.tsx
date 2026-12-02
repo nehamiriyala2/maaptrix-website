@@ -91,7 +91,7 @@ export default function ProcessStack() {
   return (
     <section className="bg-white py-20 sm:py-24 lg:py-32" aria-labelledby="process-heading">
       <div className="page-container">
-        <Reveal>
+        <Reveal y={0} x={-16} duration={0.6}>
           <SectionTitle
             eyebrow="Our Process"
             id="process-heading"
@@ -101,7 +101,7 @@ export default function ProcessStack() {
           />
         </Reveal>
         <div className="mt-14">
-          <StackedCards>
+          <StackedCards showProgress>
             {PROCESS_STEPS.map((s) => (
               <StoryCard key={s.num} {...s} />
             ))}

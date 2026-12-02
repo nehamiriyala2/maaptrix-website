@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import PageHeader from "@/components/v2/PageHeader";
+import type { PageTone } from "@/components/motion/presets";
 
 interface ProductDetailHeroProps {
   eyebrow: string;
@@ -12,11 +13,14 @@ interface ProductDetailHeroProps {
   photo?: { name: string; alt: string; position?: string };
   /** id of the section the secondary CTA scrolls to */
   detailsId: string;
+  /** The page's motion personality (transport: "dynamic", management: "dashboard"). */
+  tone?: PageTone;
 }
 
-export default function ProductDetailHero({ eyebrow, title, titleAccent, description, pills, photo, detailsId }: ProductDetailHeroProps) {
+export default function ProductDetailHero({ eyebrow, title, titleAccent, description, pills, photo, detailsId, tone }: ProductDetailHeroProps) {
   return (
     <PageHeader
+      tone={tone}
       eyebrow={eyebrow}
       crumbs={[{ label: "Products", href: "/products" }, { label: `${title} ${titleAccent}` }]}
       title={

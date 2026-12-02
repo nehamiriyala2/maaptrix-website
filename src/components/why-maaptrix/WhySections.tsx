@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import {
   ArrowRight,
@@ -19,6 +17,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import { DrawLine, Parallax, Stagger, StaggerItem, Tilt } from "@/components/motion/Motion";
 import WatchVideoButton from "@/components/WatchVideoButton";
 import BlueCTA from "@/components/BlueCTA";
 import TrackingMockup from "@/components/why-maaptrix/TrackingMockup";
@@ -36,6 +35,7 @@ const HERO_POINTS: { icon: LucideIcon; title: string; desc: string }[] = [
 export function WhyHero() {
   return (
     <PageHeader
+      tone="interactive"
       eyebrow="Why Maaptrix"
       crumbs={[{ label: "Why Maaptrix" }]}
       title={
@@ -55,9 +55,12 @@ export function WhyHero() {
       }
       visual={
         <div>
+          {/* The product preview settles in 3D on load, then follows the cursor slightly. */}
+          <Tilt max={3}>
           <div className="rounded-[24px] bg-[linear-gradient(150deg,#F7FAFE_0%,#EAF5FF_100%)] p-3 ring-1 ring-[#DDF1FF] sm:p-5">
             <TrackingMockup />
           </div>
+          </Tilt>
           <p className="mt-3 text-right text-[12px] font-medium text-[#5B6B80]">Product preview · Sample data</p>
         </div>
       }
@@ -87,20 +90,27 @@ export function WhyApproach() {
   return (
     <section className="ds-on-dark bg-[#0B1B36] py-20 sm:py-24 lg:py-32" aria-labelledby="approach-heading">
       <div className="page-container">
-        <Reveal className="grid gap-6 lg:grid-cols-2 lg:items-end">
+        <Reveal y={18} duration={0.55} className="grid gap-6 lg:grid-cols-2 lg:items-end">
           <SectionTitle eyebrow="The Maaptrix Approach" id="approach-heading" title="Built around real problems." />
           <p className="ds-lead max-w-[52ch] lg:justify-self-end">
             Maaptrix combines software engineering and project management to build, operate and continuously improve its
             own digital products.
           </p>
         </Reveal>
-        <Reveal delay={0.08}>
-          <ol className="mt-14 grid gap-px overflow-hidden rounded-[24px] border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Steps reveal one by one while a connector draws across them (desktop row). */}
+        <div className="relative mt-14">
+          <DrawLine className="absolute inset-x-6 -top-px z-10 hidden h-[2px] rounded-full bg-[linear-gradient(90deg,#1683F7,#38BDF8)] lg:block" duration={1.3} delay={0.2} />
+          <Stagger as="ol" stagger={0.12} delay={0.15} className="grid gap-px overflow-hidden rounded-[24px] border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {APPROACH.map(({ icon: Icon, title, desc }, i) => (
-              <li key={title} className="group flex flex-col bg-[#0B1B36] p-7 transition-colors duration-300 hover:bg-[#10233F]">
+              <StaggerItem as="li" kind="scale" key={title} className="group flex flex-col bg-[#0B1B36] p-7 transition-colors duration-300 hover:bg-[#10233F]">
                 <div className="flex items-center justify-between">
                   <span className="font-display text-[14px] font-semibold tabular-nums text-[#38BDF8]">0{i + 1}</span>
-                  <Icon className="h-5 w-5 text-white" strokeWidth={1.75} aria-hidden />
+                  {/* Icon micro-interaction: a small turn and lift on hover. */}
+                  <Icon
+                    className="h-5 w-5 text-white transition-[rotate,scale,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-12 group-hover:scale-125 group-hover:text-[#38BDF8]"
+                    strokeWidth={1.75}
+                    aria-hidden
+                  />
                 </div>
                 <h3 className="mt-8 font-display text-[21px] font-semibold leading-tight text-white">{title}</h3>
                 <p className="mt-3 flex-1 text-[15px] leading-[1.65] text-slate-300">{desc}</p>
@@ -108,10 +118,10 @@ export function WhyApproach() {
                   Learn More
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
                 </Link>
-              </li>
+              </StaggerItem>
             ))}
-          </ol>
-        </Reveal>
+          </Stagger>
+        </div>
       </div>
     </section>
   );
@@ -129,7 +139,7 @@ export function WhyImpact() {
     <section className="bg-white py-20 sm:py-24 lg:py-32" aria-labelledby="impact-heading">
       <div className="page-container">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
+          <Reveal y={18} duration={0.55}>
             <SectionTitle
               eyebrow="Our Impact"
               id="impact-heading"
@@ -142,23 +152,30 @@ export function WhyImpact() {
                 </>
               }
             />
-            <ul className="mt-9 grid gap-3 sm:grid-cols-3">
+            <Stagger as="ul" stagger={0.08} delay={0.3} className="mt-9 grid gap-3 sm:grid-cols-3">
               {CHIPS.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex items-center gap-3 rounded-[16px] border border-[#DDF1FF] bg-[#F7FAFE] px-4 py-3.5">
-                  <Icon className="h-5 w-5 shrink-0 text-[#0757C9]" strokeWidth={1.75} aria-hidden />
+                <StaggerItem
+                  as="li"
+                  kind="pop"
+                  key={label}
+                  className="group flex items-center gap-3 rounded-[16px] border border-[#DDF1FF] bg-[#F7FAFE] px-4 py-3.5 transition-colors duration-300 hover:border-[#BFE3FF] hover:bg-white"
+                >
+                  <Icon className="h-5 w-5 shrink-0 text-[#0757C9] transition-[scale] duration-300 group-hover:scale-110" strokeWidth={1.75} aria-hidden />
                   <span className="text-[14.5px] font-semibold leading-tight text-[#10233F]">{label}</span>
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
+            </Stagger>
           </Reveal>
-          <Reveal delay={0.1}>
-            <Photo
-              name="school-van"
-              alt="A yellow school van parked on a roadside in India"
-              aspect="aspect-[4/3]"
-              sizes="(min-width: 1024px) 600px, 100vw"
-              className="rounded-[24px]"
-            />
+          <Reveal y={18} duration={0.55} delay={0.1}>
+            <Parallax distance={24} className="rounded-[24px]">
+              <Photo
+                name="school-van"
+                alt="A yellow school van parked on a roadside in India"
+                aspect="aspect-[4/3]"
+                sizes="(min-width: 1024px) 600px, 100vw"
+                className="rounded-[24px]"
+              />
+            </Parallax>
           </Reveal>
         </div>
       </div>
@@ -179,7 +196,7 @@ export function WhyDifferentiators() {
     <section className="border-t border-[#DDF1FF] bg-[#F7FAFE] py-20 sm:py-24 lg:py-32" aria-labelledby="diff-heading">
       <div className="page-container">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
+          <Reveal y={18} duration={0.55} className="lg:col-span-5">
             <SectionTitle
               eyebrow="What Makes Us Different"
               id="diff-heading"
@@ -187,19 +204,26 @@ export function WhyDifferentiators() {
               lead="A focused product company with a clear mission to improve school operations through practical technology."
             />
           </Reveal>
-          <Reveal delay={0.08} className="lg:col-span-7">
-            <ul className="grid gap-4 sm:grid-cols-2 sm:[&>li:nth-child(even)]:translate-y-8">
-              {DIFFERENTIATORS.map(({ icon: Icon, title, desc }) => (
-                <li key={title} className="ds-card ds-card-hover p-7">
-                  <span className="ds-icon h-11 w-11">
-                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
-                  </span>
-                  <h3 className="mt-5 font-display text-[19px] font-semibold text-[#10233F]">{title}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.6] text-[#475569]">{desc}</p>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          {/* Cards reveal individually, then tilt toward the cursor; icons react on hover. */}
+          <Stagger as="ul" stagger={0.1} delay={0.1} className="grid gap-4 sm:grid-cols-2 sm:[&>li:nth-child(even)]:translate-y-8 lg:col-span-7">
+            {DIFFERENTIATORS.map(({ icon: Icon, title, desc }) => (
+              <StaggerItem as="li" kind="scale" key={title}>
+                <Tilt className="h-full">
+                  <div className="ds-card ds-card-hover group h-full p-7">
+                    <span className="ds-icon h-11 w-11">
+                      <Icon
+                        className="h-5 w-5 transition-[rotate,scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-[8deg] group-hover:scale-110"
+                        strokeWidth={1.75}
+                        aria-hidden
+                      />
+                    </span>
+                    <h3 className="mt-5 font-display text-[19px] font-semibold text-[#10233F]">{title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.6] text-[#475569]">{desc}</p>
+                  </div>
+                </Tilt>
+              </StaggerItem>
+            ))}
+          </Stagger>
         </div>
       </div>
     </section>

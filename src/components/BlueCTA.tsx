@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
 import Reveal from "./Reveal";
+import { ClipReveal, ImageReveal } from "./motion/Motion";
 import Photo from "./v2/Photo";
 
 type Action = { href: string; label: string };
@@ -9,6 +10,8 @@ type Action = { href: string; label: string };
  * Closing call-to-action used across inner pages (each page keeps its own copy).
  * Deep-navy panel paired with an approved photograph; matches the homepage CTA.
  * `above` is kept for backward compatibility and ignored.
+ * `reveal` lets each page open the photo its own way (mask from below, sideways wipe);
+ * without it the photo settles from a gentle zoom.
  */
 export default function BlueCTA({
   id,
@@ -18,6 +21,7 @@ export default function BlueCTA({
   primary,
   secondary,
   photo = { name: "students-uniform", alt: "Young students in school uniform in their classroom" },
+  reveal,
 }: {
   id: string;
   eyebrow?: string;
@@ -27,7 +31,18 @@ export default function BlueCTA({
   secondary?: Action;
   above?: string;
   photo?: { name: string; alt: string; position?: string };
+  reveal?: "bottom" | "right";
 }) {
+  const image = (
+    <Photo
+      name={photo.name}
+      alt={photo.alt}
+      position={photo.position}
+      aspect="aspect-[16/10] lg:aspect-auto"
+      sizes="(min-width: 1024px) 560px, 100vw"
+      className="lg:h-full"
+    />
+  );
   return (
     <section className="bg-white py-20 sm:py-24 lg:py-28" aria-labelledby={id}>
       <div className="page-container">
@@ -56,14 +71,13 @@ export default function BlueCTA({
                 )}
               </div>
             </div>
-            <Photo
-              name={photo.name}
-              alt={photo.alt}
-              position={photo.position}
-              aspect="aspect-[16/10] lg:aspect-auto"
-              sizes="(min-width: 1024px) 560px, 100vw"
-              className="order-1 lg:order-2 lg:h-full"
-            />
+            {reveal ? (
+              <ClipReveal from={reveal} radius={0} delay={0.15} className="order-1 lg:order-2 lg:h-full">
+                {image}
+              </ClipReveal>
+            ) : (
+              <ImageReveal className="order-1 lg:order-2 lg:h-full">{image}</ImageReveal>
+            )}
           </div>
         </Reveal>
       </div>

@@ -9,6 +9,7 @@ export default function ProductsCTA({ tinted = false }: { tinted?: boolean }) {
       text="Request a product demonstration or talk to us about how a Maaptrix solution can fit your organization."
       primary={{ href: "/contact?type=demo", label: "Request a Demo" }}
       above={tinted ? "#EAF4FF" : "#FFFFFF"}
+      reveal="right"
     />
   );
 }

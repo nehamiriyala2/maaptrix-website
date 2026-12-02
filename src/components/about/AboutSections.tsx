@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import {
   ArrowRight,
@@ -17,6 +15,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import { ClipReveal, DrawLine, Stagger, StaggerItem } from "@/components/motion/Motion";
 import Logo from "@/components/Logo";
 import BlueCTA from "@/components/BlueCTA";
 import PageHeader from "@/components/v2/PageHeader";
@@ -32,6 +31,7 @@ const HERO_VALUE_POINTS = [
 export function AboutHero() {
   return (
     <PageHeader
+      tone="story"
       eyebrow="About Maaptrix"
       crumbs={[{ label: "About Us" }]}
       title={
@@ -91,7 +91,7 @@ export function AboutWhereWeStart() {
     <section id="start-heading" className="ds-on-dark scroll-mt-24 bg-[#0B1B36] py-20 sm:py-24 lg:py-32" aria-labelledby="start-title">
       <div className="page-container">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
+          <Reveal y={28} duration={1} className="lg:col-span-5">
             <SectionTitle
               eyebrow="Where We Start"
               id="start-title"
@@ -99,10 +99,10 @@ export function AboutWhereWeStart() {
               lead="We began by focusing on practical digital solutions for school operations and related everyday operational needs, to help organizations run safer, simpler and more connected operations."
             />
           </Reveal>
-          <Reveal delay={0.08} className="lg:col-span-7">
-            <ul className="border-t border-white/10">
+          {/* Story beats: each focus area slides in from the left, one after another. */}
+          <Stagger as="ul" stagger={0.18} delay={0.25} className="border-t border-white/10 lg:col-span-7">
               {FOCUS_CARDS.map(({ icon: Icon, title, linkText, href }, i) => (
-                <li key={title} className="border-b border-white/10">
+                <StaggerItem as="li" kind="left" key={title} className="border-b border-white/10">
                   <Link href={href} className="group grid grid-cols-[auto_1fr_auto] items-center gap-5 py-7 sm:gap-8">
                     <span className="font-display text-[14px] font-semibold tabular-nums text-[#38BDF8]">0{i + 1}</span>
                     <span>
@@ -116,10 +116,9 @@ export function AboutWhereWeStart() {
                       <ArrowRight className="h-4 w-4" aria-hidden />
                     </span>
                   </Link>
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
-          </Reveal>
+          </Stagger>
         </div>
       </div>
     </section>
@@ -144,21 +143,21 @@ export function AboutMissionVision() {
     <section className="bg-white py-20 sm:py-24 lg:py-32" aria-label="Our mission and vision">
       <div className="page-container">
         <div className="grid items-stretch gap-10 lg:grid-cols-2 lg:gap-12">
-          <Reveal className="flex flex-col justify-center">
+          <Reveal y={28} duration={1} className="flex flex-col justify-center">
             <SectionTitle
               eyebrow="Our Mission"
               title={<>To create simple, dependable and accessible <span className="text-[#1683F7]">digital products</span></>}
               lead="that help organizations manage everyday operations more efficiently and deliver better experiences to their users."
             />
-            <ul className="mt-10 grid gap-3 sm:grid-cols-3">
+            <Stagger as="ul" stagger={0.15} delay={0.35} className="mt-10 grid gap-3 sm:grid-cols-3">
               {MISSION_POINTS.map(({ icon: Icon, title, desc }) => (
-                <li key={title} className="rounded-[18px] border border-[#DDF1FF] bg-[#F7FAFE] p-5">
+                <StaggerItem as="li" kind="wipe" key={title} className="rounded-[18px] border border-[#DDF1FF] bg-[#F7FAFE] p-5">
                   <Icon className="h-5 w-5 text-[#0757C9]" strokeWidth={1.75} aria-hidden />
                   <p className="mt-3 font-display text-[16px] font-semibold leading-snug text-[#10233F]">{title}</p>
                   <p className="mt-1 text-[14px] leading-snug text-[#475569]">{desc}</p>
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
+            </Stagger>
             <Link href="/products" className="ds-card ds-card-hover group mt-6 flex items-center gap-4 rounded-[20px] p-4 sm:p-5">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 ring-1 ring-[#DDF1FF]">
                 <Logo showWordmark={false} imageClassName="h-full w-full" />
@@ -170,7 +169,9 @@ export function AboutMissionVision() {
             </Link>
           </Reveal>
 
-          <Reveal delay={0.08} className="ds-on-dark flex flex-col justify-between rounded-[28px] bg-[#0B1B36] p-7 sm:p-10 lg:p-14">
+          {/* The vision opens through a rising mask, like turning to the next chapter. */}
+          <ClipReveal from="bottom" zoom={1} radius={28} delay={0.15} duration={1.3} className="h-full">
+          <div className="ds-on-dark flex h-full flex-col justify-between rounded-[28px] bg-[#0B1B36] p-7 sm:p-10 lg:p-14">
             <div>
               <p className="ds-eyebrow">Our Vision</p>
               <h2 className="mt-5 font-display text-[28px] font-semibold leading-[1.12] tracking-[-0.025em] text-white sm:text-[38px]">
@@ -180,17 +181,18 @@ export function AboutMissionVision() {
                 known for practical innovation, responsible technology and subscription products that create measurable
                 operational value.
               </p>
-              <ul className="mt-8 border-t border-white/10">
+              <Stagger inherit as="ul" stagger={0.14} delay={0.8} className="mt-8 border-t border-white/10">
                 {VISION_POINTS.map(({ icon: Icon, title }) => (
-                  <li key={title} className="flex items-center gap-3.5 border-b border-white/10 py-4">
+                  <StaggerItem as="li" kind="left" key={title} className="flex items-center gap-3.5 border-b border-white/10 py-4">
                     <Icon className="h-5 w-5 text-[#38BDF8]" strokeWidth={1.75} aria-hidden />
                     <span className="text-[16px] font-semibold text-white">{title}</span>
-                  </li>
+                  </StaggerItem>
                 ))}
-              </ul>
+              </Stagger>
             </div>
             <p className="mt-8 text-[13.5px] text-slate-400">Subscription products built for longevity, scalability, and everyday impact.</p>
-          </Reveal>
+          </div>
+          </ClipReveal>
         </div>
       </div>
     </section>
@@ -211,7 +213,7 @@ export function AboutPrinciples() {
   return (
     <section className="border-t border-[#DDF1FF] bg-[#F7FAFE] py-20 sm:py-24 lg:py-32" aria-labelledby="principles-heading">
       <div className="page-container">
-        <Reveal>
+        <Reveal y={28} duration={1}>
           <SectionTitle
             eyebrow="Core Principles"
             id="principles-heading"
@@ -219,20 +221,21 @@ export function AboutPrinciples() {
             lead="Our core principles shape every product, decision and experience we create at Maaptrix."
           />
         </Reveal>
-        <Reveal delay={0.08}>
-          <ol className="mt-14 grid border-t border-[#BFE3FF] md:grid-cols-2 lg:grid-cols-3">
+        {/* Timeline: the rule draws across, then the principles follow it in reading order. */}
+        <Stagger as="ol" stagger={0.13} delay={0.3} className="relative mt-14 grid md:grid-cols-2 lg:grid-cols-3">
+            <span className="absolute inset-x-0 top-0 h-px bg-[#DDF1FF]" aria-hidden />
+            <DrawLine className="absolute inset-x-0 top-0 h-px bg-[#0757C9]" duration={1.6} />
             {PRINCIPLES_LIST.map(({ num, title, desc, icon: Icon }) => (
-              <li key={num} className="border-b border-[#BFE3FF] py-9 md:pr-10">
+              <StaggerItem as="li" key={num} className="border-b border-[#BFE3FF] py-9 md:pr-10">
                 <div className="flex items-center justify-between">
                   <span className="font-display text-[14px] font-semibold tabular-nums text-[#0757C9]">{num}</span>
                   <Icon className="h-5 w-5 text-[#0757C9]" strokeWidth={1.75} aria-hidden />
                 </div>
                 <h3 className="mt-5 font-display text-[22px] font-semibold tracking-[-0.015em] text-[#10233F]">{title}</h3>
                 <p className="mt-2 max-w-[36ch] text-[15.5px] leading-[1.65] text-[#475569]">{desc}</p>
-              </li>
+              </StaggerItem>
             ))}
-          </ol>
-        </Reveal>
+        </Stagger>
         <Reveal delay={0.1} className="mt-12 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           <p className="font-display text-[24px] font-semibold tracking-[-0.02em] text-[#10233F] sm:text-[30px]">
             Explore what Maaptrix <span className="text-[#1683F7]">is building.</span>
@@ -256,6 +259,7 @@ export function AboutClosingCTA() {
       title="Ready to Simplify Your School Operations?"
       text="Discover how Maaptrix can help make school transportation safer and everyday school operations simpler."
       primary={{ href: "/contact?type=demo", label: "Request a Free Demo" }}
+      reveal="bottom"
       photo={{ name: "grandma-grandchild", alt: "A grandmother laughing as she holds her cheerful little granddaughter", position: "object-[50%_32%]" }}
     />
   );

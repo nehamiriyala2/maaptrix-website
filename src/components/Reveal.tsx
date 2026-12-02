@@ -1,32 +1,6 @@
-"use client";
-
-import { motion } from "framer-motion";
-import type { ReactNode } from "react";
-
-interface RevealProps {
-  children: ReactNode;
-  delay?: number;
-  y?: number;
-  className?: string;
-  once?: boolean;
-}
-
-export default function Reveal({
-  children,
-  delay = 0,
-  y = 24,
-  className,
-  once = true,
-}: RevealProps) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, margin: "-80px" }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
+/**
+ * Scroll reveal used across every page. Kept at this path (and with the same props)
+ * so existing sections don't change; the implementation now lives in the shared
+ * Motion module (motion/react).
+ */
+export { Reveal as default } from "./motion/Motion";

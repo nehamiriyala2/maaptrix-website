@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowRight, Boxes, HeartHandshake, Sprout } from "lucide-react";
 import Photo from "@/components/v2/Photo";
 import Logo from "@/components/Logo";
+import RevealLines from "@/components/text/RevealLines";
+import BlurFadeText from "@/components/text/BlurFadeText";
 import { ImageReveal, Rise, Stagger, StaggerItem } from "./motion";
 
 const PRINCIPLES = [
@@ -49,16 +51,21 @@ export default function About() {
 
           {/* Copy */}
           <div className="lg:col-span-6">
-            <Rise>
+            <Rise y={10}>
               <p className="nx-eyebrow">About Maaptrix</p>
-              <h2 id="home-about-heading" className="nx-h2 mt-6">
-                Practical Technology for <span className="nx-grad">Real-World Needs</span>
-              </h2>
-              <p className="nx-font mt-8 text-[20px] font-medium leading-[1.55] tracking-[-0.015em] text-nx-ink sm:text-[23px]">
-                Maaptrix Private Limited is an Indian technology company building practical digital products that simplify
-                everyday operations. We focus on intuitive experiences, dependable technology and solutions designed around
-                real-world needs.
-              </p>
+            </Rise>
+            <RevealLines delay={0.12} id="home-about-heading" className="nx-h2 mt-6">
+              Practical Technology for <span className="nx-grad">Real-World Needs</span>
+            </RevealLines>
+            <BlurFadeText
+              delay={0.35}
+              className="nx-font mt-8 text-[20px] font-medium leading-[1.55] tracking-[-0.015em] text-nx-ink sm:text-[23px]"
+            >
+              Maaptrix Private Limited is an Indian technology company building practical digital products that simplify
+              everyday operations. We focus on intuitive experiences, dependable technology and solutions designed around
+              real-world needs.
+            </BlurFadeText>
+            <Rise delay={0.3}>
               <p className="nx-lead mt-6">Our products are built for long-term use and continuously evolve as customer needs change.</p>
               <Link href="/about" className="nx-link mt-7">
                 Learn More About Us
@@ -69,11 +76,13 @@ export default function About() {
         </div>
 
         {/* Principles */}
-        <Stagger className="mt-20 grid gap-4 md:grid-cols-3 lg:mt-24 lg:gap-5">
+        <Stagger as="ul" className="mt-20 grid gap-4 md:grid-cols-3 lg:mt-24 lg:gap-5">
           {PRINCIPLES.map(({ icon: Icon, title, desc }, i) => (
             <StaggerItem
+              as="li"
+              hoverLift
               key={title}
-              className="group relative overflow-hidden rounded-[24px] border border-nx-line bg-white p-7 transition-[transform,box-shadow] duration-500 ease-[var(--nx-ease)] hover:-translate-y-1 hover:shadow-[var(--nx-shadow-md)] sm:p-8"
+              className="group relative overflow-hidden rounded-[24px] border border-nx-line bg-white p-7 transition-shadow duration-500 ease-[var(--nx-ease)] hover:shadow-[var(--nx-shadow-md)] sm:p-8"
             >
               <span
                 className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-[linear-gradient(90deg,var(--nx-blue),var(--nx-electric))] transition-transform duration-500 ease-[var(--nx-ease)] group-hover:scale-x-100"

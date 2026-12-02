@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { CalendarDays, ChevronRight, FileText } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import ReadingProgress from "./ReadingProgress";
 import LegalToc from "./LegalToc";
 import type { LegalBlock, LegalDocument } from "./legalContent";
 
@@ -103,7 +104,7 @@ export default function LegalPage({ eyebrow, document }: { eyebrow: string; docu
     <>
       <section className="border-b border-[#DDF1FF] bg-[linear-gradient(180deg,#F7FAFE_0%,#FFFFFF_100%)]">
         <div className="page-container py-14 sm:py-16 lg:py-20">
-          <Reveal className="max-w-3xl">
+          <Reveal y={0} duration={0.6} className="max-w-3xl">
             <nav aria-label="Breadcrumb" className="mb-8">
               <ol className="flex flex-wrap items-center gap-1.5 text-[13.5px] text-[#5B6B80]">
                 <li>
@@ -152,6 +153,7 @@ export default function LegalPage({ eyebrow, document }: { eyebrow: string; docu
               <LegalToc items={toc} />
             </div>
 
+            <ReadingProgress>
             <article className="rounded-[28px] border border-[#DDF1FF] bg-white px-5 py-8 sm:px-10 sm:py-12 lg:px-14">
               <div className="max-w-[72ch]">
                 {document.intro.length > 0 && (
@@ -177,6 +179,7 @@ export default function LegalPage({ eyebrow, document }: { eyebrow: string; docu
                 ))}
               </div>
             </article>
+            </ReadingProgress>
           </div>
         </div>
       </section>

@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import CountUp from "@/components/text/CountUp";
+import { Grow, Stagger, StaggerItem } from "@/components/motion/Motion";
 import {
   AlertTriangle,
   BarChart3,
@@ -141,9 +143,9 @@ function Frame({
 
 function Kpis({ items }: { items: { icon: LucideIcon; label: string; value: string; note?: string; tone?: Tone }[] }) {
   return (
-    <div className="mt-3.5 grid grid-cols-2 gap-2.5 @lg:grid-cols-4">
+    <Stagger stagger={0.06} className="mt-3.5 grid grid-cols-2 gap-2.5 @lg:grid-cols-4">
       {items.map(({ icon: Icon, label, value, note, tone = "blue" }) => (
-        <div key={label} className="rounded-[10px] border border-[#E1EAF4] bg-white p-3">
+        <StaggerItem kind="scale" key={label} className="rounded-[10px] border border-[#E1EAF4] bg-white p-3">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-medium" style={{ color: MUTED }}>
               {label}
@@ -153,16 +155,16 @@ function Kpis({ items }: { items: { icon: LucideIcon; label: string; value: stri
             </span>
           </div>
           <p className="mt-1 text-[20px] font-bold leading-none" style={{ color: NAVY }}>
-            {value}
+            <CountUp value={value} />
           </p>
           {note && (
             <p className="mt-1.5 text-[10.5px] font-medium" style={{ color: tone === "red" ? "#B42318" : "#15803D" }}>
               {note}
             </p>
           )}
-        </div>
+        </StaggerItem>
       ))}
-    </div>
+    </Stagger>
   );
 }
 
@@ -227,8 +229,10 @@ export function SchoolAdminUI() {
                   <span className="text-[9.5px] font-semibold" style={{ color: i === 3 ? BLUE : MUTED }}>
                     {v}%
                   </span>
-                  <span
-                    className="w-full max-w-[34px] rounded-t-[5px]"
+                  {/* Bars grow from the baseline in sequence when the chart comes into view. */}
+                  <Grow
+                    delay={0.15 + i * 0.07}
+                    className="block w-full max-w-[34px] rounded-t-[5px]"
                     style={{ height: `${(v - 80) * 4.6}px`, background: i === 3 ? BLUE : "linear-gradient(180deg,#A9D2FC,#DCEBFD)" }}
                   />
                 </div>
@@ -245,7 +249,7 @@ export function SchoolAdminUI() {
         </Card>
 
         <Card title="Recent activity" action="View all">
-          <ul className="mt-2 space-y-2.5">
+          <Stagger as="ul" stagger={0.07} delay={0.2} className="mt-2 space-y-2.5">
             {[
               [CalendarCheck, "Attendance marked", "Class 6 – A · 8:45 AM", "green"],
               [BookOpen, "Homework shared", "Mathematics · Class 7 – B", "blue"],
@@ -255,7 +259,7 @@ export function SchoolAdminUI() {
               const I = Icon as LucideIcon;
               const t = TONES[tone as Tone];
               return (
-                <li key={a as string} className="flex items-center gap-2.5">
+                <StaggerItem as="li" kind="fade" key={a as string} className="flex items-center gap-2.5">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full" style={{ background: t[0], color: t[1] }}>
                     <I className="h-3.5 w-3.5" />
                   </span>
@@ -267,10 +271,10 @@ export function SchoolAdminUI() {
                       {b as string}
                     </span>
                   </span>
-                </li>
+                </StaggerItem>
               );
             })}
-          </ul>
+          </Stagger>
         </Card>
       </div>
 
@@ -282,14 +286,14 @@ export function SchoolAdminUI() {
             <span>Attend.</span>
             <span>Status</span>
           </div>
-          <ul className="divide-y divide-[#EEF3F9]">
+          <Stagger as="ul" stagger={0.06} delay={0.15} className="divide-y divide-[#EEF3F9]">
             {[
               ["Aarav Sharma", "6 – A", "98%", "Present", "green"],
               ["Diya Reddy", "7 – B", "96%", "Present", "green"],
               ["Kabir Rao", "8 – A", "89%", "Absent", "red"],
               ["Meera Iyer", "UKG", "94%", "Present", "green"],
             ].map(([n, c, a, s, tone]) => (
-              <li key={n} className="grid grid-cols-[1fr_auto_auto] items-center gap-x-3 py-2 @3xl:grid-cols-[1fr_56px_48px_auto]">
+              <StaggerItem as="li" kind="fade" key={n} className="grid grid-cols-[1fr_auto_auto] items-center gap-x-3 py-2 @3xl:grid-cols-[1fr_56px_48px_auto]">
                 <span className="flex min-w-0 items-center gap-2">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EAF4FF] text-[9.5px] font-bold text-[#0757C9]">
                     {n.split(" ").map((w) => w[0]).join("")}
@@ -305,9 +309,9 @@ export function SchoolAdminUI() {
                   {a}
                 </span>
                 <Tag tone={tone as Tone}>{s}</Tag>
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </Stagger>
         </Card>
 
         <Card title="Notices" action="New notice">

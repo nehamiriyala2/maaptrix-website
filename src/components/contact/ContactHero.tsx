@@ -3,6 +3,7 @@ import PageHeader from "@/components/v2/PageHeader";
 export default function ContactHero() {
   return (
     <PageHeader
+      tone="minimal"
       eyebrow="Contact Maaptrix"
       crumbs={[{ label: "Contact" }]}
       title={

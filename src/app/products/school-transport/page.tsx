@@ -14,6 +14,7 @@ export default function SchoolTransportPage() {
   return (
     <>
       <ProductDetailHero
+        tone="dynamic"
         eyebrow="School Transport"
         title="School Transport"
         titleAccent="Management System"
@@ -23,6 +24,7 @@ export default function SchoolTransportPage() {
         detailsId="how-it-works"
       />
       <ProductStory
+        variant="route"
         id="how-it-works"
         problem={{
           title: "School transport involves many people who need the same information.",
