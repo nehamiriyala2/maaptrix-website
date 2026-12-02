@@ -105,28 +105,28 @@ function StreetMap({ className, variant = "laptop" }: { className: string; varia
         <>
           <path
             d="M34 112 L70 86 L96 78 L118 58 L150 50 L176 30"
-            stroke="#147DFF"
+            stroke="#0757C9"
             strokeWidth="2.6"
             fill="none"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="34" cy="112" r="5" fill="#147DFF" />
+          <circle cx="34" cy="112" r="5" fill="#0757C9" />
           <circle cx="34" cy="112" r="2" fill="#fff" />
-          <circle cx="118" cy="58" r="3" fill="#fff" stroke="#147DFF" strokeWidth="1.8" />
+          <circle cx="118" cy="58" r="3" fill="#fff" stroke="#0757C9" strokeWidth="1.8" />
         </>
       ) : (
         <>
           <path
             d="M20 112 L60 94 L96 90 L128 70 L170 58 L214 30"
-            stroke="#147DFF"
+            stroke="#0757C9"
             strokeWidth="3"
             fill="none"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="20" cy="112" r="4" fill="#fff" stroke="#147DFF" strokeWidth="2.4" />
-          <circle cx="214" cy="30" r="4" fill="#fff" stroke="#147DFF" strokeWidth="2.4" />
+          <circle cx="20" cy="112" r="4" fill="#fff" stroke="#0757C9" strokeWidth="2.4" />
+          <circle cx="214" cy="30" r="4" fill="#fff" stroke="#0757C9" strokeWidth="2.4" />
         </>
       )}
     </svg>
@@ -163,10 +163,10 @@ function LaptopScreen() {
       <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2 overflow-hidden p-2.5">
         {/* Top bar */}
         <div className="flex items-center gap-2">
-          <span className="flex h-[18px] flex-1 items-center gap-1 rounded-md bg-white px-2 text-[7px] text-slate-400 ring-1 ring-slate-200">
+          <span className="flex h-[18px] flex-1 items-center gap-1 rounded-md bg-white px-2 text-[7px] text-[#5B6B80] ring-1 ring-slate-200">
             <Search className="h-2 w-2" /> Search anything...
           </span>
-          <span className="rounded border border-slate-200 bg-white px-1.5 py-[2px] text-[6px] font-semibold uppercase tracking-wider text-slate-400">
+          <span className="rounded border border-slate-200 bg-white px-1.5 py-[2px] text-[6px] font-semibold uppercase tracking-wider text-[#5B6B80]">
             Sample interface
           </span>
           <Bell className="h-2.5 w-2.5 text-slate-600" />
@@ -192,7 +192,7 @@ function LaptopScreen() {
               <span className="flex items-center gap-1">
                 <RefreshCw className="h-2.5 w-2.5 text-brand-blue" /> Live Tracking
               </span>
-              <ArrowRight className="h-2.5 w-2.5 text-slate-400" />
+              <ArrowRight className="h-2.5 w-2.5 text-[#5B6B80]" />
             </p>
             <div className="relative mt-1 min-h-0 flex-1 overflow-hidden rounded">
               <StreetMap className="absolute inset-0 h-full w-full" />
@@ -217,7 +217,7 @@ function LaptopScreen() {
                       {sub && <span className="block text-slate-500">{sub}</span>}
                     </span>
                   </span>
-                  <span className="shrink-0 text-slate-400">{time}</span>
+                  <span className="shrink-0 text-[#5B6B80]">{time}</span>
                 </li>
               ))}
             </ul>
@@ -236,7 +236,7 @@ function LaptopScreen() {
                     className={`w-full rounded-t-[2px] ${d === "Fri" ? "bg-brand-blue" : "bg-brand-blue/35"}`}
                     style={{ height: `${h}%` }}
                   />
-                  <span className="text-[5.5px] text-slate-400">{d}</span>
+                  <span className="text-[5.5px] text-[#5B6B80]">{d}</span>
                 </span>
               ))}
             </div>
@@ -247,7 +247,7 @@ function LaptopScreen() {
               <span className="relative h-[44px] w-[44px] shrink-0">
                 <svg viewBox="0 0 42 42" className="h-full w-full -rotate-90">
                   <circle cx="21" cy="21" r="16" fill="none" stroke="#DCEAFF" strokeWidth="5" />
-                  <circle cx="21" cy="21" r="16" fill="none" stroke="#147DFF" strokeWidth="5" strokeDasharray="88 100.5" strokeLinecap="round" />
+                  <circle cx="21" cy="21" r="16" fill="none" stroke="#0757C9" strokeWidth="5" strokeDasharray="88 100.5" strokeLinecap="round" />
                 </svg>
                 <span className="absolute inset-0 flex items-center justify-center text-[9px] font-bold">88%</span>
               </span>
@@ -296,7 +296,7 @@ function PhoneScreen() {
           <span className="flex items-center gap-0.5 text-[7px] font-semibold text-brand-blue">
             <UserCheck className="h-2.5 w-2.5" /> Picked up
           </span>
-          <span className="block text-[6px] text-slate-400">08:12 AM</span>
+          <span className="block text-[6px] text-[#5B6B80]">08:12 AM</span>
         </span>
       </div>
       <p className="mt-2 flex items-center justify-between text-[8px] font-bold">
@@ -314,7 +314,7 @@ function PhoneScreen() {
             Sector 4 Pickup Point
           </span>
         </span>
-        <span className="text-slate-400">09:24 AM</span>
+        <span className="text-[#5B6B80]">09:24 AM</span>
       </p>
       <span className="mx-auto mt-auto h-1 w-12 rounded-full bg-slate-300" />
     </div>

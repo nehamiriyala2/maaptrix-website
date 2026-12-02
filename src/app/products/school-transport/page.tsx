@@ -19,13 +19,7 @@ export default function SchoolTransportPage() {
         titleAccent="Management System"
         description="A subscription-based school transport platform designed to help schools manage transportation, improve visibility and strengthen communication between school administrators, drivers and parents."
         pills={["Fleet Tracking", "Safety Protocols", "Parent Visibility", "Subscription Model"]}
-        image={{
-          src: "/transport/school-bus-modern.jpg",
-          alt: "Modern yellow school bus with School Transport signage outside campus",
-          width: 1024,
-          height: 682,
-          cover: false,
-        }}
+        photo={{ name: "school-bus-tata", alt: "A yellow school bus on a tree-lined street in India", position: "object-[50%_40%]" }}
         detailsId="how-it-works"
       />
       <ProductStory

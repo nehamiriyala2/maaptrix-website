@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Fraunces, Inter, Manrope } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Analytics from "@/components/Analytics";
+import MotionProvider from "@/components/MotionProvider";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
 import "./globals.css";
 
+// Body: Inter (highly legible UI sans). Display: Manrope (geometric, premium headings).
+// Variable names are kept so every existing page picks up the new pairing.
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -15,6 +18,16 @@ const inter = Inter({
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
+});
+
+// Editorial serif for homepage headings (optical sizing keeps large display type crisp).
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
 });
 
@@ -63,14 +76,22 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${manrope.variable} h-full antialiased scroll-smooth`}
+      className={`${inter.variable} ${manrope.variable} ${fraunces.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-white text-brand-navy selection:bg-brand-blue selection:text-white">
-        <Navbar />
-        <main className="flex-1 pt-16 lg:pt-[76px]">
-          {children}
-        </main>
-        <Footer />
+        <MotionProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-[#0757C9] focus:shadow-lg"
+          >
+            Skip to main content
+          </a>
+          <Navbar />
+          <main id="main-content" className="flex-1 pt-[76px]">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
         <Analytics />
       </body>
     </html>

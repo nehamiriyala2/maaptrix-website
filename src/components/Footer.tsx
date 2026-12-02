@@ -26,51 +26,46 @@ const LEGAL_LINKS = [
   { label: "Data & Security", href: "/data-security" },
 ];
 
-const HEAD = "text-[13px] font-bold uppercase tracking-[0.12em] text-[#38BDF8]";
-// Links get a 40px-tall touch area on mobile/tablet (list gaps shrink to match);
-// desktop keeps the original compact rhythm.
+const HEAD = "text-[12px] font-semibold uppercase tracking-[0.16em] text-white/45";
 const LINK =
-  "inline-flex min-h-10 items-center lg:min-h-0 rounded-sm text-[15px] text-white/70 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BDF8]";
+  "inline-flex min-h-10 items-center rounded-sm text-[15px] text-white/75 transition-colors duration-200 hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mx-sky lg:min-h-9";
 
 export default function Footer() {
   const pathname = usePathname();
-  const isContactPage = pathname === "/contact";
+  const isContactPage = pathname === "/contact" || pathname === "/contact/";
 
   return (
-    <footer className="relative overflow-hidden bg-black text-white">
-      {/* bright-blue accent + soft geometric detail */}
-      <div className="h-1 w-full bg-[linear-gradient(90deg,#1683F7_0%,#5AB0FF_50%,#1683F7_100%)]" aria-hidden />
-      <div
-        className="pointer-events-none absolute -right-40 -top-10 h-[420px] w-[420px] rotate-12 rounded-[64px] border border-white/[0.04] bg-white/[0.01]"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute left-1/4 bottom-0 h-[300px] w-[300px] rounded-full bg-[radial-gradient(circle,rgba(22,131,247,0.08)_0%,transparent_70%)] blur-[80px]"
-        aria-hidden
-      />
+    <footer className="relative overflow-hidden bg-mx-ink text-white">
+      <div className="pointer-events-none absolute inset-0 mx-grid-bg-dark [mask-image:linear-gradient(to_bottom,#000,transparent_70%)]" aria-hidden />
 
-      <div className="page-container relative pb-8 pt-14 lg:pt-16">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5">
-            <Link href="/" className="inline-flex items-center" aria-label="Maaptrix Home">
-              <span className="rounded-[10px] bg-white p-1">
-                <Logo showWordmark={false} imageClassName="h-8 w-8 rounded-md" />
+      <div className="page-container relative pb-10 pt-16 lg:pt-20">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          <div className="sm:col-span-2 lg:col-span-4">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mx-sky"
+              aria-label="Maaptrix Home"
+            >
+              {/* The original logo file has a white background, so it sits on a clean white tile. */}
+              <span className="rounded-[12px] bg-white p-1.5">
+                <Logo showWordmark={false} imageClassName="h-9 w-9" />
               </span>
-              <span className="ml-3 font-display text-[22px] font-bold tracking-tight text-white">Maaptrix</span>
+              <span className="font-display text-[24px] font-extrabold tracking-[-0.035em]">Maaptrix</span>
             </Link>
-            <p className="mt-5 max-w-sm text-[15px] leading-[1.7] text-white/70">
+            <p className="mt-6 max-w-[380px] text-[15px] leading-[1.75] text-white/70">
               Maaptrix builds and operates focused software products for real-world operations, delivered through
               dependable subscription-based models.
             </p>
-            <p className="mt-5 inline-flex items-center gap-2 text-[14px] font-semibold text-[#38BDF8]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
+            <p className="mt-6 max-w-[380px] border-l-2 border-mx-sky pl-4 font-display text-[15.5px] font-semibold leading-snug text-white">
               Building Practical Digital Products for Everyday Operations.
             </p>
           </div>
 
-          <div className="lg:col-span-2">
-            <p className={HEAD}>Company</p>
-            <ul className="mt-3 flex flex-col lg:mt-5 lg:gap-3">
+          <nav aria-labelledby="footer-company" className="lg:col-span-2">
+            <p id="footer-company" className={HEAD}>
+              Company
+            </p>
+            <ul className="mt-4">
               {NAV_LINKS.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className={LINK}>
@@ -79,25 +74,28 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          <div className="lg:col-span-2">
-            <p className={HEAD}>Products</p>
-            <ul className="mt-3 flex flex-col lg:mt-5 lg:gap-3">
-              {PRODUCT_LINKS.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className={LINK}>
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <nav aria-labelledby="footer-legal-heading" className="mt-9">
-              <p id="footer-legal-heading" className={HEAD}>
+          <div className="lg:col-span-3">
+            <nav aria-labelledby="footer-products">
+              <p id="footer-products" className={HEAD}>
+                Products
+              </p>
+              <ul className="mt-4">
+                {PRODUCT_LINKS.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className={LINK}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-labelledby="footer-legal" className="mt-10">
+              <p id="footer-legal" className={HEAD}>
                 Legal
               </p>
-              <ul className="mt-3 flex flex-col lg:mt-5 lg:gap-3">
+              <ul className="mt-4">
                 {LEGAL_LINKS.map((l) => (
                   <li key={l.href}>
                     <Link href={l.href} className={LINK}>
@@ -110,29 +108,30 @@ export default function Footer() {
           </div>
 
           <div className="sm:col-span-2 lg:col-span-3">
-            <p className={HEAD}>Get in Touch</p>
-            <p className="mt-4 text-[14.5px] leading-relaxed text-white/70">
-              Ready to modernize and simplify your school operations?
-            </p>
-            <a href={CONTACT_PHONE_HREF} className={`mt-4 inline-flex items-center gap-2.5 font-semibold ${LINK}`}>
-              <Phone className="h-4 w-4 text-[#38BDF8]" aria-hidden />
-              {CONTACT_PHONE}
-            </a>
-            {!isContactPage && (
-              <Link
-                href="/contact?type=demo"
-                className="group mt-5 flex h-12 w-full max-w-[260px] items-center justify-center gap-2 rounded-[10px] bg-[#1683F7] px-5 text-[15px] font-semibold text-white transition-colors hover:bg-[#0E71E6]"
-              >
-                Request a Demo
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            )}
+            <div className="rounded-[20px] border border-white/10 bg-white/[0.04] p-6">
+              <p className={HEAD}>Get in Touch</p>
+              <p className="mt-4 text-[15px] leading-relaxed text-white/75">
+                Ready to modernize and simplify your school operations?
+              </p>
+              <a href={CONTACT_PHONE_HREF} className={`${LINK} mt-3 gap-3 font-semibold text-white`}>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10">
+                  <Phone className="h-4 w-4 text-mx-sky" strokeWidth={1.75} aria-hidden />
+                </span>
+                {CONTACT_PHONE}
+              </a>
+              {!isContactPage && (
+                <Link href="/contact?type=demo" className="mx-btn mx-btn-light mt-5 w-full">
+                  Request a Demo
+                  <ArrowRight aria-hidden />
+                </Link>
+              )}
+            </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-center sm:flex-row sm:text-left">
-          <p className="text-[13.5px] text-white/50">&copy; 2026 Maaptrix Private Limited. All rights reserved.</p>
-          <p className="text-[13.5px] text-white/40">Software products designed and built for real-world operations.</p>
+        <div className="mt-16 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-7 text-center sm:flex-row sm:text-left">
+          <p className="text-[13.5px] text-white/55">&copy; 2026 Maaptrix Private Limited. All rights reserved.</p>
+          <p className="text-[13.5px] text-white/55">Software products designed and built for real-world operations.</p>
         </div>
       </div>
     </footer>

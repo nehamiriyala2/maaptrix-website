@@ -30,10 +30,10 @@ type BusId = "MPX-07" | "MPX-11" | "MPX-03";
 const VW = 902;
 const VH = 727;
 
-const BLUE = "#1683F5";
+const BLUE = "#0757C9";
 const NAVY = "#0B1B36";
-const MUTED = "#6B7C93";
-const GREEN = "#1FA971";
+const MUTED = "#52657D";
+const GREEN = "#15803D";
 const SKY = "#38A9F5";
 
 const BUSES: Record<BusId, { status: "transit" | "stop"; students: number; fill: string }> = {
@@ -176,7 +176,7 @@ function MapArt({ satellite }: { satellite: boolean }) {
 
       {/* secondary (gray) route */}
       <path d={ROUTE_GRAY} fill="none" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" style={ns} />
-      <path d={ROUTE_GRAY} fill="none" stroke="#98A6B7" strokeWidth="3" strokeDasharray="6 6" strokeLinecap="round" style={ns} />
+      <path d={ROUTE_GRAY} fill="none" stroke="#52657D" strokeWidth="3" strokeDasharray="6 6" strokeLinecap="round" style={ns} />
 
       {/* MPX-11 and MPX-03 approach segments */}
       <path d={ROUTE_11} fill="none" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" style={ns} />
@@ -259,7 +259,7 @@ function BusPin({
         className="relative block -translate-x-1/2 -translate-y-full cursor-pointer transition-[opacity,transform] duration-300 hover:scale-105"
         style={{ opacity: dim ? 0.25 : 1 }}
       >
-        {selected && <span className="absolute left-1/2 top-[15px] h-9 w-9 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full bg-[#1683F5]/25" />}
+        {selected && <span className="absolute left-1/2 top-[15px] h-9 w-9 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full bg-[#0757C9]/25" />}
         <svg viewBox="0 0 32 42" width="30" height="40" className="relative drop-shadow-[0_4px_6px_rgba(11,27,54,0.28)]" aria-hidden>
           <path d="M16 41C16 41 31 26.5 31 16A15 15 0 0 0 1 16c0 10.5 15 25 15 25Z" fill={BLUE} stroke="#FFFFFF" strokeWidth="2" />
         </svg>
@@ -331,7 +331,7 @@ export default function TransportDashboard() {
     { id: "all", label: "All Buses", count: 12 },
     { id: "transit", label: "In Transit", count: 9, dot: GREEN },
     { id: "stop", label: "At Stop", count: 2, dot: SKY },
-    { id: "idle", label: "Idle", count: 1, dot: "#94A3B8" },
+    { id: "idle", label: "Idle", count: 1, dot: "#52657D" },
   ];
 
   return (
@@ -354,7 +354,7 @@ export default function TransportDashboard() {
                 small ? "text-[11.5px]" : "text-[13px]"
               } ${text === "Cyber Towers" || text === "Durgam Cheruvu" ? "hidden md:block" : ""}`}
               style={{
-                color: park ? "#4F7A5C" : MUTED,
+                color: park ? "#3D6B4A" : MUTED,
                 fontWeight: 500,
                 textShadow: "0 0 3px #fff, 0 0 3px #fff",
               }}
@@ -365,7 +365,7 @@ export default function TransportDashboard() {
         ))}
         {POIS.map(([x, y]) => (
           <At key={`${x}-${y}`} x={x} y={y}>
-            <span className="block h-[9px] w-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#A3B0C0]" />
+            <span className="block h-[9px] w-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#52657D]" />
           </At>
         ))}
 
@@ -387,7 +387,7 @@ export default function TransportDashboard() {
 
         {/* school */}
         <At x={672} y={518} className="z-10">
-          <span className="flex h-[42px] w-[42px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[12px] border-[3px] border-white bg-[#1683F5] shadow-[0_6px_14px_rgba(22,131,245,0.4)]">
+          <span className="flex h-[42px] w-[42px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[12px] border-[3px] border-white bg-[#0757C9] shadow-[0_6px_14px_rgba(22,131,245,0.4)]">
             <House className="h-5 w-5 text-white" strokeWidth={2.4} />
           </span>
         </At>
@@ -443,8 +443,8 @@ export default function TransportDashboard() {
               aria-pressed={active}
               className={`${id === "idle" ? "hidden sm:inline-flex" : "inline-flex"} h-8 cursor-pointer items-center gap-1.5 rounded-[10px] px-2.5 text-[12px] font-semibold transition-colors duration-200 sm:h-10 sm:gap-2 sm:px-3.5 sm:text-[13px] ${
                 active
-                  ? "bg-[#1683F5] text-white shadow-[0_6px_16px_-6px_rgba(22,131,245,0.7)]"
-                  : "border border-[#D5E8FA] bg-white text-[#0B1B36] shadow-[0_4px_12px_rgba(30,90,150,0.08)] hover:border-[#1683F5]"
+                  ? "bg-[#0757C9] text-white shadow-[0_6px_16px_-6px_rgba(22,131,245,0.7)]"
+                  : "border border-[#D5E8FA] bg-white text-[#0B1B36] shadow-[0_4px_12px_rgba(30,90,150,0.08)] hover:border-[#0757C9]"
               }`}
             >
               {dot && <span className="h-2 w-2 rounded-full" style={{ background: dot }} />}
@@ -471,7 +471,7 @@ export default function TransportDashboard() {
               onClick={() => setMapMode(m)}
               aria-pressed={mapMode === m}
               className={`h-8 cursor-pointer rounded-[9px] px-4 text-[13px] font-semibold capitalize transition-colors ${
-                mapMode === m ? "bg-[#1683F5] text-white" : "text-[#0B1B36] hover:text-[#1683F5]"
+                mapMode === m ? "bg-[#0757C9] text-white" : "text-[#0B1B36] hover:text-[#0757C9]"
               }`}
             >
               {m}
@@ -482,7 +482,7 @@ export default function TransportDashboard() {
           type="button"
           onClick={toggleFullscreen}
           aria-label="Toggle fullscreen"
-          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[12px] border border-[#D5E8FA] bg-white text-[#0B1B36] shadow-[0_4px_12px_rgba(30,90,150,0.08)] hover:text-[#1683F5]"
+          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[12px] border border-[#D5E8FA] bg-white text-[#0B1B36] shadow-[0_4px_12px_rgba(30,90,150,0.08)] hover:text-[#0757C9]"
         >
           <Maximize2 className="h-4 w-4" />
         </button>
@@ -494,7 +494,7 @@ export default function TransportDashboard() {
           type="button"
           onClick={() => setZoomLevel(1)}
           aria-label="Reset north"
-          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[12px] border border-[#D5E8FA] bg-white text-[#0B1B36] shadow-[0_4px_12px_rgba(30,90,150,0.1)] hover:text-[#1683F5]"
+          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[12px] border border-[#D5E8FA] bg-white text-[#0B1B36] shadow-[0_4px_12px_rgba(30,90,150,0.1)] hover:text-[#0757C9]"
         >
           <Navigation2 className="h-4 w-4" />
         </button>
@@ -503,7 +503,7 @@ export default function TransportDashboard() {
             type="button"
             onClick={() => setZoomLevel((z) => Math.min(1.4, +(z + 0.1).toFixed(2)))}
             aria-label="Zoom in"
-            className="flex h-10 w-10 cursor-pointer items-center justify-center text-[#0B1B36] hover:text-[#1683F5]"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center text-[#0B1B36] hover:text-[#0757C9]"
           >
             <Plus className="h-4 w-4" />
           </button>
@@ -512,7 +512,7 @@ export default function TransportDashboard() {
             type="button"
             onClick={() => setZoomLevel((z) => Math.max(1, +(z - 0.1).toFixed(2)))}
             aria-label="Zoom out"
-            className="flex h-10 w-10 cursor-pointer items-center justify-center text-[#0B1B36] hover:text-[#1683F5]"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center text-[#0B1B36] hover:text-[#0757C9]"
           >
             <Minus className="h-4 w-4" />
           </button>
@@ -521,7 +521,7 @@ export default function TransportDashboard() {
           type="button"
           onClick={() => setZoomLevel(1)}
           aria-label="Recenter map"
-          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[12px] border border-[#D5E8FA] bg-white text-[#0B1B36] shadow-[0_4px_12px_rgba(30,90,150,0.1)] hover:text-[#1683F5]"
+          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[12px] border border-[#D5E8FA] bg-white text-[#0B1B36] shadow-[0_4px_12px_rgba(30,90,150,0.1)] hover:text-[#0757C9]"
         >
           <LocateFixed className="h-4 w-4" />
         </button>
@@ -558,7 +558,7 @@ export default function TransportDashboard() {
           <div className="mt-2 flex items-center gap-3">
             <div className="h-[6px] flex-1 overflow-hidden rounded-full bg-[#E3EEF9]">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#1683F5] to-[#5AAEFA] transition-[width] duration-500"
+                className="h-full rounded-full bg-gradient-to-r from-[#0757C9] to-[#5AAEFA] transition-[width] duration-500"
                 style={{ width: sel.fill }}
               />
             </div>
@@ -573,7 +573,7 @@ export default function TransportDashboard() {
           </div>
 
           <div className="mt-2.5 flex items-center gap-2.5 rounded-[12px] border border-[#E1ECF8] bg-white px-2.5 py-2 sm:mt-3 sm:gap-3 sm:px-3 sm:py-2.5">
-            <MapPin className="h-5 w-5 shrink-0" style={{ color: BLUE }} fill="#1683F5" fillOpacity={0.15} />
+            <MapPin className="h-5 w-5 shrink-0" style={{ color: BLUE }} fill="#0757C9" fillOpacity={0.15} />
             <span className="flex-1 leading-tight">
               <span className="block text-[11.5px]" style={{ color: MUTED }}>
                 Next Stop
@@ -595,15 +595,15 @@ export default function TransportDashboard() {
       {/* Legend (bottom-center) */}
       <div className="absolute bottom-4 left-[calc(50%+90px)] z-20 hidden -translate-x-1/2 items-center gap-5 rounded-[12px] border border-[#D5E8FA] bg-white px-5 py-2.5 text-[12.5px] text-[#3A4A60] shadow-[0_8px_24px_rgba(30,90,150,0.10)] xl:flex 2xl:left-1/2">
         <span className="flex items-center gap-2">
-          <span className="h-3 w-3 rounded-full bg-[#1683F5]" />
+          <span className="h-3 w-3 rounded-full bg-[#0757C9]" />
           Bus
         </span>
         <span className="flex items-center gap-2">
-          <span className="h-[3px] w-4 rounded-full bg-[#1683F5]" />
+          <span className="h-[3px] w-4 rounded-full bg-[#0757C9]" />
           Route
         </span>
         <span className="flex items-center gap-2">
-          <span className="h-3 w-3 rounded-full border-[2.5px] border-[#1683F5] bg-white" />
+          <span className="h-3 w-3 rounded-full border-[2.5px] border-[#0757C9] bg-white" />
           Upcoming Stop
         </span>
         <span className="flex items-center gap-2">
@@ -613,7 +613,7 @@ export default function TransportDashboard() {
           Completed Stop
         </span>
         <span className="flex items-center gap-2">
-          <House className="h-3.5 w-3.5 text-[#1683F5]" strokeWidth={2.6} />
+          <House className="h-3.5 w-3.5 text-[#0757C9]" strokeWidth={2.6} />
           School
         </span>
       </div>

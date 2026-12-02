@@ -36,10 +36,10 @@ import {
 const CANVAS_W = 960;
 const CANVAS_H = 612;
 
-const BLUE = "#1683F5";
+const BLUE = "#0757C9";
 const NAVY = "#0B1B36";
-const RED = "#E5484D";
-const GREEN = "#1FA971";
+const RED = "#B42318";
+const GREEN = "#15803D";
 
 function useFitScale(designWidth: number) {
   const ref = useRef<HTMLDivElement>(null);
@@ -303,13 +303,13 @@ function LaptopScreen() {
           <LogoMark size={22} />
           <span className="font-display text-[15px] font-bold">Maaptrix</span>
         </div>
-        <div className="ml-[13px] flex h-[30px] w-[334px] items-center gap-2 rounded-[8px] border border-[#DDE6F0] px-3 text-[10.5px] text-[#8A97A8]">
+        <div className="ml-[13px] flex h-[30px] w-[334px] items-center gap-2 rounded-[8px] border border-[#DDE6F0] px-3 text-[10.5px] text-[#5B6B80]">
           <Search className="h-3.5 w-3.5" />
           Search bus, route, or student...
         </div>
         <div className="ml-[11px] flex h-[30px] w-[116px] items-center justify-between rounded-[8px] border border-[#DDE6F0] px-2.5 text-[10px] font-medium">
           Fri, 25 Sep 2026
-          <ChevronDown className="h-3 w-3 text-[#8A97A8]" />
+          <ChevronDown className="h-3 w-3 text-[#5B6B80]" />
         </div>
         <span className="relative ml-[26px]">
           <Bell className="h-[17px] w-[17px]" />
@@ -319,7 +319,7 @@ function LaptopScreen() {
           M
         </span>
         <span className="ml-2 text-[11px] font-medium">Admin</span>
-        <ChevronDown className="ml-2 h-3 w-3 text-[#8A97A8]" />
+        <ChevronDown className="ml-2 h-3 w-3 text-[#5B6B80]" />
       </div>
 
       {/* Sidebar */}
@@ -438,7 +438,7 @@ function PhoneScreen() {
             <p className="text-[10.5px] font-semibold leading-tight">Bus MP-07</p>
             <p className="text-[8.5px] leading-tight text-[#52657D]">On Route · 28 Students</p>
           </div>
-          <ChevronRight className="h-3.5 w-3.5 text-[#8A97A8]" />
+          <ChevronRight className="h-3.5 w-3.5 text-[#5B6B80]" />
         </div>
         <div className="mt-2 flex items-center gap-2 border-t border-[#EDF2F8] pt-2">
           <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-[#DDEBFA] text-[8px] font-bold" style={{ color: NAVY }}>

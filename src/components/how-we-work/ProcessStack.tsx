@@ -1,5 +1,6 @@
 import { ClipboardList, Compass, LifeBuoy, Settings2, Share2 } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import SectionTitle from "@/components/v2/SectionTitle";
 import StackedCards from "@/components/scroll/StackedCards";
 import { StoryCard, type StoryCardData } from "@/components/scroll/StoryCard";
 
@@ -88,32 +89,23 @@ export const PROCESS_STEPS: StoryCardData[] = [
 
 export default function ProcessStack() {
   return (
-    <section className="surface-glow-right py-16 sm:py-20" aria-labelledby="process-heading">
+    <section className="bg-white py-20 sm:py-24 lg:py-32" aria-labelledby="process-heading">
       <div className="page-container">
-        <div className="">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-brand-blue">
-              <span className="h-2 w-2 rounded-full bg-brand-blue" aria-hidden />
-              Our Process
-            </p>
-            <h2
-              id="process-heading"
-              className="mt-4 font-display text-[32px] leading-[1.08] sm:text-[40px] lg:text-[46px] xl:text-[50px] font-bold tracking-tight text-brand-navy"
-            >
-              From discovery to <span className="text-brand-blue">ongoing support.</span>
-            </h2>
-            <p className="mt-4 text-[17px] leading-[1.65] text-[#52657D] lg:text-[18px]">
-              Five steps we follow with every organization that adopts a Maaptrix product.
-            </p>
-          </Reveal>
-
-          <div className="mt-10">
-            <StackedCards>
-              {PROCESS_STEPS.map((s) => (
-                <StoryCard key={s.num} {...s} />
-              ))}
-            </StackedCards>
-          </div>
+        <Reveal>
+          <SectionTitle
+            eyebrow="Our Process"
+            id="process-heading"
+            align="center"
+            title={<>From discovery to <span className="text-[#1683F7]">ongoing support.</span></>}
+            lead="Five steps we follow with every organization that adopts a Maaptrix product."
+          />
+        </Reveal>
+        <div className="mt-14">
+          <StackedCards>
+            {PROCESS_STEPS.map((s) => (
+              <StoryCard key={s.num} {...s} />
+            ))}
+          </StackedCards>
         </div>
       </div>
     </section>

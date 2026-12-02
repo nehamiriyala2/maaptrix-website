@@ -9,7 +9,7 @@ export default function HowWeWorkCTA() {
       text="Explore the products Maaptrix is building for real-world operations."
       primary={{ href: "/products", label: "Explore Our Products" }}
       secondary={{ href: "/contact?type=demo", label: "Request a Demo" }}
-      above="#EAF4FF"
+      photo={{ name: "student-chalkboard", alt: "A student writing on a classroom chalkboard", position: "object-[70%_50%]" }}
     />
   );
 }

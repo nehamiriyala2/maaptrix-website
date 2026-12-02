@@ -2,36 +2,48 @@
 
 import Reveal from "@/components/Reveal";
 import { SchoolFeatureScroll } from "@/components/products/ProductFeatureScrolls";
+import { SchoolAdminUI } from "@/components/home/ProductUIs";
+import SectionTitle from "@/components/v2/SectionTitle";
 
 export default function SchoolManagementProduct() {
   return (
-    <section id="school" className="scroll-mt-24 relative overflow-clip bg-white py-12 sm:py-16 lg:py-20 select-none">
-      <div className="page-container">
-        <div>
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-brand-blue">
-              <span className="h-2 w-2 rounded-full bg-brand-blue" aria-hidden />
-              Inside the Module
-            </p>
-            <h2 className="mt-4 font-display text-[32px] leading-[1.08] sm:text-[40px] lg:text-[46px] xl:text-[50px] font-bold tracking-tight text-brand-navy">
-              Everything a smaller school <span className="text-brand-blue">needs, in one place.</span>
-            </h2>
+    <>
+      {/* Product preview — dark stage */}
+      <section id="school" className="ds-on-dark scroll-mt-24 bg-[#0B1B36] py-20 sm:py-24 lg:py-28" aria-labelledby="school-console-heading">
+        <div className="page-container">
+          <Reveal>
+            <SectionTitle eyebrow="Product Preview" id="school-console-heading" title="The school dashboard, at a glance" />
           </Reveal>
-          <div className="mt-8 lg:mt-4">
+          <Reveal delay={0.08} className="mx-auto mt-12 max-w-5xl">
+            <div className="rounded-[24px] bg-white/[0.04] p-2 ring-1 ring-white/10 sm:p-3">
+              <SchoolAdminUI />
+            </div>
+            <p className="mt-3 text-right text-[12px] font-medium text-slate-300">Sample data</p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Inside the module — existing feature scroll */}
+      <section className="bg-[#F7FAFE] py-20 sm:py-24 lg:py-28" aria-labelledby="module-heading">
+        <div className="page-container">
+          <Reveal>
+            <SectionTitle
+              eyebrow="Inside the Module"
+              id="module-heading"
+              align="center"
+              title={<>Everything a smaller school <span className="text-[#1683F7]">needs, in one place.</span></>}
+            />
+          </Reveal>
+          <div className="mt-10 lg:mt-6">
             <SchoolFeatureScroll />
           </div>
+          <Reveal className="mx-auto mt-16 max-w-4xl text-center">
+            <p className="font-display text-[24px] font-medium leading-[1.4] tracking-[-0.015em] text-[#10233F] sm:text-[30px]">
+              &ldquo;Essential digital school operations in a simple, affordable and easy-to-adopt product.&rdquo;
+            </p>
+          </Reveal>
         </div>
-
-        {/* ========================================================================= */}
-        {/* 4. APPROVED POSITIONING STATEMENT */}
-        {/* ========================================================================= */}
-        <div className="mt-12 rounded-2xl border border-[#CFE4FF] bg-white p-5 sm:p-6 text-center max-w-3xl mx-auto shadow-[0_8px_24px_rgba(30,136,255,0.06)]">
-          <p className="text-sm sm:text-base font-semibold text-brand-navy">
-            &ldquo;Essential digital school operations in a simple, affordable and easy-to-adopt product.&rdquo;
-          </p>
-        </div>
-
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

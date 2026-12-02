@@ -9,7 +9,6 @@ import {
   Check,
   ChevronDown,
   FileText,
-  House,
   IdCard,
   LayoutDashboard,
   MapPinned,
@@ -17,6 +16,7 @@ import {
   Minus,
   Plus,
   Route,
+  School,
   Search,
   Settings,
   UserPlus,
@@ -33,7 +33,7 @@ import {
  */
 
 const NAVY = "#10233F";
-const BLUE = "#1683F7";
+const BLUE = "#0757C9";
 const MUTED = "#63748B";
 
 type Tone = "blue" | "green" | "gray" | "red";
@@ -41,7 +41,7 @@ const TONES: Record<Tone, [string, string]> = {
   blue: ["#EAF4FF", BLUE],
   green: ["#E8F7EF", "#15803D"],
   gray: ["#EEF2F6", "#52657D"],
-  red: ["#FDECEC", "#D63B3F"],
+  red: ["#FDECEC", "#B42318"],
 };
 
 function Tag({ children, tone = "blue" }: { children: ReactNode; tone?: Tone }) {
@@ -73,7 +73,7 @@ function Frame({
           <span className="h-2.5 w-2.5 rounded-full bg-[#D4DEEA]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#D4DEEA]" />
         </span>
-        <span className="mx-auto flex h-6 w-full max-w-[280px] items-center justify-center rounded-md border border-[#E1EAF4] bg-white text-[11px] text-[#8A99AD]">
+        <span className="mx-auto flex h-6 w-full max-w-[280px] items-center justify-center rounded-md border border-[#E1EAF4] bg-white text-[11px] text-[#5B6B80]">
           {url}
         </span>
         <span className="w-[42px]" aria-hidden />
@@ -82,7 +82,7 @@ function Frame({
       <div className="flex">
         <aside className="hidden w-[176px] shrink-0 flex-col border-r border-[#EDF2F8] bg-[#FAFCFF] p-3 @2xl:flex">
           <div className="mb-4 flex items-center gap-2 px-2 py-1.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-[#1683F7] text-[12px] font-bold text-white">M</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-[#0757C9] text-[12px] font-bold text-white">M</span>
             <span className="font-display text-[15px] font-bold" style={{ color: NAVY }}>
               Maaptrix
             </span>
@@ -114,16 +114,16 @@ function Frame({
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <span className="hidden h-8 w-[170px] items-center gap-2 rounded-[8px] border border-[#E1EAF4] bg-white px-2.5 text-[11px] text-[#98A6B7] @xl:flex">
+              <span className="hidden h-8 w-[170px] items-center gap-2 rounded-[8px] border border-[#E1EAF4] bg-white px-2.5 text-[11px] text-[#5B6B80] @xl:flex">
                 <Search className="h-3.5 w-3.5" />
                 Search…
               </span>
               <span className="relative flex h-8 w-8 items-center justify-center rounded-[8px] border border-[#E1EAF4] bg-white" style={{ color: NAVY }}>
                 <Bell className="h-3.5 w-3.5" />
-                <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#D63B3F]" />
+                <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#B42318]" />
               </span>
               <span className="hidden items-center gap-1.5 @lg:flex">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1683F7] text-[11px] font-bold text-white">A</span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0757C9] text-[11px] font-bold text-white">A</span>
                 <span className="text-[12px] font-medium" style={{ color: NAVY }}>
                   Admin
                 </span>
@@ -132,7 +132,7 @@ function Frame({
             </div>
           </div>
           {children}
-          <p className="mt-3 text-right text-[10px] font-medium text-[#A3B0C0]">Sample data</p>
+          <p className="mt-3 text-right text-[10px] font-medium text-[#5B6B80]">Sample data</p>
         </div>
       </div>
     </div>
@@ -156,7 +156,7 @@ function Kpis({ items }: { items: { icon: LucideIcon; label: string; value: stri
             {value}
           </p>
           {note && (
-            <p className="mt-1.5 text-[10.5px] font-medium" style={{ color: tone === "red" ? "#D63B3F" : "#15803D" }}>
+            <p className="mt-1.5 text-[10.5px] font-medium" style={{ color: tone === "red" ? "#B42318" : "#15803D" }}>
               {note}
             </p>
           )}
@@ -173,7 +173,7 @@ function Card({ title, action, children, className = "" }: { title: string; acti
         <p className="text-[13px] font-semibold" style={{ color: NAVY }}>
           {title}
         </p>
-        {action && <span className="text-[11px] font-semibold text-[#1683F7]">{action}</span>}
+        {action && <span className="text-[11px] font-semibold text-[#0757C9]">{action}</span>}
       </div>
       {children}
     </div>
@@ -276,7 +276,7 @@ export function SchoolAdminUI() {
 
       <div className="mt-2.5 grid gap-2.5 @lg:grid-cols-[1.3fr_1fr]">
         <Card title="Students" action="436 total">
-          <div className="mt-2 grid grid-cols-[1fr_auto_auto] gap-x-3 border-b border-[#EEF3F9] pb-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#98A6B7] @3xl:grid-cols-[1fr_56px_48px_auto]">
+          <div className="mt-2 grid grid-cols-[1fr_auto_auto] gap-x-3 border-b border-[#EEF3F9] pb-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#5B6B80] @3xl:grid-cols-[1fr_56px_48px_auto]">
             <span>Student</span>
             <span className="hidden @3xl:block">Class</span>
             <span>Attend.</span>
@@ -291,7 +291,7 @@ export function SchoolAdminUI() {
             ].map(([n, c, a, s, tone]) => (
               <li key={n} className="grid grid-cols-[1fr_auto_auto] items-center gap-x-3 py-2 @3xl:grid-cols-[1fr_56px_48px_auto]">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EAF4FF] text-[9.5px] font-bold text-[#1683F7]">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EAF4FF] text-[9.5px] font-bold text-[#0757C9]">
                     {n.split(" ").map((w) => w[0]).join("")}
                   </span>
                   <span className="truncate text-[12px] font-medium" style={{ color: NAVY }}>
@@ -318,7 +318,7 @@ export function SchoolAdminUI() {
               ["Annual Day photos", "Shared with parents", "Sent", "green"],
             ].map(([a, b, t, tone]) => (
               <li key={a} className="flex items-center gap-2 rounded-[8px] border border-[#EEF3F9] px-2.5 py-2">
-                <FileText className="h-3.5 w-3.5 shrink-0 text-[#1683F7]" />
+                <FileText className="h-3.5 w-3.5 shrink-0 text-[#0757C9]" />
                 <span className="min-w-0 flex-1 leading-tight">
                   <span className="block truncate text-[12px] font-medium" style={{ color: NAVY }}>
                     {a}
@@ -342,82 +342,130 @@ export function SchoolAdminUI() {
 // Map drawn on a 600×300 canvas; overlays use % of the same canvas (aspect locked 2:1).
 const P = (x: number, y: number) => ({ left: `${(x / 600) * 100}%`, top: `${(y / 300) * 100}%` });
 
+/* City grid: street centre-lines. Blocks fill the gaps, so every route below
+   runs along a real street instead of floating over the map. */
+const XS = [-20, 34, 86, 132, 186, 240, 300, 356, 404, 458, 516, 566, 620];
+const YS = [-20, 30, 70, 112, 150, 192, 232, 274, 320];
+const line = (pts: number[][]) => pts.map((p) => p.join(",")).join(" ");
+
+// Route A: School Gate → Green Park → (bus) → Maple Residency → Lake View Colony
+const ROUTE_A_DONE = [[404, 70], [356, 70], [356, 150], [272, 150]];
+const ROUTE_A_NEXT = [[272, 150], [240, 150], [240, 232], [132, 232], [132, 256]];
+const ROUTE_B = [[34, 70], [186, 70], [186, 112], [300, 112], [300, 30], [404, 30], [404, 70]];
+const ROUTE_C = [[404, 70], [404, 150], [620, 150]];
+const ROUTE_B_COLOR = "#5AA8F8";
+const ROUTE_C_COLOR = "#5B6B80";
+
 function LiveMap() {
-  const streetsH = Array.from({ length: 12 }, (_, i) => 10 + i * 26);
-  const streetsV = Array.from({ length: 20 }, (_, i) => 8 + i * 32);
-  const routeA = "M40 250 C 80 230 110 240 150 205 S 220 160 270 158 S 340 150 380 120 S 450 70 520 64";
-  const routeB = "M60 60 C 110 70 150 96 200 92 S 280 70 320 96 S 390 150 440 170";
-  const routeC = "M230 290 C 250 250 300 240 330 250 S 420 262 470 236 S 540 210 580 214";
+  const blocks: { x: number; y: number; w: number; h: number; alley: boolean }[] = [];
+  for (let i = 0; i < XS.length - 1; i++) {
+    for (let j = 0; j < YS.length - 1; j++) {
+      blocks.push({ x: XS[i] + 3, y: YS[j] + 3, w: XS[i + 1] - XS[i] - 6, h: YS[j + 1] - YS[j] - 6, alley: (i + j) % 3 === 0 });
+    }
+  }
+  const roadLabel = { fontSize: 6, fontWeight: 600, letterSpacing: 0.3 } as const;
+
   return (
-    <div className="relative mt-2.5 aspect-[2/1] w-full overflow-hidden rounded-[10px] border border-[#E1EAF4] bg-[#EAF0F7]">
+    <div className="relative mt-2.5 aspect-[2/1] w-full overflow-hidden rounded-[10px] border border-[#E1EAF4] bg-white">
       <svg viewBox="0 0 600 300" className="absolute inset-0 h-full w-full" aria-hidden>
-        <path d="M470 0 C 480 60 530 100 600 110 L600 0Z" fill="#C6DDF5" />
-        <path d="M0 150 C 20 140 40 150 44 170 S 20 200 0 196Z" fill="#C6DDF5" />
-        <path d="M110 110 C 130 96 170 100 176 122 S 150 156 126 150 S 96 124 110 110Z" fill="#D6EBD4" />
-        <path d="M400 200 C 420 190 460 194 462 214 S 436 240 414 234 S 390 212 400 200Z" fill="#D6EBD4" />
-        {streetsH.map((y) => (
-          <line key={`h${y}`} x1="0" y1={y} x2="600" y2={y + 10} stroke="#FFFFFF" strokeWidth="1.5" />
+        {/* streets = background, blocks on top */}
+        <rect width="600" height="300" fill="#FFFFFF" />
+        {blocks.map((b) => (
+          <rect key={`${b.x}-${b.y}`} x={b.x} y={b.y} width={b.w} height={b.h} rx="2.5" fill="#EBF0F6" />
         ))}
-        {streetsV.map((x) => (
-          <line key={`v${x}`} x1={x} y1="0" x2={x - 12} y2="300" stroke="#FFFFFF" strokeWidth="1.5" />
-        ))}
-        <path d="M-10 130 C 120 120 260 180 400 140 S 560 80 620 90" fill="none" stroke="#D5DFEA" strokeWidth="9" />
-        <path d="M-10 130 C 120 120 260 180 400 140 S 560 80 620 90" fill="none" stroke="#FFFFFF" strokeWidth="6.5" />
-        <path d="M300 -10 C 290 80 320 180 300 310" fill="none" stroke="#D5DFEA" strokeWidth="9" />
-        <path d="M300 -10 C 290 80 320 180 300 310" fill="none" stroke="#FFFFFF" strokeWidth="6.5" />
-        <path d={routeB} fill="none" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
-        <path d={routeB} fill="none" stroke="#7DBBFA" strokeWidth="3.2" strokeLinecap="round" />
-        <path d={routeC} fill="none" stroke="#98A6B7" strokeWidth="3" strokeDasharray="6 6" strokeLinecap="round" />
-        <path d={routeA} fill="none" stroke={BLUE} strokeOpacity="0.18" strokeWidth="12" strokeLinecap="round" />
-        <path d={routeA} fill="none" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" />
-        <path d={routeA} fill="none" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+        {blocks
+          .filter((b) => b.alley)
+          .map((b) => (
+            <line key={`a${b.x}-${b.y}`} x1={b.x + b.w / 2} y1={b.y} x2={b.x + b.w / 2} y2={b.y + b.h} stroke="#FFFFFF" strokeWidth="1.6" />
+          ))}
+        {/* diagonal avenue */}
+        <line x1="-10" y1="14" x2="136" y2="150" stroke="#FFFFFF" strokeWidth="4.5" />
+
+        {/* parks */}
+        <rect x="303" y="73" width="50" height="36" rx="3" fill="#D3EBD2" />
+        <rect x="407" y="195" width="48" height="34" rx="3" fill="#D3EBD2" />
+        <rect x="189" y="3" width="48" height="24" rx="3" fill="#D3EBD2" />
+
+        {/* water */}
+        <path d="M-10 238 C 30 230 96 238 114 262 S 104 306 84 320 L -10 320Z" fill="#C3DDF7" />
+        <path d="M520 -10 C 528 50 582 92 578 150 S 528 232 552 310" fill="none" stroke="#C3DDF7" strokeWidth="18" />
+
+        {/* major roads (bridge over the river) */}
+        <line x1="300" y1="-10" x2="300" y2="310" stroke="#D5DEE9" strokeWidth="9.5" />
+        <line x1="300" y1="-10" x2="300" y2="310" stroke="#FFFFFF" strokeWidth="7.5" />
+        <line x1="-10" y1="150" x2="610" y2="150" stroke="#E5C677" strokeWidth="10" />
+        <line x1="-10" y1="150" x2="610" y2="150" stroke="#FBE6AE" strokeWidth="8" />
+
+        {/* labels */}
+        <text x="58" y="152.2" fill="#8A6A22" style={roadLabel}>Outer Ring Road</text>
+        <text x="300" y="252" fill="#7C8BA0" style={roadLabel} transform="rotate(-90 300 252)" textAnchor="middle" dominantBaseline="middle">MG Road</text>
+        <text x="460" y="72.2" fill="#8B99AA" style={{ fontSize: 5, fontWeight: 500 }}>Station Rd</text>
+        <text x="328" y="93" fill="#3E7A4A" textAnchor="middle" style={{ fontSize: 5.5, fontWeight: 600 }}>Green Park</text>
+        <text x="431" y="214" fill="#3E7A4A" textAnchor="middle" style={{ fontSize: 5.5, fontWeight: 600 }}>City Park</text>
+        <text x="40" y="286" fill="#4A7FB5" style={{ fontSize: 6.5, fontStyle: "italic", fontWeight: 500 }}>Lake View</text>
+        <text x="586" y="232" fill="#4A7FB5" style={{ fontSize: 6, fontStyle: "italic", fontWeight: 500 }} transform="rotate(-72 586 232)">River</text>
+        <text x="40" y="214" fill="#9AA8B8" style={{ fontSize: 6.5, fontWeight: 700, letterSpacing: 2 }}>WEST ZONE</text>
+        <text x="470" y="262" fill="#9AA8B8" style={{ fontSize: 6.5, fontWeight: 700, letterSpacing: 2 }}>EAST ZONE</text>
+
+        {/* routes — they follow the streets */}
+        <polyline points={line(ROUTE_C)} fill="none" stroke={ROUTE_C_COLOR} strokeWidth="3" strokeDasharray="6 5" strokeLinejoin="round" />
+        <polyline points={line(ROUTE_B)} fill="none" stroke="#FFFFFF" strokeWidth="6.5" strokeLinejoin="round" strokeLinecap="round" />
+        <polyline points={line(ROUTE_B)} fill="none" stroke={ROUTE_B_COLOR} strokeWidth="3.6" strokeLinejoin="round" strokeLinecap="round" />
+        <polyline points={line(ROUTE_A_DONE)} fill="none" stroke={BLUE} strokeOpacity="0.35" strokeWidth="4.5" strokeLinejoin="round" strokeLinecap="round" />
+        <polyline points={line(ROUTE_A_NEXT)} fill="none" stroke={BLUE} strokeOpacity="0.16" strokeWidth="13" strokeLinejoin="round" strokeLinecap="round" />
+        <polyline points={line(ROUTE_A_NEXT)} fill="none" stroke="#FFFFFF" strokeWidth="7.5" strokeLinejoin="round" strokeLinecap="round" />
+        <polyline points={line(ROUTE_A_NEXT)} fill="none" stroke={BLUE} strokeWidth="4.5" strokeLinejoin="round" strokeLinecap="round" />
+
+        {/* stops */}
         {[
-          [40, 250, "done"],
-          [150, 205, "done"],
-          [270, 158, "next"],
-          [380, 120, "up"],
-          [520, 64, "up"],
-          [200, 92, "up"],
-          [440, 170, "up"],
-        ].map(([x, y, s]) => (
+          [34, 70, ROUTE_B_COLOR, "up"],
+          [240, 112, ROUTE_B_COLOR, "up"],
+          [516, 150, ROUTE_C_COLOR, "up"],
+          [356, 96, BLUE, "done"],
+          [240, 192, BLUE, "next"],
+          [132, 256, BLUE, "up"],
+        ].map(([x, y, c, s]) => (
           <circle
             key={`${x}-${y}`}
             cx={x}
             cy={y}
-            r={s === "next" ? 6.5 : 5}
-            fill={s === "done" ? "#1FA971" : "#FFFFFF"}
-            stroke={s === "done" ? "#FFFFFF" : BLUE}
-            strokeWidth={s === "done" ? 2 : 3}
+            r={s === "next" ? 6.5 : s === "done" ? 4.8 : 4.2}
+            fill={s === "done" ? "#15803D" : "#FFFFFF"}
+            stroke={s === "done" ? "#FFFFFF" : (c as string)}
+            strokeWidth={s === "done" ? 2 : 2.8}
           />
         ))}
       </svg>
 
-      {/* buses */}
+      {/* buses — placed exactly on their route */}
       {[
-        [205, 180, BLUE],
-        [320, 98, "#5AA8F8"],
-        [430, 250, "#8B99AA"],
-        [455, 90, BLUE],
-      ].map(([x, y, c], i) => (
-        <span
-          key={i}
-          className="absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-white shadow-[0_4px_10px_rgba(16,42,86,0.35)]"
-          style={{ ...P(x as number, y as number), background: c as string }}
-        >
-          <Bus className="h-3.5 w-3.5" />
+        { x: 272, y: 150, c: BLUE, live: true, alert: false },
+        { x: 186, y: 92, c: ROUTE_B_COLOR, live: false, alert: false },
+        { x: 352, y: 30, c: ROUTE_B_COLOR, live: false, alert: false },
+        { x: 470, y: 150, c: ROUTE_C_COLOR, live: false, alert: true },
+      ].map(({ x, y, c, live, alert }) => (
+        <span key={`${x}-${y}`} className="absolute -translate-x-1/2 -translate-y-1/2" style={P(x, y)}>
+          {live && <span className="absolute inset-0 rounded-full bg-[#0757C9]/40 motion-safe:animate-ping" />}
+          <span
+            className="relative flex h-7 w-7 items-center justify-center rounded-full border-2 border-white text-white shadow-[0_4px_10px_rgba(16,42,86,0.35)]"
+            style={{ background: c }}
+          >
+            <Bus className="h-3.5 w-3.5" />
+          </span>
+          {alert && <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#B42318]" />}
         </span>
       ))}
 
-      {/* school */}
+      {/* school — start of every route */}
       <span
-        className="absolute flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[9px] border-2 border-white bg-[#0757C9] text-white shadow-[0_4px_10px_rgba(7,87,201,0.4)]"
-        style={P(540, 50)}
+        className="absolute flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[9px] border-2 border-white bg-[#10233F] text-white shadow-[0_4px_10px_rgba(16,35,63,0.4)]"
+        style={P(404, 70)}
       >
-        <House className="h-4 w-4" />
+        <School className="h-4 w-4" />
       </span>
 
       {/* popups */}
-      <div className="absolute hidden rounded-[8px] border border-[#D5E8FA] bg-white px-2.5 py-1.5 leading-tight shadow-[0_6px_16px_rgba(30,90,150,0.16)] @md:block" style={P(92, 128)}>
+      <div className="absolute hidden rounded-[8px] border border-[#D5E8FA] bg-white px-2.5 py-1.5 leading-tight shadow-[0_6px_16px_rgba(30,90,150,0.16)] @xl:block" style={P(128, 160)}>
         <p className="text-[11.5px] font-bold" style={{ color: NAVY }}>
           Bus MPX-07
         </p>
@@ -426,11 +474,11 @@ function LiveMap() {
           Next: Maple Residency · 2 min
         </p>
       </div>
-      <div className="absolute hidden rounded-[8px] border border-[#D5E8FA] bg-white px-2.5 py-1.5 leading-tight shadow-[0_6px_16px_rgba(30,90,150,0.16)] @xl:block" style={P(338, 180)}>
+      <div className="absolute hidden rounded-[8px] border border-[#D5E8FA] bg-white px-2.5 py-1.5 leading-tight shadow-[0_6px_16px_rgba(30,90,150,0.16)] @xl:block" style={P(420, 160)}>
         <p className="text-[11px] font-bold" style={{ color: NAVY }}>
           Bus MPX-11
         </p>
-        <p className="text-[10px]" style={{ color: MUTED }}>
+        <p className="text-[10px] font-medium text-[#B42318]">
           Delayed 5 min · 28 students
         </p>
       </div>
@@ -450,8 +498,8 @@ function LiveMap() {
       <div className="absolute bottom-2 left-2 flex flex-wrap gap-1.5">
         {[
           ["Route A", BLUE],
-          ["Route B", "#7DBBFA"],
-          ["Route C", "#98A6B7"],
+          ["Route B", ROUTE_B_COLOR],
+          ["Route C", ROUTE_C_COLOR],
         ].map(([l, c]) => (
           <span key={l} className="flex items-center gap-1.5 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-semibold shadow-sm" style={{ color: NAVY }}>
             <span className="h-1.5 w-3 rounded-full" style={{ background: c }} />
@@ -488,13 +536,13 @@ export function TransportAdminUI() {
         ]}
       />
 
-      <Card title="Live tracking map" action={<span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#1683F7]" />Live</span>} className="mt-2.5">
+      <Card title="Live tracking map" action={<span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#0757C9]" />Live</span>} className="mt-2.5">
         <LiveMap />
       </Card>
 
       <div className="mt-2.5 grid gap-2.5 @lg:grid-cols-[1.35fr_1fr]">
         <Card title="Buses on route" action="View all">
-          <div className="mt-2 grid grid-cols-[1fr_auto_auto] gap-x-3 border-b border-[#EEF3F9] pb-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#98A6B7] @3xl:grid-cols-[1fr_1fr_50px_auto]">
+          <div className="mt-2 grid grid-cols-[1fr_auto_auto] gap-x-3 border-b border-[#EEF3F9] pb-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#5B6B80] @3xl:grid-cols-[1fr_1fr_50px_auto]">
             <span>Bus</span>
             <span className="hidden @3xl:block">Driver</span>
             <span>ETA</span>
@@ -509,7 +557,7 @@ export function TransportAdminUI() {
             ].map(([b, s, d, eta, st, tone]) => (
               <li key={b} className="grid grid-cols-[1fr_auto_auto] items-center gap-x-3 py-2 @3xl:grid-cols-[1fr_1fr_50px_auto]">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EAF4FF] text-[#1683F7]">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EAF4FF] text-[#0757C9]">
                     <Bus className="h-3 w-3" />
                   </span>
                   <span className="leading-tight">
@@ -547,7 +595,7 @@ export function TransportAdminUI() {
                   className="absolute -left-5 top-0.5 flex h-4 w-4 items-center justify-center rounded-full border-2"
                   style={
                     s === "done"
-                      ? { background: "#1FA971", borderColor: "#1FA971" }
+                      ? { background: "#15803D", borderColor: "#15803D" }
                       : s === "next"
                         ? { background: "#FFFFFF", borderColor: BLUE }
                         : { background: "#FFFFFF", borderColor: "#B9C6D6" }
@@ -565,7 +613,7 @@ export function TransportAdminUI() {
             ))}
           </ol>
           <div className="mt-3 flex items-center gap-2 rounded-[8px] bg-[#FDF2F2] px-2.5 py-2 text-[11px]">
-            <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[#D63B3F]" />
+            <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[#B42318]" />
             <span className="min-w-0 truncate" style={{ color: NAVY }}>
               MPX-11 delayed 5 min · parents notified
             </span>

@@ -20,6 +20,7 @@ export default function SchoolManagementPage() {
         titleAccent="Management Module"
         description="A lightweight subscription module intended for smaller schools and kindergartens that need essential digital administration without the complexity of a large enterprise school-management platform."
         pills={["Student Administration", "Attendance Records", "Parent Broadcasts", "Events & Moments"]}
+        photo={{ name: "students-reading-boys", alt: "Two schoolboys in uniform reading a textbook together at their desk", position: "object-[50%_35%]" }}
         detailsId="how-it-works"
       />
       <ProductStory

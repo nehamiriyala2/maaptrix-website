@@ -65,19 +65,19 @@ export default function FeatureScroll({ features, label }: { features: Feature[]
                 <div className="flex items-center gap-3">
                   <span
                     className={`flex h-11 w-11 items-center justify-center rounded-[12px] transition-colors duration-500 ${
-                      on ? "bg-[#1683F5] text-white" : "bg-[#EAF5FF] text-[#1683F5]"
+                      on ? "bg-[#0757C9] text-white" : "bg-[#EAF5FF] text-[#0757C9]"
                     }`}
                   >
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>
-                  <span className="font-display text-[13px] font-bold text-[#1683F5]">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-[13px] font-bold text-[#0757C9]">{String(i + 1).padStart(2, "0")}</span>
                 </div>
                 <h3 className="mt-4 font-display text-[22px] font-bold leading-tight text-[#0B1B36] sm:text-[26px]">{f.title}</h3>
                 <p className="mt-2.5 text-[15.5px] leading-[1.6] text-[#52657D]">{f.text}</p>
                 <ul className="mt-4 space-y-2">
                   {f.points.map((p) => (
                     <li key={p} className="flex items-start gap-2.5 text-[14.5px] text-[#0B1B36]">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EAF5FF] text-[#1683F5]">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EAF5FF] text-[#0757C9]">
                         <Check className="h-3 w-3" strokeWidth={3} />
                       </span>
                       {p}
@@ -100,12 +100,12 @@ export default function FeatureScroll({ features, label }: { features: Feature[]
           <div className="absolute inset-0 rounded-[28px] border border-[#CFE4FF] bg-[linear-gradient(145deg,#F4F9FF_0%,#E7F2FF_100%)]" />
           <div className="relative flex h-full flex-col p-6">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#1683F5]">{label}</span>
+              <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0757C9]">{label}</span>
               <span className="flex gap-1.5" aria-hidden>
                 {features.map((f, i) => (
                   <span
                     key={f.title}
-                    className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-6 bg-[#1683F5]" : "w-1.5 bg-[#B9D7F7]"}`}
+                    className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-6 bg-[#0757C9]" : "w-1.5 bg-[#B9D7F7]"}`}
                   />
                 ))}
               </span>

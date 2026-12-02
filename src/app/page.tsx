@@ -1,26 +1,29 @@
-import HomeHero from "@/components/home/HomeHero";
-import HomeWhyPreview from "@/components/home/HomeWhyPreview";
-import HomeProducts from "@/components/home/HomeProducts";
-import HomeProcessPreview from "@/components/home/HomeProcessPreview";
-import HomeIntro from "@/components/home/HomeIntro";
+import Hero from "@/components/landing/Hero";
+import Why from "@/components/landing/Why";
+import Products from "@/components/landing/Products";
+import Process from "@/components/landing/Process";
+import About from "@/components/landing/About";
+import Commitment from "@/components/landing/Commitment";
+import FinalCta from "@/components/landing/FinalCta";
 import HomeTestimonials from "@/components/home/HomeTestimonials";
-import HomeTrust from "@/components/home/HomeTrust";
-import FinalCTA from "@/components/FinalCTA";
 import { SITE_DESCRIPTION, SITE_TITLE, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata("/", SITE_TITLE, SITE_DESCRIPTION, { absolute: true });
 
+// Section order and copy mirror the live homepage; only the visual design differs.
 export default function Home() {
   return (
     <>
-      <HomeHero />
-      <HomeWhyPreview />
-      <HomeProducts />
-      <HomeProcessPreview />
-      <HomeIntro />
+      <Hero />
+      <Why />
+      {/* Our Products, Student Safety at Every Step, School Management */}
+      <Products />
+      <Process />
+      <About />
+      {/* Renders nothing until real testimonials are added (no invented quotes). */}
       <HomeTestimonials />
-      <HomeTrust />
-      <FinalCTA />
+      <Commitment />
+      <FinalCta />
     </>
   );
 }

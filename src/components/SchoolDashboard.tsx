@@ -37,21 +37,21 @@ export default function SchoolDashboard() {
       >
         <defs>
           <filter id="hub-glow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="0" stdDeviation="3" floodColor="#147dff" floodOpacity="0.35" />
+            <feDropShadow dx="0" dy="0" stdDeviation="3" floodColor="#0757C9" floodOpacity="0.35" />
           </filter>
         </defs>
 
         {/* Central Concentric Rings */}
         <circle cx="360" cy="265" r="90" fill="none" stroke="#e0f2fe" strokeWidth="1.5" />
         <circle cx="360" cy="265" r="76" fill="none" stroke="#38bdf8" strokeWidth="1.2" strokeDasharray="3 4" opacity="0.65" />
-        <circle cx="360" cy="265" r="62" fill="none" stroke="#147dff" strokeWidth="1.5" opacity="0.25" />
+        <circle cx="360" cy="265" r="62" fill="none" stroke="#0757C9" strokeWidth="1.5" opacity="0.25" />
 
         {/* 1. Connector: Card 1 (Student Management) -> Center */}
         <g opacity={hoveredCard === "student" ? "1" : "0.85"}>
           <path
             d="M 270,85 H 310 V 215 H 325"
             fill="none"
-            stroke={hoveredCard === "student" ? "#147dff" : "#38bdf8"}
+            stroke={hoveredCard === "student" ? "#0757C9" : "#38bdf8"}
             strokeWidth="1.8"
             strokeLinecap="round"
           />
@@ -63,9 +63,9 @@ export default function SchoolDashboard() {
             strokeDasharray="4 5"
             className="animate-dash-flow"
           />
-          <circle cx="270" cy="85" r="3.5" fill="#147dff" />
+          <circle cx="270" cy="85" r="3.5" fill="#0757C9" />
           <circle cx="310" cy="85" r="3" fill="#38bdf8" />
-          <circle cx="325" cy="215" r="3.5" fill="#147dff" className="animate-pulse" />
+          <circle cx="325" cy="215" r="3.5" fill="#0757C9" className="animate-pulse" />
         </g>
 
         {/* 2. Connector: Card 2 (Attendance) -> Center */}
@@ -73,7 +73,7 @@ export default function SchoolDashboard() {
           <path
             d="M 450,85 H 410 V 215 H 395"
             fill="none"
-            stroke={hoveredCard === "attendance" ? "#147dff" : "#38bdf8"}
+            stroke={hoveredCard === "attendance" ? "#0757C9" : "#38bdf8"}
             strokeWidth="1.8"
             strokeLinecap="round"
           />
@@ -85,9 +85,9 @@ export default function SchoolDashboard() {
             strokeDasharray="4 5"
             className="animate-dash-flow"
           />
-          <circle cx="450" cy="85" r="3.5" fill="#147dff" />
+          <circle cx="450" cy="85" r="3.5" fill="#0757C9" />
           <circle cx="410" cy="85" r="3" fill="#38bdf8" />
-          <circle cx="395" cy="215" r="3.5" fill="#147dff" className="animate-pulse" />
+          <circle cx="395" cy="215" r="3.5" fill="#0757C9" className="animate-pulse" />
         </g>
 
         {/* 3. Connector: Card 3 (Academics) -> Center */}
@@ -95,7 +95,7 @@ export default function SchoolDashboard() {
           <path
             d="M 270,265 H 320"
             fill="none"
-            stroke={hoveredCard === "academics" ? "#147dff" : "#38bdf8"}
+            stroke={hoveredCard === "academics" ? "#0757C9" : "#38bdf8"}
             strokeWidth="1.8"
             strokeLinecap="round"
           />
@@ -107,9 +107,9 @@ export default function SchoolDashboard() {
             strokeDasharray="4 5"
             className="animate-dash-flow"
           />
-          <circle cx="270" cy="265" r="3.5" fill="#147dff" />
+          <circle cx="270" cy="265" r="3.5" fill="#0757C9" />
           <circle cx="295" cy="265" r="3" fill="#38bdf8" />
-          <circle cx="320" cy="265" r="3.5" fill="#147dff" className="animate-pulse" />
+          <circle cx="320" cy="265" r="3.5" fill="#0757C9" className="animate-pulse" />
         </g>
 
         {/* 4. Connector: Card 4 (Communication) -> Center */}
@@ -117,7 +117,7 @@ export default function SchoolDashboard() {
           <path
             d="M 450,265 H 400"
             fill="none"
-            stroke={hoveredCard === "communication" ? "#147dff" : "#38bdf8"}
+            stroke={hoveredCard === "communication" ? "#0757C9" : "#38bdf8"}
             strokeWidth="1.8"
             strokeLinecap="round"
           />
@@ -129,9 +129,9 @@ export default function SchoolDashboard() {
             strokeDasharray="4 5"
             className="animate-dash-flow"
           />
-          <circle cx="450" cy="265" r="3.5" fill="#147dff" />
+          <circle cx="450" cy="265" r="3.5" fill="#0757C9" />
           <circle cx="425" cy="265" r="3" fill="#38bdf8" />
-          <circle cx="400" cy="265" r="3.5" fill="#147dff" className="animate-pulse" />
+          <circle cx="400" cy="265" r="3.5" fill="#0757C9" className="animate-pulse" />
         </g>
 
         {/* 5. Connector: Card 5 (Calendar & Events) -> Center */}
@@ -139,7 +139,7 @@ export default function SchoolDashboard() {
           <path
             d="M 270,445 H 310 V 315 H 325"
             fill="none"
-            stroke={hoveredCard === "events" ? "#147dff" : "#38bdf8"}
+            stroke={hoveredCard === "events" ? "#0757C9" : "#38bdf8"}
             strokeWidth="1.8"
             strokeLinecap="round"
           />
@@ -151,9 +151,9 @@ export default function SchoolDashboard() {
             strokeDasharray="4 5"
             className="animate-dash-flow"
           />
-          <circle cx="270" cy="445" r="3.5" fill="#147dff" />
+          <circle cx="270" cy="445" r="3.5" fill="#0757C9" />
           <circle cx="310" cy="445" r="3" fill="#38bdf8" />
-          <circle cx="325" cy="315" r="3.5" fill="#147dff" className="animate-pulse" />
+          <circle cx="325" cy="315" r="3.5" fill="#0757C9" className="animate-pulse" />
         </g>
 
         {/* 6. Connector: Card 6 (Reports & Analytics) -> Center */}
@@ -161,7 +161,7 @@ export default function SchoolDashboard() {
           <path
             d="M 450,445 H 410 V 315 H 395"
             fill="none"
-            stroke={hoveredCard === "analytics" ? "#147dff" : "#38bdf8"}
+            stroke={hoveredCard === "analytics" ? "#0757C9" : "#38bdf8"}
             strokeWidth="1.8"
             strokeLinecap="round"
           />
@@ -173,9 +173,9 @@ export default function SchoolDashboard() {
             strokeDasharray="4 5"
             className="animate-dash-flow"
           />
-          <circle cx="450" cy="445" r="3.5" fill="#147dff" />
+          <circle cx="450" cy="445" r="3.5" fill="#0757C9" />
           <circle cx="410" cy="445" r="3" fill="#38bdf8" />
-          <circle cx="395" cy="315" r="3.5" fill="#147dff" className="animate-pulse" />
+          <circle cx="395" cy="315" r="3.5" fill="#0757C9" className="animate-pulse" />
         </g>
       </svg>
 
@@ -204,12 +204,12 @@ export default function SchoolDashboard() {
                   <h4 className="text-[0.82rem] font-bold text-brand-navy group-hover:text-brand-blue transition-colors">
                     Student Management
                   </h4>
-                  <p className="text-[0.62rem] text-slate-400 font-semibold">
+                  <p className="text-[0.62rem] text-[#5B6B80] font-semibold">
                     Admissions • Profiles • Documents
                   </p>
                 </div>
               </div>
-              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 text-slate-400 group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-all">
+              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 text-[#5B6B80] group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-all">
                 <ChevronRight className="h-3.5 w-3.5" />
               </div>
             </div>
@@ -224,7 +224,7 @@ export default function SchoolDashboard() {
                     <span className="block text-[0.72rem] font-bold text-brand-navy leading-tight">
                       Aarav Sharma
                     </span>
-                    <span className="block text-[0.6rem] text-slate-400 font-medium leading-tight">
+                    <span className="block text-[0.6rem] text-[#5B6B80] font-medium leading-tight">
                       Gr 6 | ID: S1001
                     </span>
                   </div>
@@ -243,7 +243,7 @@ export default function SchoolDashboard() {
                     <span className="block text-[0.72rem] font-bold text-brand-navy leading-tight">
                       Diya Reddy
                     </span>
-                    <span className="block text-[0.6rem] text-slate-400 font-medium leading-tight">
+                    <span className="block text-[0.6rem] text-[#5B6B80] font-medium leading-tight">
                       Gr 7 | ID: S1002
                     </span>
                   </div>
@@ -262,7 +262,7 @@ export default function SchoolDashboard() {
                     <span className="block text-[0.72rem] font-bold text-brand-navy leading-tight">
                       Vihaan Patel
                     </span>
-                    <span className="block text-[0.6rem] text-slate-400 font-medium leading-tight">
+                    <span className="block text-[0.6rem] text-[#5B6B80] font-medium leading-tight">
                       Gr 8 | ID: S1003
                     </span>
                   </div>
@@ -289,12 +289,12 @@ export default function SchoolDashboard() {
                   <h4 className="text-[0.82rem] font-bold text-brand-navy group-hover:text-brand-blue transition-colors">
                     Academics
                   </h4>
-                  <p className="text-[0.62rem] text-slate-400 font-semibold">
+                  <p className="text-[0.62rem] text-[#5B6B80] font-semibold">
                     Curriculum • Homework • Marks
                   </p>
                 </div>
               </div>
-              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 text-slate-400 group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-all">
+              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 text-[#5B6B80] group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-all">
                 <ChevronRight className="h-3.5 w-3.5" />
               </div>
             </div>
@@ -349,12 +349,12 @@ export default function SchoolDashboard() {
                   <h4 className="text-[0.82rem] font-bold text-brand-navy group-hover:text-brand-blue transition-colors">
                     Calendar &amp; Events
                   </h4>
-                  <p className="text-[0.62rem] text-slate-400 font-semibold">
+                  <p className="text-[0.62rem] text-[#5B6B80] font-semibold">
                     Examinations • Activities • Schedules
                   </p>
                 </div>
               </div>
-              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 text-slate-400 group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-all">
+              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 text-[#5B6B80] group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-all">
                 <ChevronRight className="h-3.5 w-3.5" />
               </div>
             </div>
@@ -430,7 +430,7 @@ export default function SchoolDashboard() {
               <span className="text-[0.5rem] xl:text-[0.54rem] font-bold uppercase tracking-wider text-brand-blue leading-tight">
                 School Management
               </span>
-              <span className="mt-0.5 text-[0.42rem] xl:text-[0.45rem] font-medium italic text-slate-400 leading-tight">
+              <span className="mt-0.5 text-[0.42rem] xl:text-[0.45rem] font-medium italic text-[#5B6B80] leading-tight">
                 Simpler Schools. Brighter Tomorrows.
               </span>
             </div>
@@ -472,7 +472,7 @@ export default function SchoolDashboard() {
                   <h4 className="text-[0.82rem] font-bold text-brand-navy group-hover:text-brand-blue transition-colors">
                     Attendance
                   </h4>
-                  <p className="text-[0.62rem] text-slate-400 font-semibold">
+                  <p className="text-[0.62rem] text-[#5B6B80] font-semibold">
                     Daily Tracking • Automated Records
                   </p>
                 </div>
@@ -481,7 +481,7 @@ export default function SchoolDashboard() {
                 <span className="rounded-lg bg-sky-50 px-1.5 py-0.5 text-[0.64rem] font-extrabold text-sky-700 border border-sky-100">
                   94% <span className="font-normal text-sky-600">Overall</span>
                 </span>
-                <div className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 text-slate-400 group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-all">
+                <div className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 text-[#5B6B80] group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-all">
                   <ChevronRight className="h-3.5 w-3.5" />
                 </div>
               </div>
@@ -508,7 +508,7 @@ export default function SchoolDashboard() {
                       style={{ height }}
                     />
                   </div>
-                  <span className={`text-[0.55rem] font-semibold ${active ? "text-brand-blue font-bold" : "text-slate-400"}`}>
+                  <span className={`text-[0.55rem] font-semibold ${active ? "text-brand-blue font-bold" : "text-[#5B6B80]"}`}>
                     {day}
                   </span>
                 </div>
@@ -531,12 +531,12 @@ export default function SchoolDashboard() {
                   <h4 className="text-[0.82rem] font-bold text-brand-navy group-hover:text-brand-blue transition-colors">
                     Communication
                   </h4>
-                  <p className="text-[0.62rem] text-slate-400 font-semibold">
+                  <p className="text-[0.62rem] text-[#5B6B80] font-semibold">
                     Parent Broadcasts • Notices • Circulars
                   </p>
                 </div>
               </div>
-              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 text-slate-400 group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-all">
+              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 text-[#5B6B80] group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-all">
                 <ChevronRight className="h-3.5 w-3.5" />
               </div>
             </div>
@@ -553,7 +553,7 @@ export default function SchoolDashboard() {
                       Broadcast
                     </span>
                   </div>
-                  <span className="text-[0.55rem] font-semibold text-slate-400">
+                  <span className="text-[0.55rem] font-semibold text-[#5B6B80]">
                     Today, 10:30 AM
                   </span>
                 </div>
@@ -564,18 +564,18 @@ export default function SchoolDashboard() {
 
               <div className="flex items-center justify-between px-2 py-0.5 text-[0.66rem] text-slate-600">
                 <div className="flex items-center gap-2">
-                  <Calendar className="h-3 w-3 text-slate-400" />
+                  <Calendar className="h-3 w-3 text-[#5B6B80]" />
                   <span>Event Reminder</span>
                 </div>
-                <span className="text-[0.58rem] text-slate-400">Yesterday</span>
+                <span className="text-[0.58rem] text-[#5B6B80]">Yesterday</span>
               </div>
 
               <div className="flex items-center justify-between px-2 py-0.5 text-[0.66rem] text-slate-600">
                 <div className="flex items-center gap-2">
-                  <FileText className="h-3 w-3 text-slate-400" />
+                  <FileText className="h-3 w-3 text-[#5B6B80]" />
                   <span>Homework Update</span>
                 </div>
-                <span className="text-[0.58rem] text-slate-400">2 days ago</span>
+                <span className="text-[0.58rem] text-[#5B6B80]">2 days ago</span>
               </div>
             </div>
           </div>
@@ -595,12 +595,12 @@ export default function SchoolDashboard() {
                   <h4 className="text-[0.82rem] font-bold text-brand-navy group-hover:text-brand-blue transition-colors">
                     Reports &amp; Analytics
                   </h4>
-                  <p className="text-[0.62rem] text-slate-400 font-semibold">
+                  <p className="text-[0.62rem] text-[#5B6B80] font-semibold">
                     Real Insights • Better Decisions
                   </p>
                 </div>
               </div>
-              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 text-slate-400 group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-all">
+              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 text-[#5B6B80] group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-all">
                 <ChevronRight className="h-3.5 w-3.5" />
               </div>
             </div>
@@ -614,7 +614,7 @@ export default function SchoolDashboard() {
                     cy="18"
                     r="15"
                     fill="none"
-                    stroke="#147dff"
+                    stroke="#0757C9"
                     strokeWidth="3.2"
                     strokeDasharray="94 100"
                     strokeLinecap="round"
@@ -622,7 +622,7 @@ export default function SchoolDashboard() {
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
                   <span className="text-[0.72rem] font-black text-brand-navy leading-none">94%</span>
-                  <span className="text-[0.44rem] font-bold uppercase text-slate-400 mt-0.5 leading-tight">Rate</span>
+                  <span className="text-[0.44rem] font-bold uppercase text-[#5B6B80] mt-0.5 leading-tight">Rate</span>
                 </div>
               </div>
 

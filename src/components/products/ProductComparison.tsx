@@ -1,5 +1,6 @@
 import { Bus, CircleCheck, School } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import SectionTitle from "@/components/v2/SectionTitle";
 
 const PRODUCTS = [
   {
@@ -32,58 +33,41 @@ const PRODUCTS = [
 
 export default function ProductComparison() {
   return (
-    <section className="surface-soft py-16 sm:py-20 lg:py-24" aria-labelledby="comparison-heading">
+    <section className="border-t border-[#DDF1FF] bg-[#F7FAFE] py-20 sm:py-24 lg:py-32" aria-labelledby="comparison-heading">
       <div className="page-container">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.16em] text-brand-blue">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-blue" aria-hidden />
-            Product Overview
-          </p>
-          <h2
+        <Reveal>
+          <SectionTitle
+            eyebrow="Product Overview"
             id="comparison-heading"
-            className="mt-4 font-display text-[32px] leading-[1.08] sm:text-[40px] lg:text-[46px] xl:text-[50px] font-bold tracking-tight text-brand-navy"
-          >
-            Two Products. <span className="text-brand-blue">Different Operational Needs.</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-[17px] leading-[1.55] text-slate-700 sm:text-[18px]">
-            A clear architectural comparison of how each Maaptrix software solution serves distinct operational workflows.
-          </p>
+            align="center"
+            title={<>Two Products. <span className="text-[#1683F7]">Different Operational Needs.</span></>}
+            lead="A clear architectural comparison of how each Maaptrix software solution serves distinct operational workflows."
+          />
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className="mx-auto mt-12 grid max-w-[1120px] gap-6 md:grid-cols-2 lg:gap-8">
+          <div className="mx-auto mt-14 grid max-w-[1120px] gap-6 md:grid-cols-2">
             {PRODUCTS.map(({ num, name, icon: Icon, items, focus }, i) => (
-              <article
-                key={num}
-                className="flex flex-col overflow-hidden rounded-[20px] border border-[#D5E6F7] bg-white shadow-[0_24px_50px_-30px_rgba(16,42,86,0.45)] transition-transform duration-300 hover:-translate-y-1"
-              >
-                <div
-                  className={`relative overflow-hidden px-7 py-6 text-white sm:px-8 ${
-                    i === 0 ? "bg-[linear-gradient(125deg,#1683F7_0%,#0E71E6_100%)]" : "bg-[linear-gradient(125deg,#0B63D6_0%,#073B78_100%)]"
-                  }`}
-                >
-                  <span className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rotate-12 rounded-[28px] border border-white/15" aria-hidden />
-                  <div className="relative flex items-center gap-4">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-white/15">
-                      <Icon className="h-6 w-6" strokeWidth={1.8} aria-hidden />
+              <article key={num} className="ds-card ds-card-hover flex flex-col overflow-hidden">
+                <div className={`ds-on-dark flex items-center justify-between px-7 py-6 sm:px-8 ${i === 0 ? "bg-[#0757C9]" : "bg-[#10233F]"}`}>
+                  <div className="flex items-center gap-4">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/20">
+                      <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
                     </span>
-                    <div>
-                      <h3 className="font-display text-[22px] font-bold leading-tight sm:text-[24px]">{name}</h3>
-                    </div>
+                    <h3 className="font-display text-[22px] font-semibold text-white sm:text-[24px]">{name}</h3>
                   </div>
+                  <span className="font-display text-[14px] font-semibold tabular-nums text-white">{num}</span>
                 </div>
-
-                <ul className="space-y-3.5 px-7 pb-7 pt-7 sm:px-8">
+                <ul className="space-y-3.5 px-7 py-7 sm:px-8">
                   {items.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-[15.5px] leading-snug text-brand-navy sm:text-[16px]">
-                      <CircleCheck className="mt-0.5 h-[18px] w-[18px] shrink-0 text-brand-blue" strokeWidth={2} aria-hidden />
+                    <li key={item} className="flex items-start gap-3 text-[15.5px] leading-snug text-[#10233F]">
+                      <CircleCheck className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#0757C9]" strokeWidth={1.75} aria-hidden />
                       {item}
                     </li>
                   ))}
                 </ul>
-
-                <p className="mx-7 mb-7 mt-auto rounded-[10px] bg-[#EAF4FF] px-4 py-3 text-[14px] text-brand-navy sm:mx-8 sm:mb-8">
-                  <span className="font-semibold text-brand-blue">Primary focus:</span> {focus}
+                <p className="mx-7 mb-7 mt-auto rounded-xl bg-[#F7FAFE] px-4 py-3 text-[14px] text-[#10233F] ring-1 ring-[#DDF1FF] sm:mx-8 sm:mb-8">
+                  <span className="font-semibold text-[#0757C9]">Primary focus:</span> {focus}
                 </p>
               </article>
             ))}

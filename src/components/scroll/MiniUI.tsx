@@ -17,10 +17,10 @@ export type MiniVisual =
   | { kind: "network"; center: string; nodes: string[] };
 
 const TONES: Record<Tone, { bg: string; fg: string }> = {
-  blue: { bg: "#EAF5FF", fg: "#1683F5" },
+  blue: { bg: "#EAF5FF", fg: "#0757C9" },
   green: { bg: "#E8F7EF", fg: "#15803D" },
   gray: { bg: "#EEF2F6", fg: "#52657D" },
-  red: { bg: "#FDECEC", fg: "#D63B3F" },
+  red: { bg: "#FDECEC", fg: "#B42318" },
 };
 
 function ListUI({ rows }: Extract<MiniVisual, { kind: "list" }>) {
@@ -36,7 +36,7 @@ function ListUI({ rows }: Extract<MiniVisual, { kind: "list" }>) {
           </span>
           <span className="min-w-0 flex-1 leading-tight">
             <span className="block truncate text-[13px] font-semibold text-[#0B1B36]">{a}</span>
-            <span className="block truncate text-[11.5px] text-[#6B7C93]">{b}</span>
+            <span className="block truncate text-[11.5px] text-[#52657D]">{b}</span>
           </span>
           {tag && (
             <span
@@ -59,7 +59,7 @@ function StatsUI({ stats, bars, barLabel }: Extract<MiniVisual, { kind: "stats" 
         {stats.map(({ label, value }) => (
           <div key={label} className="rounded-[10px] border border-[#E1ECF8] bg-white px-2.5 py-2">
             <p className="text-[16px] font-bold leading-none text-[#0B1B36]">{value}</p>
-            <p className="mt-1 truncate text-[10.5px] text-[#6B7C93]">{label}</p>
+            <p className="mt-1 truncate text-[10.5px] text-[#52657D]">{label}</p>
           </div>
         ))}
       </div>
@@ -73,7 +73,7 @@ function StatsUI({ stats, bars, barLabel }: Extract<MiniVisual, { kind: "stats" 
                 className="flex-1 rounded-t-[4px]"
                 style={{
                   height: `${h}%`,
-                  background: i === bars.length - 1 ? "#1683F5" : "linear-gradient(180deg,#9BCBFB,#CFE6FD)",
+                  background: i === bars.length - 1 ? "#0757C9" : "linear-gradient(180deg,#9BCBFB,#CFE6FD)",
                 }}
               />
             ))}
@@ -91,17 +91,17 @@ function ChatUI({ messages }: Extract<MiniVisual, { kind: "chat" }>) {
         <div key={i} className={`flex ${me ? "justify-end" : "justify-start"}`}>
           <div
             className={`max-w-[82%] rounded-[12px] px-3 py-2 text-[12px] leading-snug ${
-              me ? "rounded-br-[4px] bg-[#1683F5] text-white" : "rounded-bl-[4px] border border-[#E1ECF8] bg-white text-[#0B1B36]"
+              me ? "rounded-br-[4px] bg-[#0757C9] text-white" : "rounded-bl-[4px] border border-[#E1ECF8] bg-white text-[#0B1B36]"
             }`}
           >
-            <p className={`text-[10.5px] font-semibold ${me ? "text-white/80" : "text-[#1683F5]"}`}>{from}</p>
+            <p className={`text-[10.5px] font-semibold ${me ? "text-white/80" : "text-[#0757C9]"}`}>{from}</p>
             {text}
           </div>
         </div>
       ))}
-      <div className="mt-auto flex items-center gap-2 rounded-[10px] border border-[#E1ECF8] bg-white px-3 py-2 text-[11.5px] text-[#8A97A8]">
+      <div className="mt-auto flex items-center gap-2 rounded-[10px] border border-[#E1ECF8] bg-white px-3 py-2 text-[11.5px] text-[#52657D]">
         <span className="flex-1">Write a message…</span>
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1683F5] text-white">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0757C9] text-white">
           <Send className="h-3 w-3" />
         </span>
       </div>
@@ -123,23 +123,23 @@ function MapUI({ caption, status }: Extract<MiniVisual, { kind: "map" }>) {
         <path d="M230 150 C 250 130 290 140 320 170 L320 200 L220 200Z" fill="#C6DDF5" />
         <path d="M20 40 C 40 28 70 34 72 52 S 40 70 26 62 S 10 48 20 40Z" fill="#D6EBD4" />
         <path d="M40 150 C 80 120 110 130 140 100 S 200 70 250 60" fill="none" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" />
-        <path d="M40 150 C 80 120 110 130 140 100 S 200 70 250 60" fill="none" stroke="#1683F5" strokeWidth="4" strokeLinecap="round" />
+        <path d="M40 150 C 80 120 110 130 140 100 S 200 70 250 60" fill="none" stroke="#0757C9" strokeWidth="4" strokeLinecap="round" />
         {[
           [40, 150],
           [140, 100],
           [250, 60],
         ].map(([x, y]) => (
-          <circle key={x} cx={x} cy={y} r="5" fill="#FFFFFF" stroke="#1683F5" strokeWidth="3" />
+          <circle key={x} cx={x} cy={y} r="5" fill="#FFFFFF" stroke="#0757C9" strokeWidth="3" />
         ))}
       </svg>
-      <span className="absolute left-[40%] top-[34%] flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#1683F5] text-white shadow-[0_4px_10px_rgba(22,131,245,0.45)]">
+      <span className="absolute left-[40%] top-[34%] flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#0757C9] text-white shadow-[0_4px_10px_rgba(22,131,245,0.45)]">
         <Bus className="h-3.5 w-3.5" />
       </span>
       <div className="absolute bottom-2 left-2 right-2 flex items-center gap-2 rounded-[10px] border border-[#D5E8FA] bg-white px-3 py-2 shadow-[0_6px_16px_rgba(30,90,150,0.12)]">
-        <MapPin className="h-4 w-4 shrink-0 text-[#1683F5]" />
+        <MapPin className="h-4 w-4 shrink-0 text-[#0757C9]" />
         <span className="min-w-0 flex-1 leading-tight">
           <span className="block truncate text-[12px] font-semibold text-[#0B1B36]">{caption}</span>
-          <span className="block truncate text-[10.5px] text-[#6B7C93]">{status}</span>
+          <span className="block truncate text-[10.5px] text-[#52657D]">{status}</span>
         </span>
       </div>
     </div>
@@ -160,7 +160,7 @@ function NetworkUI({ center, nodes }: Extract<MiniVisual, { kind: "network" }>) 
           <line key={`${x}${y}`} x1="50" y1="50" x2={x} y2={y} stroke="#9BCBFB" strokeWidth="0.8" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
         ))}
       </svg>
-      <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-[12px] bg-[#1683F5] px-3.5 py-2 text-[12.5px] font-semibold text-white shadow-[0_8px_18px_-6px_rgba(22,131,245,0.7)]">
+      <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-[12px] bg-[#0757C9] px-3.5 py-2 text-[12.5px] font-semibold text-white shadow-[0_8px_18px_-6px_rgba(22,131,245,0.7)]">
         {center}
       </span>
       {nodes.map((n, i) => (
@@ -173,7 +173,7 @@ function NetworkUI({ center, nodes }: Extract<MiniVisual, { kind: "network" }>) 
           }`}
           style={{ "--node-x": `${pos[i][0]}%`, top: `${pos[i][1]}%` } as CSSProperties}
         >
-          <Check className="h-3 w-3 text-[#1683F5]" strokeWidth={3} />
+          <Check className="h-3 w-3 text-[#0757C9]" strokeWidth={3} />
           {n}
         </span>
       ))}
@@ -197,7 +197,7 @@ export function MiniFrame({
       className={`flex h-full flex-col overflow-hidden rounded-[18px] border border-[#D5E8FA] bg-[#F8FBFF] shadow-[0_18px_40px_-24px_rgba(20,90,160,0.35)] ${className}`}
     >
       <div className="flex items-center gap-2.5 border-b border-[#E3EEF9] bg-white px-4 py-3">
-        <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-[#EAF5FF] text-[#1683F5]">
+        <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-[#EAF5FF] text-[#0757C9]">
           <Icon className="h-4 w-4" />
         </span>
         <span className="flex-1 truncate text-[13px] font-semibold text-[#0B1B36]">{title}</span>
@@ -214,7 +214,7 @@ export function MiniFrame({
         {visual.kind === "map" && <MapUI {...visual} />}
         {visual.kind === "network" && <NetworkUI {...visual} />}
       </div>
-      <p className="border-t border-[#E3EEF9] bg-white px-4 py-1.5 text-right text-[10px] font-medium text-[#98A6B7]">Sample data</p>
+      <p className="border-t border-[#E3EEF9] bg-white px-4 py-1.5 text-right text-[10px] font-medium text-[#52657D]">Sample data</p>
     </div>
   );
 }

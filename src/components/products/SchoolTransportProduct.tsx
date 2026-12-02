@@ -1,278 +1,193 @@
 "use client";
 
 import { useState } from "react";
-import {
-  CheckCircle2,
-} from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { CheckCircle2 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { TransportFeatureScroll } from "@/components/products/ProductFeatureScrolls";
 import TransportDashboard from "@/components/TransportDashboard";
+import Photo from "@/components/v2/Photo";
+import SectionTitle from "@/components/v2/SectionTitle";
+
+/* Role content is the existing product copy, unchanged. */
+const ROLES = [
+  {
+    id: "admin",
+    tab: "School Admin Console",
+    tag: "Role 01 · School Operations",
+    title: "Visibility for School Operations",
+    text: "School administrators can access visibility across multiple buses and transport operations.",
+    points: [
+      "School admin dashboard with visibility across multiple buses",
+      "Live vehicle tracking for school transport operations",
+      "Route replay and operational reports",
+      "Configurable speed monitoring and transport alerts",
+    ],
+    capsTitle: "Admin Capabilities",
+    caps: [
+      ["Fleet Multi-Bus Overview", "Active"],
+      ["Route Replay & Logs", "Enabled"],
+      ["Speed & Safety Thresholds", "Monitored"],
+    ],
+    photo: { name: "school-bus-campus", alt: "A yellow school bus parked outside a school building", position: "object-[62%_75%]" },
+  },
+  {
+    id: "driver",
+    tab: "Driver Application",
+    tag: "Role 02 · Route Management",
+    title: "Tools for Route Operations",
+    text: "Designed for on-duty drivers to operate routes efficiently without complicated technical interfaces.",
+    points: ["Driver application for route operations", "Student attendance workflow", "Pickup / drop attendance workflow"],
+    capsTitle: "Driver App Flow",
+    caps: [
+      ["Turn-by-Turn Route Flow", "GPS Sync"],
+      ["Student Boarding Check-In", "1-Tap"],
+      ["Drop-off Confirmation", "Validated"],
+    ],
+    photo: { name: "school-van", alt: "A yellow school van parked on a roadside in India", position: "object-center" },
+  },
+  {
+    id: "parent",
+    tab: "Parent Application",
+    tag: "Role 03 · Family Connectivity",
+    title: "Better Visibility for Parents",
+    text: "Giving parents peace of mind through real-time transit visibility and validated custody workflows.",
+    points: [
+      "Parent application for transport visibility and notifications",
+      "Parent/guardian pickup validation with OTP support where applicable",
+    ],
+    capsTitle: "Parent App Experience",
+    caps: [
+      ["Live Vehicle Location", "Live ETA"],
+      ["Boarding & Drop Alerts", "Instant Push"],
+      ["Guardian OTP Validation", "Secure"],
+    ],
+    photo: { name: "parent-child", alt: "A mother smiling as she holds her young daughter", position: "object-[50%_30%]" },
+  },
+] as const;
 
 export default function SchoolTransportProduct() {
-  const [activeRole, setActiveRole] = useState<"admin" | "driver" | "parent">("admin");
+  const [active, setActive] = useState(0);
+  const role = ROLES[active];
 
   return (
-    <section id="transport" className="scroll-mt-24 relative overflow-clip bg-white py-12 sm:py-16 lg:py-20 select-none">
-      <div className="page-container">
-        
-        {/* ========================================================================= */}
-        {/* 2. LARGE AUTHENTIC PRODUCT DASHBOARD VISUAL */}
-        {/* ========================================================================= */}
-        <div>
-          <Reveal>
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center justify-between px-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-brand-blue flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-brand-blue animate-pulse" />
-                  Live Operational Console Preview
-                </span>
-                <span className="text-xs text-slate-400 font-medium hidden sm:inline">
-                  Interactive Fleet Map &amp; Real-Time Tracking
-                </span>
-              </div>
+    <>
+      {/* Live console preview — dark stage */}
+      <section id="transport" className="ds-on-dark scroll-mt-24 bg-[#0B1B36] py-20 sm:py-24 lg:py-28" aria-labelledby="console-heading">
+        <div className="page-container">
+          <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <SectionTitle eyebrow="Live Operational Console Preview" id="console-heading" title="Interactive Fleet Map & Real-Time Tracking" />
+          </Reveal>
+          <Reveal delay={0.08} className="mt-12">
+            <div className="rounded-[24px] bg-white/[0.04] p-2 ring-1 ring-white/10 sm:p-3">
               <TransportDashboard />
             </div>
+            <p className="mt-3 text-right text-[12px] font-medium text-slate-300">Product preview · Sample data</p>
           </Reveal>
         </div>
+      </section>
 
-        {/* ========================================================================= */}
-        {/* 3. THREE CONNECTED ROLES (ADMIN, DRIVER, PARENT) */}
-        {/* ========================================================================= */}
-        <div className="mt-14 sm:mt-18">
-          <Reveal className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-blue">
-              Role-Specific Experiences
-            </span>
-            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-brand-navy">
-              Connecting School, Driver &amp; Parent
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-600">
-              A unified system designed around the distinct operational requirements of each stakeholder.
-            </p>
+      {/* Three connected roles */}
+      <section className="bg-white py-20 sm:py-24 lg:py-32" aria-labelledby="roles-heading">
+        <div className="page-container">
+          <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <SectionTitle
+              eyebrow="Role-Specific Experiences"
+              id="roles-heading"
+              title={<>Connecting School, Driver <span className="text-[#1683F7]">&amp; Parent</span></>}
+              lead="A unified system designed around the distinct operational requirements of each stakeholder."
+            />
+            <div role="tablist" aria-label="Roles" className="inline-flex flex-wrap gap-1 self-start rounded-full border border-[#DDF1FF] bg-[#F7FAFE] p-1 lg:self-auto">
+              {ROLES.map((r, i) => (
+                <button
+                  key={r.id}
+                  type="button"
+                  role="tab"
+                  id={`role-tab-${r.id}`}
+                  aria-selected={i === active}
+                  aria-controls={`role-panel-${r.id}`}
+                  onClick={() => setActive(i)}
+                  className="ds-tab"
+                >
+                  {r.tab}
+                </button>
+              ))}
+            </div>
           </Reveal>
 
-          {/* Role Navigation Tabs */}
-          <div className="mt-6 grid grid-cols-3 gap-1.5 border-b border-slate-200 pb-2 sm:flex sm:items-center sm:gap-2">
-            <button
-              type="button"
-              onClick={() => setActiveRole("admin")}
-              className={`min-h-11 rounded-xl px-2 py-2 text-xs leading-tight sm:px-4 sm:text-sm font-bold transition-all cursor-pointer ${
-                activeRole === "admin"
-                  ? "bg-brand-navy text-white shadow-xs"
-                  : "bg-slate-100 text-brand-navy/70 hover:bg-slate-200"
-              }`}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={role.id}
+              id={`role-panel-${role.id}`}
+              role="tabpanel"
+              aria-labelledby={`role-tab-${role.id}`}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-12 grid overflow-hidden rounded-[28px] border border-[#DDF1FF] bg-white lg:grid-cols-2"
             >
-              School Admin Console
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveRole("driver")}
-              className={`min-h-11 rounded-xl px-2 py-2 text-xs leading-tight sm:px-4 sm:text-sm font-bold transition-all cursor-pointer ${
-                activeRole === "driver"
-                  ? "bg-brand-navy text-white shadow-xs"
-                  : "bg-slate-100 text-brand-navy/70 hover:bg-slate-200"
-              }`}
-            >
-              Driver Application
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveRole("parent")}
-              className={`min-h-11 rounded-xl px-2 py-2 text-xs leading-tight sm:px-4 sm:text-sm font-bold transition-all cursor-pointer ${
-                activeRole === "parent"
-                  ? "bg-brand-navy text-white shadow-xs"
-                  : "bg-slate-100 text-brand-navy/70 hover:bg-slate-200"
-              }`}
-            >
-              Parent Application
-            </button>
-          </div>
-
-          {/* Role Showcase Content */}
-          <div className="mt-6 rounded-2xl sm:rounded-3xl border border-[#CFE4FF] bg-gradient-to-br from-[#F8FCFF] to-white p-6 sm:p-8 shadow-[0_8px_24px_rgba(30,136,255,0.06)]">
-            
-            {/* ADMIN ROLE */}
-            {activeRole === "admin" && (
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8 items-center">
-                <div className="lg:col-span-7 space-y-4">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-brand-blue/10 px-2.5 py-0.5 text-xs font-bold text-brand-blue">
-                      Role 01 · School Operations
-                    </span>
-                  </div>
-                  <h3 className="font-display text-xl sm:text-2xl font-bold text-brand-navy">
-                    Visibility for School Operations
-                  </h3>
-                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                    School administrators can access visibility across multiple
-                    buses and transport operations.
-                  </p>
-                  <ul className="space-y-2.5 pt-2">
-                    <li className="flex items-center gap-2.5 text-xs sm:text-sm text-brand-navy font-medium">
-                      <CheckCircle2 className="h-4 w-4 text-brand-blue shrink-0" />
-                      <span>School admin dashboard with visibility across multiple buses</span>
+              <Photo
+                name={role.photo.name}
+                alt={role.photo.alt}
+                position={role.photo.position}
+                aspect="aspect-[4/3] lg:aspect-auto"
+                sizes="(min-width: 1024px) 640px, 100vw"
+                className="lg:h-full lg:min-h-[520px]"
+              />
+              <div className="p-7 sm:p-10 lg:p-14">
+                <span className="rounded-full bg-[#EAF5FF] px-3 py-1 text-[12.5px] font-semibold text-[#0757C9]">{role.tag}</span>
+                <h3 className="mt-5 font-display text-[28px] font-semibold tracking-[-0.025em] text-[#10233F] sm:text-[32px]">{role.title}</h3>
+                <p className="ds-lead mt-4">{role.text}</p>
+                <ul className="mt-6 space-y-3">
+                  {role.points.map((p) => (
+                    <li key={p} className="flex items-start gap-3 text-[15.5px] font-medium text-[#10233F]">
+                      <CheckCircle2 className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#0757C9]" strokeWidth={1.75} aria-hidden />
+                      {p}
                     </li>
-                    <li className="flex items-center gap-2.5 text-xs sm:text-sm text-brand-navy font-medium">
-                      <CheckCircle2 className="h-4 w-4 text-brand-blue shrink-0" />
-                      <span>Live vehicle tracking for school transport operations</span>
-                    </li>
-                    <li className="flex items-center gap-2.5 text-xs sm:text-sm text-brand-navy font-medium">
-                      <CheckCircle2 className="h-4 w-4 text-brand-blue shrink-0" />
-                      <span>Route replay and operational reports</span>
-                    </li>
-                    <li className="flex items-center gap-2.5 text-xs sm:text-sm text-brand-navy font-medium">
-                      <CheckCircle2 className="h-4 w-4 text-brand-blue shrink-0" />
-                      <span>Configurable speed monitoring and transport alerts</span>
-                    </li>
+                  ))}
+                </ul>
+                <div className="mt-8 rounded-[18px] border border-[#DDF1FF] bg-[#F7FAFE] p-4">
+                  <p className="text-[13px] font-semibold text-[#10233F]">{role.capsTitle}</p>
+                  <ul className="mt-3 space-y-2">
+                    {role.caps.map(([label, status]) => (
+                      <li key={label} className="flex items-center justify-between gap-3 rounded-xl bg-white px-3 py-2.5 text-[13.5px] ring-1 ring-[#DDF1FF]">
+                        <span className="font-medium text-[#10233F]">{label}</span>
+                        <span className="rounded-md bg-[#EAF5FF] px-2 py-0.5 text-[12px] font-semibold text-[#0757C9]">{status}</span>
+                      </li>
+                    ))}
                   </ul>
                 </div>
-
-                <div className="lg:col-span-5 rounded-2xl bg-white border border-[#CFE4FF] p-4 shadow-[0_8px_24px_rgba(30,136,255,0.06)]">
-                  <span className="text-xs font-bold text-brand-navy block mb-3">Admin Capabilities</span>
-                  <div className="space-y-2 text-xs">
-                    <div className="p-2.5 rounded-lg bg-[#F5FAFF] border border-[#D5E8FF] flex items-center justify-between">
-                      <span className="font-semibold text-slate-700">Fleet Multi-Bus Overview</span>
-                      <span className="text-[0.68rem] text-brand-blue font-bold bg-[#EAF5FF] px-2 py-0.5 rounded">Active</span>
-                    </div>
-                    <div className="p-2.5 rounded-lg bg-[#F5FAFF] border border-[#D5E8FF] flex items-center justify-between">
-                      <span className="font-semibold text-slate-700">Route Replay &amp; Logs</span>
-                      <span className="text-[0.68rem] text-brand-blue font-bold bg-brand-blue-light px-2 py-0.5 rounded">Enabled</span>
-                    </div>
-                    <div className="p-2.5 rounded-lg bg-[#F5FAFF] border border-[#D5E8FF] flex items-center justify-between">
-                      <span className="font-semibold text-slate-700">Speed &amp; Safety Thresholds</span>
-                      <span className="text-[0.68rem] text-brand-blue font-bold bg-[#EAF5FF] px-2 py-0.5 rounded">Monitored</span>
-                    </div>
-                  </div>
-                </div>
               </div>
-            )}
-
-            {/* DRIVER ROLE */}
-            {activeRole === "driver" && (
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8 items-center">
-                <div className="lg:col-span-7 space-y-4">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-brand-blue/10 px-2.5 py-0.5 text-xs font-bold text-brand-blue">
-                      Role 02 · Route Management
-                    </span>
-                  </div>
-                  <h3 className="font-display text-xl sm:text-2xl font-bold text-brand-navy">
-                    Tools for Route Operations
-                  </h3>
-                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                    Designed for on-duty drivers to operate routes efficiently without complicated technical interfaces.
-                  </p>
-                  <ul className="space-y-2.5 pt-2">
-                    <li className="flex items-center gap-2.5 text-xs sm:text-sm text-brand-navy font-medium">
-                      <CheckCircle2 className="h-4 w-4 text-brand-blue shrink-0" />
-                      <span>Driver application for route operations</span>
-                    </li>
-                    <li className="flex items-center gap-2.5 text-xs sm:text-sm text-brand-navy font-medium">
-                      <CheckCircle2 className="h-4 w-4 text-brand-blue shrink-0" />
-                      <span>Student attendance workflow</span>
-                    </li>
-                    <li className="flex items-center gap-2.5 text-xs sm:text-sm text-brand-navy font-medium">
-                      <CheckCircle2 className="h-4 w-4 text-brand-blue shrink-0" />
-                      <span>Pickup / drop attendance workflow</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="lg:col-span-5 rounded-2xl bg-white border border-[#CFE4FF] p-4 shadow-[0_8px_24px_rgba(30,136,255,0.06)]">
-                  <span className="text-xs font-bold text-brand-navy block mb-3">Driver App Flow</span>
-                  <div className="space-y-2 text-xs">
-                    <div className="p-2.5 rounded-lg bg-[#F5FAFF] border border-[#D5E8FF] flex items-center justify-between">
-                      <span className="font-semibold text-slate-700">Turn-by-Turn Route Flow</span>
-                      <span className="text-[0.68rem] text-brand-blue font-bold bg-[#EAF5FF] px-2 py-0.5 rounded">GPS Sync</span>
-                    </div>
-                    <div className="p-2.5 rounded-lg bg-[#F5FAFF] border border-[#D5E8FF] flex items-center justify-between">
-                      <span className="font-semibold text-slate-700">Student Boarding Check-In</span>
-                      <span className="text-[0.68rem] text-brand-blue font-bold bg-brand-blue-light px-2 py-0.5 rounded">1-Tap</span>
-                    </div>
-                    <div className="p-2.5 rounded-lg bg-[#F5FAFF] border border-[#D5E8FF] flex items-center justify-between">
-                      <span className="font-semibold text-slate-700">Drop-off Confirmation</span>
-                      <span className="text-[0.68rem] text-brand-blue font-bold bg-[#EAF5FF] px-2 py-0.5 rounded">Validated</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* PARENT ROLE */}
-            {activeRole === "parent" && (
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8 items-center">
-                <div className="lg:col-span-7 space-y-4">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-brand-blue/10 px-2.5 py-0.5 text-xs font-bold text-brand-blue">
-                      Role 03 · Family Connectivity
-                    </span>
-                  </div>
-                  <h3 className="font-display text-xl sm:text-2xl font-bold text-brand-navy">
-                    Better Visibility for Parents
-                  </h3>
-                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                    Giving parents peace of mind through real-time transit visibility and validated custody workflows.
-                  </p>
-                  <ul className="space-y-2.5 pt-2">
-                    <li className="flex items-center gap-2.5 text-xs sm:text-sm text-brand-navy font-medium">
-                      <CheckCircle2 className="h-4 w-4 text-brand-blue shrink-0" />
-                      <span>Parent application for transport visibility and notifications</span>
-                    </li>
-                    <li className="flex items-center gap-2.5 text-xs sm:text-sm text-brand-navy font-medium">
-                      <CheckCircle2 className="h-4 w-4 text-brand-blue shrink-0" />
-                      <span>Parent/guardian pickup validation with OTP support where applicable</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="lg:col-span-5 rounded-2xl bg-white border border-[#CFE4FF] p-4 shadow-[0_8px_24px_rgba(30,136,255,0.06)]">
-                  <span className="text-xs font-bold text-brand-navy block mb-3">Parent App Experience</span>
-                  <div className="space-y-2 text-xs">
-                    <div className="p-2.5 rounded-lg bg-[#F5FAFF] border border-[#D5E8FF] flex items-center justify-between">
-                      <span className="font-semibold text-slate-700">Live Vehicle Location</span>
-                      <span className="text-[0.68rem] text-brand-blue font-bold bg-[#EAF5FF] px-2 py-0.5 rounded">Live ETA</span>
-                    </div>
-                    <div className="p-2.5 rounded-lg bg-[#F5FAFF] border border-[#D5E8FF] flex items-center justify-between">
-                      <span className="font-semibold text-slate-700">Boarding &amp; Drop Alerts</span>
-                      <span className="text-[0.68rem] text-brand-blue font-bold bg-brand-blue-light px-2 py-0.5 rounded">Instant Push</span>
-                    </div>
-                    <div className="p-2.5 rounded-lg bg-[#F5FAFF] border border-[#D5E8FF] flex items-center justify-between">
-                      <span className="font-semibold text-slate-700">Guardian OTP Validation</span>
-                      <span className="text-[0.68rem] text-brand-blue font-bold bg-[#EAF5FF] px-2 py-0.5 rounded">Secure</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-          </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
+      </section>
 
-        <div className="mt-16 sm:mt-20">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-brand-blue">
-              <span className="h-2 w-2 rounded-full bg-brand-blue" aria-hidden />
-              Inside the Platform
-            </p>
-            <h2 className="mt-4 font-display text-[32px] leading-[1.08] sm:text-[40px] lg:text-[46px] xl:text-[50px] font-bold tracking-tight text-brand-navy">
-              Every part of school transport, <span className="text-brand-blue">connected.</span>
-            </h2>
+      {/* Inside the platform — existing feature scroll */}
+      <section className="border-t border-[#DDF1FF] bg-[#F7FAFE] py-20 sm:py-24 lg:py-28" aria-labelledby="platform-heading">
+        <div className="page-container">
+          <Reveal>
+            <SectionTitle
+              eyebrow="Inside the Platform"
+              id="platform-heading"
+              align="center"
+              title={<>Every part of school transport, <span className="text-[#1683F7]">connected.</span></>}
+            />
           </Reveal>
-          <div className="mt-8 lg:mt-4">
+          <div className="mt-10 lg:mt-6">
             <TransportFeatureScroll />
           </div>
-        </div>
 
-        {/* ========================================================================= */}
-        {/* 5. APPROVED POSITIONING STATEMENT */}
-        {/* ========================================================================= */}
-        <div className="mt-12 rounded-2xl border border-[#CFE4FF] bg-white p-5 sm:p-6 text-center max-w-3xl mx-auto">
-          <p className="text-sm sm:text-base font-semibold text-brand-navy">
-            &ldquo;A practical transport operations platform built to make school transportation more visible, organized and safety-focused.&rdquo;
-          </p>
+          {/* Positioning statement */}
+          <Reveal className="mx-auto mt-16 max-w-4xl text-center">
+            <p className="font-display text-[24px] font-medium leading-[1.4] tracking-[-0.015em] text-[#10233F] sm:text-[30px]">
+              &ldquo;A practical transport operations platform built to make school transportation more visible, organized
+              and safety-focused.&rdquo;
+            </p>
+          </Reveal>
         </div>
-
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
