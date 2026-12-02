@@ -870,7 +870,7 @@ h3 {
 /* (mx-* classes) keep their own tuned styles; product dashboard       */
 /* mockups use h4/p/span and stay in the sans UI font.                 */
 /* ------------------------------------------------------------------ */
-main :is(h1, h2, h3):not([class*="mx-"]),
+main :is(h1, h2, h3):not([class*="mx-"]):not([class*="nx-"]),
 .ds-h1,
 .ds-h2,
 .ds-h3 {
@@ -881,7 +881,388 @@ main :is(h1, h2, h3):not([class*="mx-"]),
 }
 
 /* Coloured accent words inside headings become italic, as on the homepage. */
-main :is(h1, h2):not([class*="mx-"]) span:is(.text-brand-blue, .text-\[\#1683F7\], .text-\[\#0757C9\], .text-\[\#38BDF8\], .ds-gradient-text) {
+main :is(h1, h2):not([class*="mx-"]):not([class*="nx-"]) span:is(.text-brand-blue, .text-\[\#1683F7\], .text-\[\#0757C9\], .text-\[\#38BDF8\], .ds-gradient-text) {
   font-style: italic;
   font-weight: 400;
+}
+
+/* ==================================================================== */
+/* Maaptrix "Signal Blue" design system (homepage, header, footer)      */
+/* Palette drawn from the original logo: electric blue #0A8CFF + black, */
+/* deepened into a night navy, with school-bus amber as a rare accent.  */
+/* Type: Plus Jakarta Sans display, Inter body.                         */
+/* ==================================================================== */
+:root {
+  --nx-night: #061328;
+  --nx-night-2: #0c1f3f;
+  --nx-ink: #0a1730;
+  --nx-body: #46556e;
+  --nx-muted: #5b6982;
+  --nx-blue: #1460e3;
+  --nx-blue-hover: #0d4fc4;
+  --nx-electric: #0a8cff;
+  --nx-cyan: #62c6ff;
+  --nx-amber: #ffb21e;
+  --nx-canvas: #f4f7fc;
+  --nx-tint: #e9f1ff;
+  --nx-line: #e1e7f1;
+  --nx-line-strong: #c9d3e2;
+  --nx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nx-shadow-sm: 0 1px 2px rgba(10, 23, 48, 0.05), 0 6px 16px -8px rgba(10, 23, 48, 0.12);
+  --nx-shadow-md: 0 2px 6px rgba(10, 23, 48, 0.04), 0 28px 56px -28px rgba(10, 23, 48, 0.28);
+  --nx-shadow-lg: 0 10px 24px rgba(10, 23, 48, 0.06), 0 60px 120px -48px rgba(20, 96, 227, 0.45);
+  --nx-shadow-glow: 0 18px 40px -16px rgba(20, 96, 227, 0.55);
+}
+
+@theme inline {
+  --color-nx-night: var(--nx-night);
+  --color-nx-night-2: var(--nx-night-2);
+  --color-nx-ink: var(--nx-ink);
+  --color-nx-body: var(--nx-body);
+  --color-nx-muted: var(--nx-muted);
+  --color-nx-blue: var(--nx-blue);
+  --color-nx-blue-hover: var(--nx-blue-hover);
+  --color-nx-electric: var(--nx-electric);
+  --color-nx-cyan: var(--nx-cyan);
+  --color-nx-amber: var(--nx-amber);
+  --color-nx-canvas: var(--nx-canvas);
+  --color-nx-tint: var(--nx-tint);
+  --color-nx-line: var(--nx-line);
+  --color-nx-line-strong: var(--nx-line-strong);
+}
+
+@layer components {
+  .nx-font {
+    font-family: var(--font-plus-jakarta), var(--font-inter), sans-serif;
+  }
+
+  /* Eyebrow: soft pill label with a signal dot */
+  .nx-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--nx-line);
+    background: #ffffff;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nx-ink);
+    box-shadow: var(--nx-shadow-sm);
+  }
+  .nx-eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--nx-electric);
+    box-shadow: 0 0 0 4px rgba(10, 140, 255, 0.16);
+  }
+  @media (max-width: 479px) {
+    .nx-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      padding: 6px 12px 6px 10px;
+    }
+  }
+  .nx-eyebrow-dark {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    box-shadow: none;
+  }
+  .nx-eyebrow-dark::before {
+    background: var(--nx-cyan);
+    box-shadow: 0 0 0 4px rgba(98, 198, 255, 0.18);
+  }
+
+  /* Type scale */
+  .nx-display,
+  .nx-h2,
+  .nx-h3,
+  .nx-h4 {
+    font-family: var(--font-plus-jakarta), var(--font-inter), sans-serif;
+    color: var(--nx-ink);
+    text-wrap: balance;
+  }
+  .nx-display {
+    font-size: clamp(2.6rem, 1.5rem + 3.3vw, 4.7rem);
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+  }
+  .nx-h2 {
+    font-size: clamp(2.15rem, 1.45rem + 2.3vw, 3.6rem);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .nx-h3 {
+    font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.6rem);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  .nx-h4 {
+    font-size: 1.3rem;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .nx-on-dark :is(.nx-display, .nx-h2, .nx-h3, .nx-h4) {
+    color: #ffffff;
+  }
+  .nx-grad {
+    background: linear-gradient(100deg, var(--nx-blue) 0%, var(--nx-electric) 70%, #3fb0ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .nx-grad-dark {
+    background: linear-gradient(100deg, #7cc8ff 0%, var(--nx-cyan) 45%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .nx-lead {
+    font-size: 17.5px;
+    line-height: 1.7;
+    color: var(--nx-body);
+  }
+  @media (min-width: 1024px) {
+    .nx-lead {
+      font-size: 19px;
+    }
+  }
+  .nx-text {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--nx-body);
+  }
+  .nx-num {
+    font-family: var(--font-plus-jakarta), sans-serif;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+  }
+
+  /* Buttons */
+  .nx-btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 26px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    transition:
+      transform 300ms var(--nx-ease),
+      background-color 250ms var(--nx-ease),
+      border-color 250ms var(--nx-ease),
+      color 250ms var(--nx-ease),
+      box-shadow 300ms var(--nx-ease);
+  }
+  .nx-btn svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    transition: transform 350ms var(--nx-ease);
+  }
+  .nx-btn:hover svg {
+    transform: translateX(3px);
+  }
+  .nx-btn:hover {
+    transform: translateY(-1px);
+  }
+  .nx-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+  /* Light sweep across solid buttons on hover */
+  .nx-btn-primary::after,
+  .nx-btn-ink::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 700ms var(--nx-ease);
+  }
+  .nx-btn-primary:hover::after,
+  .nx-btn-ink:hover::after {
+    transform: translateX(120%);
+  }
+  .nx-btn-sm {
+    min-height: 44px;
+    padding: 0 20px;
+    font-size: 14.5px;
+  }
+  .nx-btn-primary {
+    background: var(--nx-blue);
+    color: #ffffff;
+    box-shadow: var(--nx-shadow-glow);
+  }
+  .nx-btn-primary:hover {
+    background: var(--nx-blue-hover);
+    box-shadow: 0 22px 44px -16px rgba(20, 96, 227, 0.7);
+  }
+  .nx-btn-ink {
+    background: var(--nx-ink);
+    color: #ffffff;
+  }
+  .nx-btn-ink:hover {
+    background: #13274a;
+  }
+  .nx-btn-ghost {
+    background: #ffffff;
+    color: var(--nx-ink);
+    border-color: var(--nx-line-strong);
+    box-shadow: var(--nx-shadow-sm);
+  }
+  .nx-btn-ghost:hover {
+    border-color: var(--nx-ink);
+  }
+  .nx-btn-light {
+    background: #ffffff;
+    color: var(--nx-ink);
+  }
+  .nx-btn-light:hover {
+    background: var(--nx-tint);
+  }
+  .nx-btn-outline-light {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  .nx-btn-outline-light:hover {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .nx-btn:focus-visible {
+    outline: 2px solid var(--nx-blue);
+    outline-offset: 3px;
+  }
+  :is(.nx-btn-light, .nx-btn-outline-light):focus-visible {
+    outline-color: #ffffff;
+  }
+
+  .nx-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--nx-blue);
+    transition: color 200ms var(--nx-ease);
+  }
+  .nx-link svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 350ms var(--nx-ease);
+  }
+  .nx-link:hover {
+    color: var(--nx-blue-hover);
+  }
+  .nx-link:hover svg,
+  .group:hover .nx-link svg {
+    transform: translateX(4px);
+  }
+
+  /* Surfaces */
+  .nx-glass {
+    background: rgba(255, 255, 255, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    box-shadow: var(--nx-shadow-md);
+  }
+  .nx-grid {
+    background-image:
+      linear-gradient(to right, rgba(20, 96, 227, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 96, 227, 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .nx-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .nx-icon-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #ffffff 0%, var(--nx-tint) 100%);
+    border: 1px solid #d8e5fa;
+    color: var(--nx-blue);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 6px 14px -8px rgba(20, 96, 227, 0.45);
+  }
+  .nx-icon-tile-dark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(98, 198, 255, 0.2) 0%, rgba(20, 96, 227, 0.12) 100%);
+    border: 1px solid rgba(98, 198, 255, 0.28);
+    color: var(--nx-cyan);
+  }
+}
+
+@keyframes nx-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+.nx-float {
+  animation: nx-float 7s ease-in-out infinite;
+}
+.nx-float-slow {
+  animation: nx-float 9s ease-in-out 1.2s infinite;
+}
+@keyframes nx-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  80%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.nx-pulse {
+  animation: nx-pulse 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+/* Gentle expanding ring around a larger element (e.g. the SOS stop) */
+@keyframes nx-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  80%,
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+.nx-ring {
+  animation: nx-ring 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 }

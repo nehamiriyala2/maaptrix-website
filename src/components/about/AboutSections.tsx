@@ -256,7 +256,7 @@ export function AboutClosingCTA() {
       title="Ready to Simplify Your School Operations?"
       text="Discover how Maaptrix can help make school transportation safer and everyday school operations simpler."
       primary={{ href: "/contact?type=demo", label: "Request a Free Demo" }}
-      photo={{ name: "parent-child", alt: "A mother smiling as she holds her young daughter", position: "object-[50%_30%]" }}
+      photo={{ name: "grandma-grandchild", alt: "A grandmother laughing as she holds her cheerful little granddaughter", position: "object-[50%_32%]" }}
     />
   );
 }

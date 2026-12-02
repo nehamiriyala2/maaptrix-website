@@ -90,27 +90,29 @@ export default function Navbar() {
   const raised = scrolled || open || searchOpen;
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,box-shadow,border-color] duration-300 ${
-        // While the mobile menu is open the header must not use backdrop-filter:
-        // it would become the containing block for the fixed menu panel and collapse it.
-        open
-          ? "border-mx-line bg-white"
-          : raised
-            ? "border-mx-line bg-white/85 shadow-[0_10px_30px_-22px_rgba(11,19,36,0.35)] backdrop-blur-xl backdrop-saturate-150"
-            : "border-transparent bg-white"
-      }`}
-    >
-      <nav aria-label="Main" className="page-container flex h-[76px] items-center justify-between gap-6">
+    // The header is a transparent 76px band holding a floating glass capsule. Only the capsule
+    // uses backdrop-filter; the fixed mobile menu is its sibling, so it is not trapped inside it.
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+      <div className="page-container pt-2.5">
+      <nav
+        aria-label="Main"
+        className={`pointer-events-auto flex h-[60px] items-center justify-between gap-6 rounded-full border pl-4 pr-2 transition-[background-color,box-shadow,border-color] duration-500 ease-[var(--nx-ease)] sm:pl-5 ${
+          open
+            ? "border-nx-line bg-white"
+            : raised
+              ? "border-nx-line/80 bg-white/92 shadow-[0_18px_40px_-24px_rgba(10,23,48,0.35)] backdrop-blur-xl backdrop-saturate-150"
+              : "border-white bg-white/85 shadow-[0_8px_24px_-20px_rgba(10,23,48,0.3)] backdrop-blur-xl backdrop-saturate-150"
+        }`}
+      >
         {/* Original logo file, unchanged; only its size and spacing are set here. */}
         <Link
           href="/"
-          className="flex shrink-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mx-azure"
+          className="flex shrink-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-nx-blue"
           aria-label="Maaptrix Home"
         >
           <Logo
             imageClassName="h-11 w-11 xl:h-12 xl:w-12"
-            wordmarkClassName="font-display text-[1.5rem] font-extrabold tracking-[-0.035em] text-mx-ink xl:text-[1.65rem]"
+            wordmarkClassName="nx-font text-[1.5rem] font-extrabold tracking-[-0.04em] text-nx-ink xl:text-[1.65rem]"
           />
         </Link>
 
@@ -118,14 +120,24 @@ export default function Navbar() {
         <ul className="hidden items-center gap-0.5 xl:flex">
           {NAV_LINKS.map((link) => {
             const active = isActive(link.href);
-            const cls = `relative inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[15.5px] font-medium tracking-[-0.005em] transition-colors duration-200 2xl:px-4 focus-visible:outline-2 focus-visible:outline-mx-azure ${
-              active ? "bg-mx-mist text-mx-azure" : "text-mx-ink/80 hover:bg-mx-paper hover:text-mx-ink"
+            const cls = `relative isolate inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[15.5px] font-medium tracking-[-0.005em] transition-colors duration-200 2xl:px-4 focus-visible:outline-2 focus-visible:outline-nx-blue ${
+              active ? "font-semibold text-nx-blue" : "text-nx-ink/75 hover:bg-nx-canvas hover:text-nx-ink"
             }`;
+            // Active pill slides between links when the route changes.
+            const indicator = active ? (
+              <motion.span
+                layoutId="nav-active-pill"
+                className="absolute inset-0 -z-10 rounded-full bg-nx-tint ring-1 ring-[#d8e5fa]"
+                transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                aria-hidden
+              />
+            ) : null;
 
             if (link.href !== "/products") {
               return (
                 <li key={link.label}>
                   <Link href={link.href} className={cls} aria-current={active ? "page" : undefined}>
+                    {indicator}
                     {link.label}
                   </Link>
                 </li>
@@ -152,6 +164,7 @@ export default function Navbar() {
                   aria-expanded={productsOpen}
                   aria-current={active ? "page" : undefined}
                 >
+                  {indicator}
                   {link.label}
                   <ChevronDown
                     className={`h-3.5 w-3.5 transition-transform duration-300 ${productsOpen ? "rotate-180" : ""}`}
@@ -165,29 +178,29 @@ export default function Navbar() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 6 }}
                       transition={{ duration: 0.2, ease: EASE }}
-                      className="absolute left-1/2 top-full z-50 w-[360px] -translate-x-1/2 pt-4"
+                      className="absolute left-1/2 top-full z-50 w-[360px] -translate-x-1/2 pt-5"
                     >
-                      <div className="rounded-[20px] border border-mx-line bg-white p-2 shadow-[var(--mx-shadow-lg)]">
+                      <div className="rounded-[22px] border border-nx-line bg-white/95 p-2 shadow-[var(--nx-shadow-lg)] backdrop-blur-xl">
                         {PRODUCT_LINKS.map(({ label, desc, href, icon: Icon }) => (
                           <Link
                             key={href}
                             href={href}
-                            className={`flex items-start gap-3.5 rounded-[14px] p-3 transition-colors hover:bg-mx-paper focus-visible:bg-mx-paper focus-visible:outline-none ${
-                              pathname === href ? "bg-mx-mist" : ""
+                            className={`flex items-start gap-3.5 rounded-[14px] p-3 transition-colors hover:bg-nx-canvas focus-visible:bg-nx-canvas focus-visible:outline-none ${
+                              pathname === href ? "bg-nx-tint" : ""
                             }`}
                           >
-                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] bg-mx-mist text-mx-azure">
+                            <span className="nx-icon-tile h-10 w-10 rounded-[11px]">
                               <Icon className="h-[19px] w-[19px]" strokeWidth={1.75} aria-hidden />
                             </span>
                             <span>
-                              <span className="block text-[15px] font-semibold text-mx-ink">{label}</span>
-                              <span className="mt-0.5 block text-[13.5px] leading-snug text-mx-muted">{desc}</span>
+                              <span className="block text-[15px] font-semibold text-nx-ink">{label}</span>
+                              <span className="mt-0.5 block text-[13.5px] leading-snug text-nx-muted">{desc}</span>
                             </span>
                           </Link>
                         ))}
                         <Link
                           href="/products"
-                          className="mt-1 flex items-center justify-between rounded-[14px] border-t border-mx-line px-3.5 py-3 text-[13.5px] font-semibold text-mx-azure hover:bg-mx-paper"
+                          className="mt-1 flex items-center justify-between rounded-[14px] border-t border-nx-line px-3.5 py-3 text-[13.5px] font-semibold text-nx-blue hover:bg-nx-canvas"
                         >
                           View all products
                           <ArrowRight className="h-4 w-4" aria-hidden />
@@ -206,13 +219,13 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setSearchOpen((v) => !v)}
-            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-mx-ink/80 transition-colors hover:bg-mx-paper hover:text-mx-ink focus-visible:outline-2 focus-visible:outline-mx-azure"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-nx-ink/80 transition-colors hover:bg-nx-canvas hover:text-nx-ink focus-visible:outline-2 focus-visible:outline-nx-blue"
             aria-label="Search site"
             aria-expanded={searchOpen}
           >
             <Search className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
           </button>
-          <Link href="/contact?type=demo" className="mx-btn mx-btn-ink mx-btn-sm">
+          <Link href="/contact?type=demo" className="nx-btn nx-btn-primary nx-btn-sm">
             Request a Demo
             <ArrowRight aria-hidden />
           </Link>
@@ -221,7 +234,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="-mr-1 inline-flex h-11 w-11 items-center justify-center rounded-full border border-mx-line bg-white text-mx-ink transition-colors hover:bg-mx-paper xl:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-nx-line bg-white text-nx-ink transition-colors hover:bg-nx-canvas xl:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -229,6 +242,7 @@ export default function Navbar() {
           {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
         </button>
       </nav>
+      </div>
 
       {/* Quick search drawer */}
       <AnimatePresence>
@@ -238,23 +252,23 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2, ease: EASE }}
-            className="hidden border-t border-mx-line bg-white xl:block"
+            className="page-container pointer-events-auto mt-2 hidden xl:block"
           >
-            <div className="page-container flex items-center gap-3 py-3">
-              <label className="flex flex-1 items-center gap-3 rounded-full border border-mx-line bg-mx-paper px-4 py-2.5">
-                <Search className="h-4 w-4 text-mx-muted" aria-hidden />
+            <div className="flex items-center gap-3 rounded-[24px] border border-nx-line bg-white/95 p-2.5 shadow-[var(--nx-shadow-md)] backdrop-blur-xl">
+              <label className="flex flex-1 items-center gap-3 rounded-full border border-nx-line bg-nx-canvas px-4 py-2.5">
+                <Search className="h-4 w-4 text-nx-muted" aria-hidden />
                 <span className="sr-only">Search</span>
                 <input
                   type="text"
                   placeholder="Search products, capabilities, or company information..."
-                  className="w-full bg-transparent text-[14.5px] text-mx-ink placeholder:text-mx-muted focus:outline-hidden"
+                  className="w-full bg-transparent text-[14.5px] text-nx-ink placeholder:text-nx-muted focus:outline-hidden"
                   autoFocus
                 />
               </label>
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
-                className="rounded-full px-3 py-2 text-[12px] font-semibold tracking-wide text-mx-muted hover:bg-mx-paper hover:text-mx-ink"
+                className="rounded-full px-3 py-2 text-[12px] font-semibold tracking-wide text-nx-muted hover:bg-nx-canvas hover:text-nx-ink"
               >
                 ESC
               </button>
@@ -272,13 +286,13 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: EASE }}
-            className="fixed inset-x-0 bottom-0 top-[76px] flex flex-col overflow-y-auto overscroll-contain border-t border-mx-line bg-white xl:hidden"
+            className="pointer-events-auto fixed inset-x-0 bottom-0 top-[76px] flex flex-col overflow-y-auto overscroll-contain border-t border-nx-line bg-white xl:hidden"
           >
             <ul className="page-container flex flex-col gap-1 py-4">
               {NAV_LINKS.map((link) => {
                 const active = isActive(link.href);
                 const cls = `flex w-full items-center justify-between rounded-[14px] px-4 py-3.5 text-left text-[17px] font-semibold ${
-                  active ? "bg-mx-mist text-mx-azure" : "text-mx-ink hover:bg-mx-paper"
+                  active ? "bg-nx-tint text-nx-blue" : "text-nx-ink hover:bg-nx-canvas"
                 }`;
                 return (
                   <li key={link.label}>
@@ -301,11 +315,11 @@ export default function Navbar() {
                           />
                         </button>
                         {mobileProductsOpen && (
-                          <div className="ml-4 mt-1 grid gap-1 border-l border-mx-line pl-3">
+                          <div className="ml-4 mt-1 grid gap-1 border-l border-nx-line pl-3">
                             <Link
                               href="/products"
                               onClick={() => setOpen(false)}
-                              className="rounded-[12px] px-4 py-3 text-[15.5px] font-medium text-mx-body hover:bg-mx-paper"
+                              className="rounded-[12px] px-4 py-3 text-[15.5px] font-medium text-nx-body hover:bg-nx-canvas"
                             >
                               All products
                             </Link>
@@ -314,11 +328,11 @@ export default function Navbar() {
                                 key={href}
                                 href={href}
                                 onClick={() => setOpen(false)}
-                                className={`flex items-center gap-3 rounded-[12px] px-4 py-3 text-[15.5px] font-medium hover:bg-mx-paper ${
-                                  pathname === href ? "text-mx-azure" : "text-mx-body"
+                                className={`flex items-center gap-3 rounded-[12px] px-4 py-3 text-[15.5px] font-medium hover:bg-nx-canvas ${
+                                  pathname === href ? "text-nx-blue" : "text-nx-body"
                                 }`}
                               >
-                                <Icon className="h-[18px] w-[18px] text-mx-azure" strokeWidth={1.75} aria-hidden />
+                                <Icon className="h-[18px] w-[18px] text-nx-blue" strokeWidth={1.75} aria-hidden />
                                 {label}
                               </Link>
                             ))}
@@ -330,8 +344,8 @@ export default function Navbar() {
                 );
               })}
             </ul>
-            <div className="page-container mt-auto border-t border-mx-line pb-8 pt-5">
-              <Link href="/contact?type=demo" onClick={() => setOpen(false)} className="mx-btn mx-btn-primary w-full">
+            <div className="page-container mt-auto border-t border-nx-line pb-8 pt-5">
+              <Link href="/contact?type=demo" onClick={() => setOpen(false)} className="nx-btn nx-btn-primary w-full">
                 Request a Demo
                 <ArrowRight aria-hidden />
               </Link>
