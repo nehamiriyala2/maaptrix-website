@@ -1,6 +1,28 @@
 @import "tailwindcss";
 
 :root {
+  /* Shared type scale: every page heading reads from these (about 12% smaller than before). */
+  --fs-display: clamp(2.3rem, 1.35rem + 3vw, 4.2rem); /* homepage hero H1 (serif) */
+  --fs-h1: clamp(2.3rem, 1.5rem + 3.1vw, 3.95rem); /* inner-page hero H1 */
+  --fs-h2: clamp(1.8rem, 1.3rem + 1.95vw, 2.85rem);
+  --fs-h2-serif: clamp(1.9rem, 1.3rem + 2.2vw, 3.3rem);
+  --fs-h3-serif: clamp(1.7rem, 1.3rem + 1.3vw, 2.55rem);
+  --fs-nx-display: clamp(2.3rem, 1.35rem + 2.9vw, 4.15rem);
+  --fs-nx-h2: clamp(1.9rem, 1.3rem + 2vw, 3.15rem);
+  --fs-nx-h3: clamp(1.6rem, 1.2rem + 1.25vw, 2.3rem);
+
+  /* Shared button scale: every button family (ds / mx / nx) reads from these. */
+  --btn-h: 44px;
+  --btn-px: 22px;
+  --btn-fs: 14.5px;
+  --btn-icon: 15px;
+  --btn-h-lg: 50px;
+  --btn-px-lg: 24px;
+  --btn-fs-lg: 15px;
+  --btn-h-sm: 40px;
+  --btn-px-sm: 17px;
+  --btn-fs-sm: 13.5px;
+
   --background: #ffffff;
   --foreground: #181818;
 
@@ -344,16 +366,16 @@ h3 {
   }
   .ds-h1 {
     font-family: var(--font-manrope), sans-serif;
-    font-size: clamp(2.6rem, 1.7rem + 3.5vw, 4.5rem);
-    line-height: 1.02;
+    font-size: var(--fs-h1);
+    line-height: 1.06;
     font-weight: 700;
     letter-spacing: -0.035em;
     color: var(--ds-ink);
   }
   .ds-h2 {
     font-family: var(--font-manrope), sans-serif;
-    font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
-    line-height: 1.06;
+    font-size: var(--fs-h2);
+    line-height: 1.1;
     font-weight: 700;
     letter-spacing: -0.03em;
     color: var(--ds-ink);
@@ -388,11 +410,11 @@ h3 {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 50px;
-    padding: 0 24px;
+    min-height: var(--btn-h);
+    padding: 0 var(--btn-px);
     border-radius: 14px;
     border: 1px solid transparent;
-    font-size: 15.5px;
+    font-size: var(--btn-fs);
     font-weight: 600;
     white-space: nowrap;
     transition:
@@ -414,22 +436,22 @@ h3 {
     transform: none;
   }
   .ds-btn > svg {
-    width: 18px;
-    height: 18px;
+    width: var(--btn-icon);
+    height: var(--btn-icon);
     transition: transform 400ms var(--ds-ease);
   }
   .ds-btn:hover > svg:last-child:not(:first-child) {
     transform: translateX(3px);
   }
   .ds-btn-lg {
-    min-height: 56px;
-    padding: 0 28px;
-    font-size: 16px;
+    min-height: var(--btn-h-lg);
+    padding: 0 var(--btn-px-lg);
+    font-size: var(--btn-fs-lg);
   }
   .ds-btn-sm {
-    min-height: 44px;
-    padding: 0 18px;
-    font-size: 14.5px;
+    min-height: var(--btn-h-sm);
+    padding: 0 var(--btn-px-sm);
+    font-size: var(--btn-fs-sm);
     border-radius: 12px;
   }
   .ds-btn-primary {
@@ -656,8 +678,8 @@ h3 {
     font-family: var(--font-fraunces), Georgia, serif;
     font-optical-sizing: auto;
     font-weight: 500;
-    font-size: clamp(2.75rem, 1.55rem + 4.4vw, 5.5rem);
-    line-height: 1.02;
+    font-size: var(--fs-display);
+    line-height: 1.06;
     letter-spacing: -0.028em;
     color: var(--mx-ink);
     text-wrap: balance;
@@ -666,8 +688,8 @@ h3 {
     font-family: var(--font-fraunces), Georgia, serif;
     font-optical-sizing: auto;
     font-weight: 500;
-    font-size: clamp(2.125rem, 1.45rem + 2.5vw, 3.75rem);
-    line-height: 1.06;
+    font-size: var(--fs-h2-serif);
+    line-height: 1.1;
     letter-spacing: -0.022em;
     color: var(--mx-ink);
     text-wrap: balance;
@@ -676,8 +698,8 @@ h3 {
     font-family: var(--font-fraunces), Georgia, serif;
     font-optical-sizing: auto;
     font-weight: 500;
-    font-size: clamp(1.875rem, 1.4rem + 1.5vw, 2.875rem);
-    line-height: 1.08;
+    font-size: var(--fs-h3-serif);
+    line-height: 1.12;
     letter-spacing: -0.02em;
     color: var(--mx-ink);
     text-wrap: balance;
@@ -720,10 +742,10 @@ h3 {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 50px;
-    padding: 0 26px;
+    min-height: var(--btn-h);
+    padding: 0 var(--btn-px);
     border-radius: 9999px;
-    font-size: 15.5px;
+    font-size: var(--btn-fs);
     font-weight: 600;
     letter-spacing: -0.005em;
     white-space: nowrap;
@@ -744,8 +766,8 @@ h3 {
     transform: translateY(0) scale(0.98);
   }
   .mx-btn svg {
-    width: 17px;
-    height: 17px;
+    width: var(--btn-icon);
+    height: var(--btn-icon);
     transition: transform 300ms var(--mx-ease);
   }
   .mx-btn:hover svg {
@@ -756,9 +778,9 @@ h3 {
     outline-offset: 3px;
   }
   .mx-btn-sm {
-    min-height: 44px;
-    padding: 0 20px;
-    font-size: 15px;
+    min-height: var(--btn-h-sm);
+    padding: 0 var(--btn-px-sm);
+    font-size: var(--btn-fs-sm);
   }
   .mx-btn-primary {
     background: var(--mx-azure);
@@ -996,20 +1018,20 @@ main :is(h1, h2):not([class*="mx-"]):not([class*="nx-"]) span:is(.text-brand-blu
     text-wrap: balance;
   }
   .nx-display {
-    font-size: clamp(2.6rem, 1.5rem + 3.3vw, 4.7rem);
-    line-height: 1.02;
+    font-size: var(--fs-nx-display);
+    line-height: 1.06;
     font-weight: 800;
     letter-spacing: -0.045em;
   }
   .nx-h2 {
-    font-size: clamp(2.15rem, 1.45rem + 2.3vw, 3.6rem);
-    line-height: 1.05;
+    font-size: var(--fs-nx-h2);
+    line-height: 1.1;
     font-weight: 800;
     letter-spacing: -0.04em;
   }
   .nx-h3 {
-    font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.6rem);
-    line-height: 1.08;
+    font-size: var(--fs-nx-h3);
+    line-height: 1.12;
     font-weight: 800;
     letter-spacing: -0.035em;
   }
@@ -1065,11 +1087,11 @@ main :is(h1, h2):not([class*="mx-"]):not([class*="nx-"]) span:is(.text-brand-blu
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 52px;
-    padding: 0 26px;
+    min-height: var(--btn-h);
+    padding: 0 var(--btn-px);
     border-radius: 999px;
     border: 1px solid transparent;
-    font-size: 15.5px;
+    font-size: var(--btn-fs);
     font-weight: 600;
     letter-spacing: -0.005em;
     white-space: nowrap;
@@ -1081,8 +1103,8 @@ main :is(h1, h2):not([class*="mx-"]):not([class*="nx-"]) span:is(.text-brand-blu
       box-shadow 300ms var(--nx-ease);
   }
   .nx-btn svg {
-    width: 17px;
-    height: 17px;
+    width: var(--btn-icon);
+    height: var(--btn-icon);
     flex-shrink: 0;
     transition: transform 350ms var(--nx-ease);
   }
@@ -1111,9 +1133,9 @@ main :is(h1, h2):not([class*="mx-"]):not([class*="nx-"]) span:is(.text-brand-blu
     transform: translateX(120%);
   }
   .nx-btn-sm {
-    min-height: 44px;
-    padding: 0 20px;
-    font-size: 14.5px;
+    min-height: var(--btn-h-sm);
+    padding: 0 var(--btn-px-sm);
+    font-size: var(--btn-fs-sm);
   }
   .nx-btn-primary {
     background: var(--nx-blue);

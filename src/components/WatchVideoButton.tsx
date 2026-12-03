@@ -22,11 +22,11 @@ export default function WatchVideoButton({ className, onBlue = false }: { classN
     <>
       <button type="button" onClick={() => setOpen(true)} className={className}>
         <span
-          className={`flex h-8 w-8 items-center justify-center rounded-full ${
+          className={`flex h-7 w-7 items-center justify-center rounded-full ${
             onBlue ? "bg-white text-[#1683F7]" : "bg-[#1683F7] text-white"
           }`}
         >
-          <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden />
+          <Play className="ml-0.5 h-3 w-3 fill-current" aria-hidden />
         </span>
         Watch Video
       </button>

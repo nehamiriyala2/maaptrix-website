@@ -84,6 +84,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      // Lets Next.js switch smooth scrolling off during route changes, so every new page opens at the top.
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${manrope.variable} ${fraunces.variable} ${jakarta.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-white text-brand-navy selection:bg-brand-blue selection:text-white">

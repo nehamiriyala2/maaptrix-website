@@ -4,12 +4,11 @@ import Reveal from "@/components/Reveal";
 import RevealLines from "@/components/text/RevealLines";
 import BlurFadeText from "@/components/text/BlurFadeText";
 
-const POINTS: { icon: LucideIcon; title: string; text: string; tags?: string[]; more?: boolean }[] = [
+const POINTS: { icon: LucideIcon; title: string; text: string; more?: boolean }[] = [
   {
     icon: Target,
     title: "Built Around Real Problems",
     text: "We start from the recurring operational challenges schools face every day, and build software that solves them.",
-    tags: ["School transport", "Attendance & academic records", "Parent communication"],
     more: true,
   },
   {
@@ -54,7 +53,7 @@ export default function Why() {
 
         {/* Ruled editorial columns */}
         <ol className="mt-16 grid border-t border-mx-ink lg:mt-24 lg:grid-cols-3">
-          {POINTS.map(({ icon: Icon, title, text, tags, more }, i) => (
+          {POINTS.map(({ icon: Icon, title, text, more }, i) => (
             <li key={title} className={`border-mx-line ${i > 0 ? "border-t lg:border-l lg:border-t-0" : ""}`}>
               <Reveal delay={i * 0.06} className="h-full">
                 <Link
@@ -71,15 +70,6 @@ export default function Why() {
                     {title}
                   </span>
                   <span className="mx-text mt-4 block text-[16.5px]">{text}</span>
-                  {tags && (
-                    <span className="mt-6 flex flex-wrap gap-2">
-                      {tags.map((t) => (
-                        <span key={t} className="rounded-full border border-mx-line bg-mx-paper px-3.5 py-1.5 text-[13px] font-medium text-mx-ink">
-                          {t}
-                        </span>
-                      ))}
-                    </span>
-                  )}
                   {more && (
                     <span className="mt-auto inline-flex items-center gap-1.5 pt-8 text-[15px] font-semibold text-mx-azure">
                       Learn more

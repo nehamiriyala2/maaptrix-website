@@ -5,7 +5,6 @@ import { motion } from "motion/react";
 import { heroItem, staggerContainer } from "@/components/motion/variants";
 import RevealLines from "@/components/text/RevealLines";
 import BlurFadeText from "@/components/text/BlurFadeText";
-import ShinyText from "@/components/text/ShinyText";
 import { Activity, ArrowRight, BellRing, MapPin, ShieldCheck, Users } from "lucide-react";
 import Photo from "@/components/v2/Photo";
 import { Magnetic, Parallax } from "@/components/motion/Motion";
@@ -70,20 +69,13 @@ export default function Hero() {
       <div className="page-container relative grid items-center gap-16 pb-24 pt-10 sm:pt-14 lg:min-h-[min(calc(100svh-76px),900px)] lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-12 lg:pt-8 xl:gap-16">
         {/* LEFT: copy */}
         <motion.div variants={copy} initial="hidden" animate="show" className="relative z-10 max-w-[640px]">
-          {/* Tracking eases from wide to normal as it fades in (CSS, so it runs before hydration). */}
-          <p className="nx-eyebrow mx-track-in whitespace-nowrap max-[359px]:whitespace-normal">
-            <span>
-              Simple Technology. <ShinyText delay={1.6}>Safer Tomorrows.</ShinyText>
-            </span>
-          </p>
-
           {/* Same serif display type as the other homepage headings (Fraunces + italic azure accent). */}
           <RevealLines
             as="h1"
             trigger="load"
             delay={0.1}
             id="home-hero-heading"
-            className="mx-display mt-7 text-[clamp(2.6rem,1.5rem+3.4vw,4.75rem)]"
+            className="mx-display"
           >
             Technology That Simplifies <span className="mx-em whitespace-nowrap">Real-World</span> Operations.
           </RevealLines>

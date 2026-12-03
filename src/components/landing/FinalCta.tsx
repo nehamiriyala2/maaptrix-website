@@ -19,7 +19,7 @@ export default function FinalCta() {
         <RevealLines
           delay={0.12}
           id="final-cta-heading"
-          className="mx-display mx-auto mt-7 max-w-[18ch] text-[clamp(2.5rem,1.5rem+3.6vw,4.75rem)]"
+          className="mx-display mx-auto mt-7 max-w-[18ch]"
         >
           Ready to Simplify Your <span className="mx-em">School Operations?</span>
         </RevealLines>

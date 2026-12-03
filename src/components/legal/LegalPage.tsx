@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { CalendarDays, ChevronRight, FileText } from "lucide-react";
+import { CalendarDays, FileText } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import ReadingProgress from "./ReadingProgress";
 import LegalToc from "./LegalToc";
@@ -103,23 +102,8 @@ export default function LegalPage({ eyebrow, document }: { eyebrow: string; docu
   return (
     <>
       <section className="border-b border-[#DDF1FF] bg-[linear-gradient(180deg,#F7FAFE_0%,#FFFFFF_100%)]">
-        <div className="page-container py-14 sm:py-16 lg:py-20">
+        <div className="page-container pb-14 pt-10 sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-14">
           <Reveal y={0} duration={0.6} className="max-w-3xl">
-            <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex flex-wrap items-center gap-1.5 text-[13.5px] text-[#5B6B80]">
-                <li>
-                  <Link href="/" className="rounded-sm hover:text-[#0757C9]">
-                    Home
-                  </Link>
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-                  <span aria-current="page" className="font-medium text-[#10233F]">
-                    {document.title}
-                  </span>
-                </li>
-              </ol>
-            </nav>
             <p className="ds-eyebrow">{eyebrow}</p>
             <h1 data-legal className="ds-h1 mt-6">
               {document.title}

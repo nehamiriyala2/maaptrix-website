@@ -37,7 +37,6 @@ export function WhyHero() {
     <PageHeader
       tone="interactive"
       eyebrow="Why Maaptrix"
-      crumbs={[{ label: "Why Maaptrix" }]}
       title={
         <>
           Built Differently, <span className="text-[#1683F7]">On Purpose.</span>

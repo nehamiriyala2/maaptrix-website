@@ -22,7 +22,6 @@ export default function ProductDetailHero({ eyebrow, title, titleAccent, descrip
     <PageHeader
       tone={tone}
       eyebrow={eyebrow}
-      crumbs={[{ label: "Products", href: "/products" }, { label: `${title} ${titleAccent}` }]}
       title={
         <>
           {title} <span className="text-[#1683F7]">{titleAccent}</span>

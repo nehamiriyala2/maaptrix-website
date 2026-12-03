@@ -13,7 +13,6 @@ export default function HowWeWorkHero() {
     <PageHeader
       tone="steps"
       eyebrow="Our Product Approach"
-      crumbs={[{ label: "How We Work" }]}
       title={
         <>
           Products Built Around <span className="text-[#1683F7]">Real Problems.</span>

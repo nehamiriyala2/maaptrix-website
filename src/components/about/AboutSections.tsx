@@ -33,7 +33,6 @@ export function AboutHero() {
     <PageHeader
       tone="story"
       eyebrow="About Maaptrix"
-      crumbs={[{ label: "About Us" }]}
       title={
         <>
           Practical Technology for <span className="text-[#1683F7]"><span className="whitespace-nowrap">Real-World</span> Needs</span>

@@ -15,7 +15,6 @@ export default function ProductsHero() {
     <PageHeader
       tone="showcase"
       eyebrow="Maaptrix Products"
-      crumbs={[{ label: "Products" }]}
       title={
         <>
           Software Built Around <span className="text-[#1683F7]">Real Operational Needs.</span>

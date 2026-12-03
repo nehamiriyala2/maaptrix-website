@@ -159,7 +159,7 @@ export default function Products() {
                 </Link>
               </StaggerItem>
             </Stagger>
-            <Stagger as="ul" stagger={0.06} className="grid content-start border-t border-white/40 sm:grid-cols-2 lg:col-span-7 lg:mt-2">
+            <Stagger as="ul" stagger={0.06} className="grid content-start border-t border-white/40 sm:grid-cols-2 lg:col-span-7 lg:mt-[84px]">
               {TRANSPORT_FEATURES.map(({ icon: Icon, label }, i) => (
                 <StaggerItem
                   as="li"

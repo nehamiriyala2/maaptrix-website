@@ -5,7 +5,6 @@ export default function ContactHero() {
     <PageHeader
       tone="minimal"
       eyebrow="Contact Maaptrix"
-      crumbs={[{ label: "Contact" }]}
       title={
         <>
           Let&apos;s Talk About What <span className="text-[#1683F7]">You&apos;re Building.</span>
